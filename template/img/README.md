@@ -6,3 +6,4 @@
 - 外部の URL を直接書かない（落ちる・PDF に出ない）。手元に置く
 - SVG で描ける図は SVG にする（拡大しても崩れない）
 - 1 枚 1MB を超える写真は縮めてから置く
+- `figures.json`：論文から取った図の出どころ（`scripts/paper-figure.py` が書く。`.claude/skills/paper-figure` を見る）

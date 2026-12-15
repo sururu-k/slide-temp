@@ -13,7 +13,8 @@ description: このリポジトリで、スライド・発表資料・デッキ�
 2. `references/components.md`：部品の書き方と、見た目の決まり（カード・矢印・黄色の使い方）
    - `references/reference-decks.md`：参考にした Slidev のスライドから分かった、アイコン・動き・レイアウトの使い方
 3. `template/slides.md`：部品の見本。ここから写して直す
-4. 日本語の文を書くなら、使える環境では natural-japanese スキルも使う
+4. 論文・規格の図を使うなら `.claude/skills/paper-figure/SKILL.md`（図は生成せず、元の論文から引く。キャプションと `img/figures.json`）
+5. 日本語の文を書くなら、使える環境では natural-japanese スキルも使う
 
 ## 形：1 発表 = 1 フォルダ
 

@@ -351,6 +351,24 @@ tone: navy
 
 ---
 
+## SMS で届く 6 桁は、だれが見ているのか？
+
+<div class="figure short">
+  <img src="./img/arxiv-2306.14497-fig2.png" alt="使い捨ての電話番号サイトで公開された SMS の数（1 日あたり）、使われていた番号の数、サイトの数の推移。2021 年 4 月から 2022 年 4 月まで、多くの日で 1 日に 15〜29 万通の SMS が公開されていた" />
+</div>
+<p class="caption">図：Moreno et al.（2023）"Your Code is 0000: An Analysis of the Disposable Phone Numbers Ecosystem", Fig. 2 より（arXiv:2306.14497, CC BY 4.0）</p>
+
+<p class="takeaway purple">だれでも見られる番号に、1 日 20 万通前後の SMS。約 8 割が確認コードかリンク。</p>
+<p class="source">「約 8 割」は同じ論文の序論（Introduction）による。図は論文の Fig. 2 をそのまま使った（改変なし）。</p>
+
+<!--
+SMS で届く 6 桁は、本人だけが見ているとは限りません。
+これは、だれでも受信した SMS を見られる「使い捨ての電話番号」のサイトを、1 年間見続けた研究の図です。青い線が 1 日に公開された SMS の数で、多い日は 25 万通を超えます。
+論文によれば、その約 8 割が、確認コードやログイン用のリンクを含んでいました。SMS の番号を本人確認に使うサービスでは、こうした番号で作ったアカウントが紛れ込みます。
+-->
+
+---
+
 ## 規格は、なぜ時刻を使ったのか？
 
 > A time-based variant of the OTP algorithm provides short-lived OTP values, which are desirable for enhanced security.

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "arxiv-2306.14497-fig2.png",
+    "arxiv": "2306.14497",
+    "title": "Your Code is 0000: An Analysis of the Disposable Phone Numbers Ecosystem",
+    "authors": [
+      "José Miguel Moreno",
+      "Srdjan Matic",
+      "Narseo Vallina-Rodriguez",
+      "Juan Tapiador"
+    ],
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2306.14497",
+    "figure": "Fig. 2",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "use": "再配布",
+    "how": "ソースの figures/messages-volume.pdf",
+    "retrieved": "2026-12-15",
+    "caption": "図：Moreno et al.（2023）\"Your Code is 0000: An Analysis of the Disposable Phone Numbers Ecosystem\", Fig. 2 より（arXiv:2306.14497, CC BY 4.0）"
+  }
+]

@@ -64,9 +64,10 @@ slide-temp/
 │   ├── new.cjs               新しい発表フォルダを作る
 │   ├── check.cjs             全スライドを撮って確かめる
 │   ├── export-pdf.cjs        PDF にする
+│   ├── paper-figure.py       arXiv の論文の図を取って img/ に置き、img/figures.json に出どころを書く
 │   └── build-all.cjs         全部の発表をビルドして dist/ にまとめる
 ├── .claude/
-│   ├── skills/               slide-creater・article-creater・codelab-creater
+│   ├── skills/               slide-creater・article-creater・codelab-creater・paper-figure
 │   └── agents/slide-agent.md
 └── .github/workflows/deploy.yml
 ```
@@ -87,6 +88,7 @@ slide-temp/
 | 技術スタック | `<TechStack :items="['python', 'rust']" :at="1" />`（ロゴと名前のチップ。1 つずつ出せる） |
 | 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{ icon, title, caption, note }]" />`（今の段だけ強調。`autoplay` で自動） |
 | 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
+| 論文の図 | `python3 -I scripts/paper-figure.py <arXiv ID> --fig N --deck slides/<名前>` で取り、キャプションは「図：<著者>（<年>）<論文名>, Fig. N より」 |
 | 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ |
 | 段階表示 | `v-click` を付けると、下からふわっと浮き上がる |
 | 組み上がる図 | `<FlowArrow v-click="1" />` は線が伸びる。SVG の `<path class="draw" pathLength="1" v-click="2">` は線が描かれる。`class="dim"` は次の段階で薄くなる |
@@ -103,7 +105,9 @@ slide-temp/
 
 ## AI に作らせる
 
-Claude Code などでこのリポジトリを開き、「○○の発表を作って」と頼むと `.claude/skills/slide-creater` の手順で発表フォルダを作る。記事は `article-creater`、コードラボは `codelab-creater`。
+Claude Code などでこのリポジトリを開き、「○○の発表を作って」と頼むと `.claude/skills/slide-creater` の手順で発表フォルダを作る。記事は `article-creater`、コードラボは `codelab-creater`。論文の図を使うときは `paper-figure`（生成せず、元の論文の図をライセンスを確かめて引く）。
+
+`scripts/paper-figure.py` は Python の標準ライブラリで動く。pdf の図を png にするときだけ PyMuPDF（`import pymupdf`）が要る。ダウンロードは一時フォルダに置き、リポジトリには入れない。
 
 ## 謝辞
 
