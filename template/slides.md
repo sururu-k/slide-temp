@@ -286,27 +286,25 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 
 ---
 
-## 6 桁の計算に、特別な道具は要るのか？
+## 二段階認証のサービスは、何で作られているか？
 
-<Row height="300px">
-  <Card title="書ける言語" caption="HMAC があれば、どれでも書ける">
-    <TechStack :items="['python', 'typescript', 'go', 'rust']" :at="1" size="l" />
-  </Card>
-  <Card v-click="5" title="サービスの側（例）" caption="秘密を保存し、計算して比べる所">
-    <TechStack :items="['nodejs', 'postgresql', 'docker', 'cloudflare']" size="l" />
-  </Card>
-</Row>
+<StackLayers :at="1" accent="認証" :layers="[
+  { name: '画面', note: 'ブラウザで 6 桁を打つ', items: ['react', 'typescript'] },
+  { name: 'サーバー', note: 'ログインの受け付け', items: ['nodejs'] },
+  { name: '認証', note: 'HMAC と時刻で 6 桁を計算', items: [{ name: 'totp', label: 'TOTP（RFC 6238）' }] },
+  { name: 'データ', note: '共有した秘密を保存', items: ['postgresql'] },
+  { name: '基盤', note: '動かす場所', items: ['docker', 'cloudflare'] },
+]" />
 
-<p class="note-line"><carbon-information /> 要るのは HMAC（鍵つきのハッシュ）と時刻だけ。多くの言語は HMAC を標準のライブラリに持っている。</p>
-
-<p class="takeaway">特別な道具は要らない。難しいのは、秘密をどこにどう保存するか。</p>
-<p class="source">「サービスの側」は構成の一例（架空）。ロゴは各社・各プロジェクトの商標。</p>
+<p class="takeaway">6 桁の計算は、認証の層の数行だけ。<strong>難しいのは、データの層で秘密をどう守るか</strong>。</p>
+<p class="source">構成は説明のための架空の一例。ロゴは各社・各プロジェクトの商標。</p>
 
 <!--
-6 桁の計算に、特別な道具は要りません。クリックするたびに、書ける言語が一つずつ出ます。
-Python、TypeScript、Go、Rust。どれでも、HMAC と時刻があれば書けます。
-クリック。サービスの側の構成の一例です。これは架空の例です。
-難しいのは計算ではなく、秘密をどこにどう保存するかです。
+二段階認証のサービスを、層に分けて見ます。クリックするたびに、下の層から一つずつ積み上がります。
+いちばん下が基盤で、Docker と Cloudflare の上で動かします。その上に、共有した秘密を保存するデータの層、PostgreSQL です。
+次が認証の層で、ここが 6 桁を計算する所です。HMAC と時刻があれば書けるので、ほんの数行です。黄色にしてあります。
+その上に、ログインを受け付けるサーバー、Node.js。いちばん上が、ブラウザで 6 桁を打つ画面、React と TypeScript です。
+6 桁の計算は、認証の層の数行だけです。難しいのは、データの層で秘密をどう守るかです。これは架空の構成の一例です。
 -->
 
 ---

@@ -59,7 +59,8 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 | 大きな数字 | `<BigNumber value unit label>`。`count` で 0 から数え上がる | 結果の数字 |
 | アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` | 文中・カード・図 |
 | アイコンのカード | `<IconCard icon title caption highlight>` | 要素・役割を並べる |
-| 技術スタック | `<TechStack :items="['python','rust']" :at="1" size="l" title>` | 使った道具・言語 |
+| 技術スタック（層の図） | `<StackLayers :at="1" accent="層の名前" :layers="[{ name, note, items }]">` | 作ったものが、どの層を何で作っているか。下の層から積み上がる |
+| ロゴのチップ | `<TechStack :items="['python','rust']" :at="1">` | 層の図の中身、または道具の一覧 |
 | 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{icon,title,caption,note}]">`。`autoplay` で自動 | ログインの流れ・処理の段 |
 | 図 | `<div class="figure">`（400px）/`figure short`/`figure tall` ＋ `<p class="caption">` | 図・写真 |
 | 表 | Markdown の表。細かいときは `<table class="compact">`。強調の行は `<tr class="hl">` | 比較 |

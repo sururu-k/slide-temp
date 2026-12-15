@@ -55,7 +55,7 @@ slide-temp/
 ├── slides/<発表名>/          本物の発表はここに置く（push すると全部公開される）
 ├── theme/                    見た目（Slidev のテーマ）
 │   ├── styles/index.css      色・文字・カード・要点の帯など
-│   ├── components/           Card・Compare・Row・FlowArrow・BigNumber・Icon・IconCard・TechStack・StepFlow
+│   ├── components/           Card・Compare・Row・FlowArrow・BigNumber・Icon・IconCard・TechStack・StackLayers・StepFlow
 │   ├── layouts/ippon.vue     文字だけの 1 枚
 │   ├── icons/                同梱のアイコン（Material Symbols・技術のロゴ。LICENSES.md に出どころ）
 │   ├── global-bottom.vue     ページ番号と進み具合のバー
@@ -85,7 +85,8 @@ slide-temp/
 | 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />`。`count` で 0 から数え上がる |
 | アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` |
 | アイコンのカード | `<IconCard icon="key" title="…" caption="…" />` |
-| 技術スタック | `<TechStack :items="['python', 'rust']" :at="1" />`（ロゴと名前のチップ。1 つずつ出せる） |
+| 技術スタックの図 | `<StackLayers :at="1" :layers="[{ name: '画面', items: ['react'] }, …]" />`（層ごとにロゴ。下から積み上がる） |
+| ロゴのチップ | `<TechStack :items="['python', 'rust']" :at="1" />`（ロゴと名前のチップ。1 つずつ出せる） |
 | 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{ icon, title, caption, note }]" />`（今の段だけ強調。`autoplay` で自動） |
 | 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
 | 論文の図 | `python3 -I scripts/paper-figure.py <arXiv ID> --fig N --deck slides/<名前>` で取り、キャプションは「図：<著者>（<年>）<論文名>, Fig. N より」 |

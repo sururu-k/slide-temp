@@ -147,7 +147,23 @@ v-click で出る要素は、下から 14px ふわっと浮き上がる（0.35 �
 - carbon の名前は <https://icones.js.org/collection/carbon>、ph は <https://icones.js.org/collection/ph> で探す
 - 意味のあるアイコンには `label`（読み上げ用）を付ける。名前の文字が横にあるなら要らない
 
-## 技術スタック（TechStack）
+## 技術スタックの図（StackLayers）
+
+「何で作ったか」は、言語を並べるのではなく、層（画面・サーバー・認証・データ・基盤など）に分けて見せる。上が利用者に近い層。`at` を付けると、下の層から 1 層ずつ積み上がる。`accent` の層だけ薄い黄色になる（いちばん言いたい層）。
+
+```html
+<StackLayers :at="1" accent="認証" :layers="[
+  { name: '画面', note: 'ブラウザで 6 桁を打つ', items: ['react', 'typescript'] },
+  { name: 'サーバー', items: ['nodejs'] },
+  { name: '認証', note: 'HMAC と時刻', items: [{ name: 'totp', label: 'TOTP' }] },
+  { name: 'データ', items: ['postgresql'] },
+  { name: '基盤', items: ['docker', 'cloudflare'] },
+]" />
+```
+
+ロゴがない名前は頭文字の丸で出る。層は 3〜6 個。
+
+## ロゴのチップ（TechStack）
 
 ```md
 <TechStack :items="['python', 'typescript', 'go', 'rust']" :at="1" size="l" />
