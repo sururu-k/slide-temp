@@ -28,8 +28,6 @@ layout: cover
 
 ---
 
-<p class="section-tag">目次</p>
-
 ## 今日の話
 
 <ol class="agenda">
@@ -42,12 +40,10 @@ layout: cover
 
 <!--
 目次です。五つの章で話します。
-章の名前は、この後のスライドの左上にある章タグと同じにしてあります。
+章の名前は、この後のスライドの見出しの流れと同じ順にしてあります。
 -->
 
 ---
-
-<p class="section-tag">パスワードの弱さ</p>
 
 ## パスワードだけでは、なぜ足りないのか？
 
@@ -76,8 +72,6 @@ layout: cover
 
 ---
 
-<p class="section-tag">二つ目の要素</p>
-
 ## 二つ目の要素で、何が変わるのか？
 
 <Compare left="パスワードだけ" left-caption="知っていることが一つ漏れれば、入られる" right="パスワード ＋ 手元の端末" right-caption="盗む物が、離れた場所に二つになる" height="400px">
@@ -104,8 +98,6 @@ layout: cover
 
 ---
 
-<p class="section-tag">二つ目の要素</p>
-
 ## 「要素」には、どんな種類があるのか？
 
 | 種類 | 例 | 弱いところ |
@@ -126,8 +118,6 @@ layout: cover
 
 ---
 
-<p class="section-tag">6 桁の数字の仕組み</p>
-
 ## 6 桁の数字は、どこから来るのか？
 
 <div class="figure">
@@ -144,8 +134,6 @@ layout: cover
 -->
 
 ---
-
-<p class="section-tag">6 桁の数字の仕組み</p>
 
 ## 計算は、コードにすると 9 行
 
@@ -173,8 +161,6 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 -->
 
 ---
-
-<p class="section-tag">防げないこと</p>
 
 ## 6 桁の数字は、何を防ぎ、何を防がないか？
 
@@ -205,8 +191,6 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 
 ---
 
-<p class="section-tag">6 桁の数字の仕組み</p>
-
 ## 規格は、なぜ時刻を使ったのか？
 
 > A time-based variant of the OTP algorithm provides short-lived OTP values, which are desirable for enhanced security.
@@ -222,8 +206,6 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 -->
 
 ---
-
-<p class="section-tag">6 桁の数字の仕組み</p>
 
 ## 数字で見ると
 
@@ -245,8 +227,6 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 -->
 
 ---
-
-<p class="section-tag">まとめ</p>
 
 ## 何が言えて、何がまだ言えないか
 

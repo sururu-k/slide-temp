@@ -3,7 +3,7 @@
 村上 大岳のスライドのテンプレート。[Slidev](https://sli.dev) で書き、GitHub Pages に出す。
 
 - **1 発表 = 1 フォルダ**：スライド（`slides.md`）と一緒に、企画・素材・参考文献・記事・コードラボを同じフォルダに置く
-- **見た目はテーマに 1 つ**：白地、紺の見出しと下線、角の丸いカード（答えの側だけ薄い黄色）、青の矢印、章タグ、要点の帯、出典の行、ページ番号と進み具合のバー
+- **見た目はテーマに 1 つ**：白地、紺の見出しと下線、角の丸いカード（答えの側だけ薄い黄色）、青の矢印、要点の帯、出典の行、ページ番号と進み具合のバー
 - **AI に作らせる仕組み**：`.claude/skills/` に、スライド・記事・コードラボを作る手順（スキル）を置いた
 
 見本（template）の公開版：<https://sururu-k.github.io/slide-temp/template/>（push して Pages を有効にした後）
@@ -53,7 +53,7 @@ slide-temp/
 │   └── img/                  画像（スライドと記事で共有）
 ├── slides/<発表名>/          本物の発表はここに置く（push すると全部公開される）
 ├── theme/                    見た目（Slidev のテーマ）
-│   ├── styles/index.css      色・文字・カード・章タグ・要点の帯など
+│   ├── styles/index.css      色・文字・カード・要点の帯など
 │   ├── components/           Card・Compare・Row・FlowArrow・BigNumber
 │   ├── global-bottom.vue     ページ番号と進み具合のバー
 │   └── package.json          キャンバス 1280×720、Noto Sans JP、hash のルーター
@@ -72,7 +72,6 @@ slide-temp/
 
 | 部品 | 書き方 |
 |---|---|
-| 章タグ | `<p class="section-tag">章の名前</p>` を見出しの上に |
 | 見出し | `## 問いか主張`（下に紺の線） |
 | 要点の帯 | `<p class="takeaway">結論を 1 つ</p>`（下に寄る）。限界・注意は `takeaway purple` |
 | 出典の行 | `<p class="source">著者, 題, 出した所, 年</p>` |
