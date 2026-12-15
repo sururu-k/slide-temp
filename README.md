@@ -26,6 +26,7 @@ npm run dev -- slides/two-factor-auth/slides.md
 # 4. ビルドして、全スライドを撮って確かめる（はみ出し・重なり・画像・発表者メモ）
 npx slidev build slides/two-factor-auth/slides.md --out dist/two-factor-auth
 npm run check -- dist/two-factor-auth --md slides/two-factor-auth/slides.md --out shots/two-factor-auth
+#    組み上がる図は、クリックの段階ごとにも撮る（--steps 6,9）
 
 # 5. PDF にする（発表者メモのページつき）
 npm run pdf -- dist/two-factor-auth two-factor-auth.pdf --md slides/two-factor-auth/slides.md --notes
@@ -55,6 +56,7 @@ slide-temp/
 ├── theme/                    見た目（Slidev のテーマ）
 │   ├── styles/index.css      色・文字・カード・要点の帯など
 │   ├── components/           Card・Compare・Row・FlowArrow・BigNumber
+│   ├── layouts/ippon.vue     文字だけの 1 枚
 │   ├── global-bottom.vue     ページ番号と進み具合のバー
 │   └── package.json          キャンバス 1280×720、Noto Sans JP、hash のルーター
 ├── scripts/
@@ -80,7 +82,15 @@ slide-temp/
 | 並べる | `<Row>` の中に `<Card>` と `<FlowArrow />` |
 | 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />` |
 | 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
-| 表・コード・引用・段階表示・発表者メモ | Slidev の書き方のまま（`template/slides.md` を見る） |
+| 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ |
+| 段階表示 | `v-click` を付けると、下からふわっと浮き上がる |
+| 組み上がる図 | `<FlowArrow v-click="1" />` は線が伸びる。SVG の `<path class="draw" pathLength="1" v-click="2">` は線が描かれる。`class="dim"` は次の段階で薄くなる |
+| 表・コード・引用・発表者メモ | Slidev の書き方のまま（`template/slides.md` を見る） |
+
+いつ使うかの目安：
+
+- **文字だけの 1 枚**：章の切り替わりと、問いと答えの間に。一言は短く（大で 13 字、特大で 9 字まで）、1 本の発表で 4〜5 枚まで
+- **組み上がる図**：仕組み・流れ・対比を、話す順に 1 段ずつ見せたいとき。1 枚に 3〜7 段。最後の段階で図が完成するようにする（PDF には最後の段階が出る）
 
 細かい作法と壊れやすい所は [`.claude/skills/slide-creater/SKILL.md`](.claude/skills/slide-creater/SKILL.md) にまとめた。
 

@@ -78,6 +78,60 @@
 
 `Card plain center` の中に入れると、見出しと出典の説明が付けられる。
 
+## 文字だけの 1 枚（layout: ippon）
+
+画面の真ん中に、大きな一言だけを置く。見出しの線・要点の帯・ページ番号は出ない。
+
+```md
+---
+layout: ippon
+size: xl          # l（大・既定）・xl（特大）
+tone: navy        # light（白地に紺・既定）・navy（紺地に白）
+caption: 下に小さく 1 行（任意）
+---
+
+盗む物を、**二つ**に。
+```
+
+- `**…**` は差し色（白地では青、紺地では薄い黄色）
+- 一言の長さ：大で 13 字、特大で 9 字くらいまで。折れたら短くする
+- 置く所：章の切り替わり、問いのスライドと答えのスライドの間。4〜5 枚まで
+
+## 組み上がる図（動き）
+
+v-click で出る要素は、下から 14px ふわっと浮き上がる（0.35 秒）。スライドの切り替えは fade。動きを減らす設定（prefers-reduced-motion）のときは、動かさずに出す。
+
+| 書き方 | 動き |
+|---|---|
+| `<Card v-click="2">` / `<p v-click class="takeaway">` | 下から浮き上がる |
+| `<FlowArrow v-click="1" />` | 矢印が左から伸び、矢じりが出る |
+| `<path class="draw" pathLength="1" v-click="3" d="…" />` | 線が 1 本描かれる |
+| `<g v-click="3"><path class="draw" pathLength="1" …/><text>…</text></g>` | 線が描かれ、文字が一緒に出る |
+| `<Card v-click="1" class="dim">` | 出た後、次の段階に進むと薄くなる |
+
+組み上げの順番の例（対比）：左のカード（最初から）→ `FlowArrow v-click="1"` → 右の黄色のカード `v-click="2"` → 右の図の中の線 `v-click="3"`・`"4"`… → 要点の帯 `v-click` で最後。
+
+```md
+<Row height="400px">
+  <Card title="これまで" caption="…">…</Card>
+  <FlowArrow v-click="1" />
+  <Card v-click="2" highlight title="これから" caption="…">
+    <svg viewBox="0 0 440 250" style="height:260px; display:block; margin:0 auto">
+      <rect … />                                   <!-- 最初からある物 -->
+      <g v-click="3">
+        <path class="draw" pathLength="1" d="M222 76 L322 112" fill="none" stroke="#1f5f9e" stroke-width="2.5" />
+        <text x="276" y="82" style="font-size:15px">入れる</text>
+      </g>
+    </svg>
+  </Card>
+</Row>
+```
+
+- 図はインライン SVG で書く（`<img>` の SVG の中は動かせない）。文字の大きさは `style="font-size:…px"`
+- 矢じりは `marker-end` ではなく、同じ path の中に `M … L …` で描く（描かれる途中で矢じりだけ先に出ないように）
+- 1 枚に 3〜7 段まで。最後の段階で図が完成するようにする
+- 確かめるときは `npm run check -- … --steps <番号>` で段階ごとに撮る
+
 ## CSS のクラス
 
 | クラス | 使う所 |
@@ -91,6 +145,8 @@
 | `agenda`（`ol`） | 目次。`li` に `<b>章</b><span>一言</span>`、今の章は `class="now"` |
 | `figure` / `figure short` / `figure tall` | 図（高さ 400／300／460px） |
 | `filename` | コードの上のファイル名 |
+| `dim` | v-click と一緒に。次の段階で薄くなる |
+| `draw`（SVG の path） | `pathLength="1"` と一緒に。v-click で線が描かれる |
 | `muted` / `small` / `center-text` | 灰色の文字／小さめ／中央寄せ |
 | `table.compact` / `tr.hl` | 細かい表／黄色で強調する行 |
 | 表紙：`eyebrow` `subtitle` `author` `meta` | `layout: cover` の中 |

@@ -212,5 +212,50 @@ blockquote + .source { margin-top: 8px !important; }
 .hiro-progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #edf1f4; }
 .hiro-pageno { position: absolute; right: 22px; bottom: 12px; font-size: 15px; color: var(--hiro-muted); font-variant-numeric: tabular-nums; }
 
-/* 段階表示（v-click）の消え方：場所は残して見えなくする（Slidev の既定と同じ） */
-.slidev-vclick-hidden { opacity: 0 !important; pointer-events: none; }
+/* ---------- 文字だけの 1 枚（layout: ippon） ---------- */
+.slidev-layout.ippon {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 110px; text-align: center;
+}
+.slidev-layout.ippon .ippon-main { color: var(--hiro-navy); font-weight: 800; letter-spacing: .01em; text-wrap: balance; }
+.slidev-layout.ippon .ippon-main p { margin: 0; line-height: 1.35; }
+.slidev-layout.ippon .ippon-main p + p { margin-top: 18px; }
+.slidev-layout.ippon.size-l .ippon-main { font-size: 76px; }
+.slidev-layout.ippon.size-xl .ippon-main { font-size: 112px; }
+.slidev-layout.ippon .ippon-main strong { color: var(--hiro-blue); font-weight: 800; }
+.slidev-layout.ippon .ippon-caption { margin: 36px 0 0; font-size: 24px; font-weight: 500; color: var(--hiro-muted); line-height: 1.5; }
+.slidev-layout.ippon.tone-navy { background: var(--hiro-navy); }
+.slidev-layout.ippon.tone-navy .ippon-main { color: #fff; }
+.slidev-layout.ippon.tone-navy .ippon-main strong { color: #ffe58a; }
+.slidev-layout.ippon.tone-navy .ippon-caption { color: #b9c8d6; }
+
+/* ---------- 動き（組み上がる説明） ----------
+   v-click で出る要素は、ふわっと下から浮き上がる（0.35 秒）。
+   FlowArrow は左から伸びる。SVG の .draw の線は 1 本ずつ描かれる。
+   dim を付けた要素は、次の段階に進むと薄くなる（今見ている所だけ濃い）。 */
+.slidev-vclick-target { transition: opacity .35s ease, translate .35s ease !important; }
+.slidev-vclick-hidden { opacity: 0 !important; translate: 0 14px; pointer-events: none !important; }
+.dim.slidev-vclick-prior { opacity: .35 !important; }
+
+/* 矢印：線が左から伸び、少し遅れて矢じりが出る */
+.hiro-arrow line, .hiro-arrow polyline { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease; }
+.hiro-arrow polyline { transition-delay: .3s; transition-duration: .15s; }
+.hiro-arrow.slidev-vclick-target { transition: opacity .15s ease !important; }
+.hiro-arrow.slidev-vclick-hidden { translate: none; }
+.hiro-arrow.slidev-vclick-hidden line, .hiro-arrow.slidev-vclick-hidden polyline { stroke-dashoffset: 1; transition: none; }
+
+/* SVG の線を描く：<path class="draw" pathLength="1" v-click d="…" /> */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease, opacity .1s linear !important; }
+.draw.slidev-vclick-hidden { stroke-dashoffset: 1; translate: none; }
+/* <g v-click> の中の .draw も、g が出るときに描く */
+.slidev-vclick-hidden .draw { stroke-dashoffset: 1; transition: none !important; }
+.slidev-vclick-target:has(.draw) { translate: none; }
+/* SVG の中で浮き上がる要素（<g v-click>）も、自分の箱を基準に動かす */
+svg .slidev-vclick-target { transform-box: fill-box; }
+
+/* 動きを減らす設定のとき：動きを止める（出る・消えるだけにする） */
+@media (prefers-reduced-motion: reduce) {
+  .slidev-vclick-target, .draw, .hiro-arrow line, .hiro-arrow polyline { transition: none !important; }
+  .slidev-vclick-hidden { translate: none !important; }
+  [class*="-enter-active"], [class*="-leave-active"] { transition: none !important; }
+}

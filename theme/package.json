@@ -18,7 +18,7 @@
       "aspectRatio": "16/9",
       "routerMode": "hash",
       "colorSchema": "light",
-      "transition": "none",
+      "transition": "fade",
       "lineNumbers": false,
       "drawings": {
         "enabled": false

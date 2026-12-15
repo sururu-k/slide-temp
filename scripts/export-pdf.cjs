@@ -81,7 +81,8 @@ const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;'
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     await page.goto(`${base}#/1`, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForSelector('.slidev-page-1 .slidev-layout', { timeout: 30000 });
-    await page.addStyleTag({ content: '.slidev-nav-controls, .slidev-icon-btn { display: none !important; }' });
+    // 操作ボタンを隠し、動き（切り替え・浮き上がり・線を描く）を止める。止まった状態を撮る
+    await page.addStyleTag({ content: '.slidev-nav-controls, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; }' });
     const total = await page.evaluate(() => {
       const el = document.querySelector('[data-total]');
       return el ? parseInt(el.getAttribute('data-total'), 10) : 0;

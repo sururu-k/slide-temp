@@ -24,6 +24,8 @@
  *   --md FILE     slides.md（発表者メモの有無を調べる）
  *   --only 1,5,9  この番号だけ撮る（調べるのは全部）
  *   --clicks 0    v-click を出す数（既定 999＝全部）
+ *   --steps 6,9   この番号のスライドは、クリックの段階ごと（?clicks=0,1,2…）にも撮る
+ *                 （slide-006-c0.png …。組み上がる図が順に出ているかを目で見る）
  *   --json        結果を JSON で出す
  * Playwright は新しく入れない。PLAYWRIGHT_MODULE か、node_modules の playwright-chromium を使う。
  * 終了コード：問題なし 0、問題あり 1、開けない 2。
@@ -54,12 +56,13 @@ function loadPlaywright() {
 
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-const optKeys = new Set(['--out', '--md', '--only', '--clicks']);
+const optKeys = new Set(['--out', '--md', '--only', '--clicks', '--steps']);
 const target = args.find((a, i) => !a.startsWith('--') && !optKeys.has(args[i - 1]));
 const outDir = opt('--out');
 const mdFile = opt('--md');
 const clicks = opt('--clicks') ?? '999';
 const only = opt('--only') ? new Set(opt('--only').split(',').map(n => parseInt(n, 10))) : null;
+const steps = opt('--steps') ? new Set(opt('--steps').split(',').map(n => parseInt(n, 10))) : null;
 const wantJson = args.includes('--json');
 if (!target) {
   console.error('使い方：node scripts/check.cjs <dist のフォルダ | http://…/> [--md slides.md] [--out DIR] [--only 1,2] [--json]');
@@ -130,7 +133,9 @@ async function notesFromMarkdown(file) {
     await finish(2);
   }
   // 操作ボタンなど、スライドでないものを隠す
-  await page.addStyleTag({ content: '.slidev-nav-controls, #slidev-goto-dialog, .slidev-icon-btn { display: none !important; }' });
+  // 操作ボタンを隠し、動き（切り替え・浮き上がり・線を描く）を止めて、止まった状態を撮る
+  const freeze = '.slidev-nav-controls, #slidev-goto-dialog, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; }';
+  await page.addStyleTag({ content: freeze });
 
   let total = await page.evaluate(() => {
     const el = document.querySelector('[data-total]');
@@ -203,6 +208,18 @@ async function notesFromMarkdown(file) {
     if (outDir && (!only || only.has(n))) {
       await page.mouse.move(0, 0);
       await page.screenshot({ path: path.join(outDir, `slide-${String(n).padStart(3, '0')}.png`) });
+    }
+    // クリックの段階ごとに撮る（隠れた要素がなくなるまで）
+    if (outDir && steps && steps.has(n)) {
+      for (let c = 0; c < 50; c++) {
+        await page.goto(`${base}#/${n}?clicks=${c}`);
+        await page.waitForSelector(`.slidev-page-${n} .slidev-layout`, { timeout: 15000 }).catch(() => {});
+        await page.waitForTimeout(250);
+        await page.mouse.move(0, 0);
+        await page.screenshot({ path: path.join(outDir, `slide-${String(n).padStart(3, '0')}-c${c}.png`) });
+        const left = await page.evaluate((n) => document.querySelectorAll(`.slidev-page-${n} .slidev-vclick-hidden`).length, n);
+        if (!left) break;
+      }
     }
   }
 
