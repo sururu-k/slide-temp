@@ -1,0 +1,57 @@
+# push すると、全部の発表（slides/*/ と template/）を Slidev でビルドして GitHub Pages に出す。
+# 初回だけ：リポジトリの Settings → Pages → Build and deployment の Source を「GitHub Actions」にする。
+# 公開の URL：https://<ユーザー>.github.io/<リポジトリ名>/<発表フォルダ名>/
+name: Deploy slides to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # package-lock.json があれば npm ci、なければ npm install。ビルドにブラウザは要らないので落とさない
+      - name: Install
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      # base はリポジトリ名（/<リポジトリ名>/<発表フォルダ名>/）
+      - name: Build all decks
+        env:
+          BASE: /${{ github.event.repository.name }}/
+        run: node scripts/build-all.cjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

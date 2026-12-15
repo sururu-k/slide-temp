@@ -1,0 +1,216 @@
+/* =====================================================================
+   slidev-theme-hiro：村上 大岳のスライドの見た目
+   - 白地。見出しは紺、見出しの下に紺の線
+   - 図が主役：角の丸い薄い灰色のカード（中に白い内側の枠）、上に太字の見出し、下に小さな灰色の説明
+   - 「答え」の側のカードだけ薄い黄色の地。カードの間は紺・青の矢印
+   - 章タグ・要点の帯・出典の行・ページ番号と進み具合のバー
+   差し色はオレンジ・テラコッタ系を使わない。強調は紺・青（限界・注意だけ紫）。
+   キャンバスは 1280×720（theme/package.json の canvasWidth）。px はその大きさでの値。
+   ===================================================================== */
+
+:root {
+  --hiro-navy: #18334c;
+  --hiro-blue: #1f5f9e;
+  --hiro-blue-bg: #eef5fb;
+  --hiro-blue-line: #a9c8e3;
+  --hiro-purple: #6541a5;
+  --hiro-purple-bg: #f5f1fc;
+  --hiro-text: #263746;
+  --hiro-muted: #5f6f7c;
+  --hiro-line: #d9e0e6;
+  /* カード（Card） */
+  --hiro-card-bg: #fafbfc;
+  --hiro-card-line: #e2e6ea;
+  --hiro-card-inner-line: #e8ebef;
+  --hiro-hl-bg: #fffbea;
+  --hiro-hl-line: #f0e2a8;
+  --hiro-hl-inner-line: #f3e8bd;
+
+  --slidev-theme-primary: var(--hiro-blue);
+  --slidev-code-background: #f6f8fa;
+  --slidev-code-foreground: var(--hiro-text);
+  --slidev-code-font-size: 19px;
+  --slidev-code-line-height: 1.6;
+  --slidev-code-padding: 16px 20px;
+  --slidev-code-radius: 8px;
+}
+
+/* ---------- 土台 ---------- */
+.slidev-layout {
+  font-family: var(--slidev-font-sans, "Noto Sans JP"), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--hiro-text);
+  /* 背景は塗らない（塗ると、スライドの下に描かれる global-bottom.vue のページ番号が隠れる） */
+  font-size: 26px;
+  line-height: 1.6;
+  padding: 34px 56px 46px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.slidev-layout *, .slidev-layout *::before, .slidev-layout *::after { box-sizing: border-box; }
+
+/* 普通のスライドは縦に積む。要点（takeaway）と出典（source）は下に寄る */
+.slidev-layout.default,
+.slidev-layout.center,
+.slidev-layout.two-cols-header {
+  display: flex;
+  flex-direction: column;
+}
+.slidev-layout.center { justify-content: center; }
+/* two-cols：左右の間をあける */
+.slidev-layout.two-columns { column-gap: 40px; }
+
+.slidev-layout h1 { font-size: 52px; font-weight: 800; color: var(--hiro-navy); line-height: 1.3; margin: 0 0 16px; }
+.slidev-layout h2 {
+  font-size: 38px; font-weight: 700; color: var(--hiro-navy); line-height: 1.35;
+  margin: 0 0 22px; padding-bottom: 12px; border-bottom: 3px solid var(--hiro-navy);
+}
+.slidev-layout h2.long { font-size: 32px; }
+.slidev-layout h3 { font-size: 26px; font-weight: 700; color: var(--hiro-blue); line-height: 1.5; margin: 0 0 10px; }
+.slidev-layout p { margin: 10px 0; line-height: 1.6; }
+.slidev-layout strong { color: var(--hiro-navy); font-weight: 700; }
+.slidev-layout a { color: var(--hiro-blue); text-decoration: underline; text-underline-offset: 3px; border: 0; }
+.slidev-layout ul, .slidev-layout ol { margin: 6px 0 6px 1.1em; padding: 0; }
+.slidev-layout ul { list-style: disc; }
+.slidev-layout li { line-height: 1.6; margin: 6px 0; }
+.slidev-layout li::marker { color: var(--hiro-blue); }
+.slidev-layout mark { background: var(--hiro-hl-bg); color: inherit; padding: 0 4px; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--hiro-hl-line); }
+
+/* ---------- 章タグ・要点・出典 ---------- */
+.section-tag {
+  display: inline-block; align-self: flex-start;
+  font-size: 17px; font-weight: 700; letter-spacing: .08em; line-height: 1.5;
+  color: var(--hiro-blue); background: var(--hiro-blue-bg);
+  border: 1px solid var(--hiro-blue-line); border-radius: 999px;
+  padding: 2px 14px; margin: 0 0 8px !important;
+}
+.takeaway {
+  margin: auto 0 0 !important;
+  padding: 14px 22px; background: var(--hiro-blue-bg); border-left: 5px solid var(--hiro-blue);
+  font-size: 26px; line-height: 1.5; font-weight: 500; color: var(--hiro-navy);
+}
+.takeaway.purple { background: var(--hiro-purple-bg); border-left-color: var(--hiro-purple); }
+.source { margin: auto 0 0 !important; font-size: 16px; line-height: 1.5; color: var(--hiro-muted); }
+.takeaway + .source { margin-top: 8px !important; }
+blockquote + .source { margin-top: 8px !important; }
+/* 中身と要点の間のすき間：直前の部品の下に余白を足す */
+.slidev-layout > :not(.takeaway):not(.source):has(+ .takeaway) { margin-bottom: 18px; }
+
+.muted { color: var(--hiro-muted); }
+.small { font-size: 20px; }
+.lead { font-size: 30px; line-height: 1.55; }
+.center-text { text-align: center; }
+.note-line { font-size: 21px; color: var(--hiro-muted); margin: 12px 0 0 !important; }
+
+/* ---------- 表紙（layout: cover） ---------- */
+.slidev-layout.cover {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 96px;
+}
+.slidev-layout.cover .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--hiro-blue); margin: 0 0 14px; }
+.slidev-layout.cover h1 { font-size: 60px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 4px solid var(--hiro-navy); }
+.slidev-layout.cover .subtitle { font-size: 28px; color: var(--hiro-muted); line-height: 1.5; margin: 0; }
+.slidev-layout.cover .author { font-size: 24px; margin-top: 44px; }
+.slidev-layout.cover .meta { font-size: 18px; color: var(--hiro-muted); margin-top: 4px; }
+
+/* ---------- 章の扉（layout: section） ---------- */
+.slidev-layout.section { display: flex; flex-direction: column; justify-content: center; padding: 60px 96px; }
+.slidev-layout.section .no { font-size: 22px; font-weight: 700; color: var(--hiro-blue); letter-spacing: .1em; margin: 0; }
+.slidev-layout.section h1 { margin: 6px 0 12px; }
+.slidev-layout.section p { color: var(--hiro-muted); font-size: 26px; }
+
+/* ---------- 目次 ---------- */
+.agenda { list-style: none !important; margin: 4px 0 0 !important; padding: 0; display: grid; gap: 10px; counter-reset: ag; }
+.agenda li {
+  counter-increment: ag; margin: 0; display: grid; grid-template-columns: 64px 300px 1fr; align-items: baseline;
+  padding: 12px 18px; border: 1px solid var(--hiro-card-line); border-radius: 12px; background: var(--hiro-card-bg);
+}
+.agenda li::before { content: counter(ag, decimal-leading-zero); font-weight: 800; color: var(--hiro-blue); font-size: 24px; }
+.agenda li b, .agenda li strong { font-size: 26px; color: var(--hiro-navy); }
+.agenda li span { font-size: 20px; color: var(--hiro-muted); }
+.agenda li.now { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
+
+/* ---------- カード（Card / Compare / Flow） ---------- */
+.hiro-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--hiro-card-bg); border: 1px solid var(--hiro-card-line); border-radius: 14px;
+  padding: 14px 16px 12px;
+}
+.hiro-card.is-highlight { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
+.hiro-card-title { font-size: 21px; font-weight: 700; color: var(--hiro-navy); text-align: center; line-height: 1.4; margin: 2px 0 12px !important; }
+.hiro-card-body {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  background: #fff; border: 1px solid var(--hiro-card-inner-line); border-radius: 10px;
+  padding: 16px 18px; font-size: 22px; line-height: 1.55; min-height: 0;
+}
+.hiro-card.is-highlight .hiro-card-body { border-color: var(--hiro-hl-inner-line); }
+.hiro-card-body > :first-child { margin-top: 0; }
+.hiro-card-body > :last-child { margin-bottom: 0; }
+.hiro-card-body p { margin: 6px 0; }
+.hiro-card-body li { margin: 3px 0; }
+.hiro-card-body img { display: block; margin: 0 auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.hiro-card-body.center-body { align-items: center; text-align: center; }
+.hiro-card-body .big { font-size: 34px; font-weight: 800; color: var(--hiro-navy); line-height: 1.3; text-align: center; }
+.hiro-card-caption { font-size: 17px; color: var(--hiro-muted); text-align: center; line-height: 1.45; margin: 10px 0 0 !important; }
+.hiro-card.plain .hiro-card-body { background: transparent; border: 0; padding: 0; }
+
+.hiro-row { display: flex; align-items: stretch; gap: 14px; margin: 6px 0; min-height: 0; }
+.hiro-row > .hiro-card { flex: 1 1 0; }
+.hiro-row > .hiro-arrow { flex: none; align-self: center; }
+.hiro-row.cols-2 > .hiro-card, .hiro-row.cols-3 > .hiro-card { flex: 1 1 0; }
+
+/* 矢印（FlowArrow）。色は紺・青だけ */
+.hiro-arrow { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--hiro-blue); }
+.hiro-arrow svg { width: 52px; height: 22px; overflow: visible; }
+.hiro-arrow svg.v { width: 22px; height: 52px; }
+.hiro-arrow.down { flex-direction: row; gap: 8px; }
+.hiro-arrow.left svg { transform: rotate(180deg); }
+.hiro-arrow-label { font-size: 15px; font-weight: 700; color: var(--hiro-blue); line-height: 1.3; text-align: center; max-width: 110px; }
+
+/* 大きな数字（BigNumber） */
+.hiro-big { text-align: center; }
+.hiro-big .value { font-size: 96px; font-weight: 800; color: var(--hiro-navy); line-height: 1.05; letter-spacing: -.01em; }
+.hiro-big .unit { font-size: 36px; font-weight: 700; color: var(--hiro-navy); margin-left: 6px; }
+.hiro-big .label { font-size: 20px; color: var(--hiro-muted); line-height: 1.45; margin: 8px 0 0; }
+
+/* ---------- 図・表・引用・コード ---------- */
+.figure { margin: 0; text-align: center; min-height: 0; }
+.figure img { display: block; margin: 0 auto; max-width: 100%; height: 400px; object-fit: contain; }
+.figure.short img { height: 300px; }
+.figure.tall img { height: 460px; }
+.caption { font-size: 16px; line-height: 1.5; color: var(--hiro-muted); text-align: center; margin: 8px 0 0 !important; }
+
+.slidev-layout table { width: 100%; border-collapse: collapse; font-size: 22px; margin: 6px 0; }
+.slidev-layout th { text-align: left; color: var(--hiro-navy); font-weight: 700; background: #f2f5f8; border-bottom: 2px solid var(--hiro-navy); padding: 10px 14px; }
+.slidev-layout td { border-bottom: 1px solid var(--hiro-line); padding: 10px 14px; vertical-align: top; line-height: 1.5; }
+.slidev-layout tr.hl td, .slidev-layout td.hl { background: var(--hiro-hl-bg); }
+.slidev-layout table.compact { font-size: 19px; }
+.slidev-layout table.compact th, .slidev-layout table.compact td { padding: 6px 12px; }
+
+.slidev-layout blockquote {
+  margin: 8px 0 0; padding: 18px 24px; background: var(--hiro-blue-bg); border-left: 5px solid var(--hiro-blue);
+  border-radius: 4px; color: var(--hiro-text); font-size: 26px; line-height: 1.6; font-style: normal;
+}
+.slidev-layout blockquote p { margin: 0; }
+.slidev-layout blockquote p + p { margin-top: 8px; }
+
+.slidev-layout pre.slidev-code, .slidev-layout .slidev-code-wrapper pre {
+  border: 1px solid var(--hiro-line); border-radius: 8px; background: #f6f8fa !important;
+}
+.slidev-layout .slidev-code-wrapper { margin: 6px 0; }
+.slidev-layout :not(pre) > code {
+  font-size: .88em; background: #eef2f6; color: var(--hiro-navy); padding: 1px 6px; border-radius: 4px;
+}
+/* 行の強調（```ts {2-3}）は、強調していない行を Slidev が薄くする。色は足さない */
+.filename { display: inline-block; font-family: var(--slidev-font-mono, monospace); font-size: 15px; color: #fff; background: var(--hiro-navy); padding: 3px 12px; border-radius: 6px 6px 0 0; margin: 0 0 -6px; align-self: flex-start; }
+
+/* ---------- まとめ ---------- */
+.summary { font-size: 30px; font-weight: 700; color: var(--hiro-navy); line-height: 1.5; margin: 0 0 14px !important; }
+
+/* ---------- ページ番号と進み具合（global-bottom.vue） ---------- */
+.hiro-bottom { position: absolute; inset: auto 0 0 0; height: 0; pointer-events: none; }
+.hiro-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--hiro-blue); opacity: .85; }
+.hiro-progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #edf1f4; }
+.hiro-pageno { position: absolute; right: 22px; bottom: 12px; font-size: 15px; color: var(--hiro-muted); font-variant-numeric: tabular-nums; }
+
+/* 段階表示（v-click）の消え方：場所は残して見えなくする（Slidev の既定と同じ） */
+.slidev-vclick-hidden { opacity: 0 !important; pointer-events: none; }

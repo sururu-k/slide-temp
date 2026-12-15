@@ -1,0 +1,9 @@
+node_modules
+dist/
+exports/
+.slidev/
+*.local
+.DS_Store
+# 撮った画像・書き出した PDF（必要なら発表フォルダに意図して置く）
+shots/
+*.pdf

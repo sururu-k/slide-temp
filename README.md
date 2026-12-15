@@ -1,0 +1,98 @@
+# slide-temp
+
+村上 大岳のスライドのテンプレート。[Slidev](https://sli.dev) で書き、GitHub Pages に出す。
+
+- **1 発表 = 1 フォルダ**：スライド（`slides.md`）と一緒に、企画・素材・参考文献・記事・コードラボを同じフォルダに置く
+- **見た目はテーマに 1 つ**：白地、紺の見出しと下線、角の丸いカード（答えの側だけ薄い黄色）、青の矢印、章タグ、要点の帯、出典の行、ページ番号と進み具合のバー
+- **AI に作らせる仕組み**：`.claude/skills/` に、スライド・記事・コードラボを作る手順（スキル）を置いた
+
+見本（template）の公開版：<https://sururu-k.github.io/slide-temp/template/>（push して Pages を有効にした後）
+
+## 使い方
+
+Node.js 22.12 以上が要る。
+
+```sh
+npm install                                   # 初回だけ
+
+# 1. 新しい発表フォルダを作る（template/ を slides/<名前>/ に写す）
+npm run new -- two-factor-auth "なぜ二段階認証は安全なのか"
+
+# 2. slides/two-factor-auth/slides.md を書く（template/slides.md に全部の部品の見本がある）
+
+# 3. 手元で見る（http://localhost:3030 。書き換えるとすぐ反映される）
+npm run dev -- slides/two-factor-auth/slides.md
+
+# 4. ビルドして、全スライドを撮って確かめる（はみ出し・重なり・画像・発表者メモ）
+npx slidev build slides/two-factor-auth/slides.md --out dist/two-factor-auth
+npm run check -- dist/two-factor-auth --md slides/two-factor-auth/slides.md --out shots/two-factor-auth
+
+# 5. PDF にする（発表者メモのページつき）
+npm run pdf -- dist/two-factor-auth two-factor-auth.pdf --md slides/two-factor-auth/slides.md --notes
+
+# 6. GitHub Pages に出す：main に push すると .github/workflows/deploy.yml がビルドして公開する
+git push
+```
+
+GitHub Pages は、初回だけ Settings → Pages → Source を「GitHub Actions」にする。公開の URL は `https://<ユーザー>.github.io/<リポジトリ名>/<発表フォルダ名>/`。一覧のページが `https://<ユーザー>.github.io/<リポジトリ名>/` にできる。
+
+手元で公開と同じ形を作るなら：`BASE=/slide-temp/ npm run build:all`（`dist/` に全部の発表と一覧ができる）。
+
+## フォルダの形
+
+```
+slide-temp/
+├── template/                 1 発表の雛形（npm run new がここを写す）
+│   ├── slides.md             スライド（Slidev）。全部の部品が 1 枚ずつ入った見本
+│   ├── PRD.md                企画：だれに、何を、何分で、一言で言うと
+│   ├── draft.md              素材：メモ・引用の出どころ
+│   ├── references.md         参考文献：元の論文・規格・記録
+│   ├── article.md            同じ内容の記事版
+│   ├── codelab/claat.md      手を動かす手順（claat 形式、任意）
+│   ├── sandbox/              動くデモ・検証のコード（任意）
+│   └── img/                  画像（スライドと記事で共有）
+├── slides/<発表名>/          本物の発表はここに置く（push すると全部公開される）
+├── theme/                    見た目（Slidev のテーマ）
+│   ├── styles/index.css      色・文字・カード・章タグ・要点の帯など
+│   ├── components/           Card・Compare・Row・FlowArrow・BigNumber
+│   ├── global-bottom.vue     ページ番号と進み具合のバー
+│   └── package.json          キャンバス 1280×720、Noto Sans JP、hash のルーター
+├── scripts/
+│   ├── new.cjs               新しい発表フォルダを作る
+│   ├── check.cjs             全スライドを撮って確かめる
+│   ├── export-pdf.cjs        PDF にする
+│   └── build-all.cjs         全部の発表をビルドして dist/ にまとめる
+├── .claude/
+│   ├── skills/               slide-creater・article-creater・codelab-creater
+│   └── agents/slide-agent.md
+└── .github/workflows/deploy.yml
+```
+
+## 部品（スライドの中で使う）
+
+| 部品 | 書き方 |
+|---|---|
+| 章タグ | `<p class="section-tag">章の名前</p>` を見出しの上に |
+| 見出し | `## 問いか主張`（下に紺の線） |
+| 要点の帯 | `<p class="takeaway">結論を 1 つ</p>`（下に寄る）。限界・注意は `takeaway purple` |
+| 出典の行 | `<p class="source">著者, 題, 出した所, 年</p>` |
+| カード | `<Card title="見出し" caption="説明" highlight>中身</Card>` |
+| 比べる | `<Compare left="これまで" right="これから">` に `<template #left>`・`<template #right>` |
+| 並べる | `<Row>` の中に `<Card>` と `<FlowArrow />` |
+| 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />` |
+| 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
+| 表・コード・引用・段階表示・発表者メモ | Slidev の書き方のまま（`template/slides.md` を見る） |
+
+細かい作法と壊れやすい所は [`.claude/skills/slide-creater/SKILL.md`](.claude/skills/slide-creater/SKILL.md) にまとめた。
+
+## AI に作らせる
+
+Claude Code などでこのリポジトリを開き、「○○の発表を作って」と頼むと `.claude/skills/slide-creater` の手順で発表フォルダを作る。記事は `article-creater`、コードラボは `codelab-creater`。
+
+## 謝辞
+
+1 発表 = 1 フォルダの形と、スキルで作らせる仕組みは、[tanahiro2010/slides](https://github.com/tanahiro2010/slides)（MIT）の設計を参考にした。中身と文章は、このリポジトリのために書いた。
+
+## ライセンス
+
+MIT（[LICENSE](LICENSE)）。

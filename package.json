@@ -1,0 +1,25 @@
+{
+  "name": "slide-temp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "村上 大岳のスライドのテンプレート（Slidev）。1 発表 = 1 フォルダ",
+  "license": "MIT",
+  "author": "村上 大岳",
+  "type": "commonjs",
+  "scripts": {
+    "new": "node scripts/new.cjs",
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "build:all": "node scripts/build-all.cjs",
+    "check": "node scripts/check.cjs",
+    "pdf": "node scripts/export-pdf.cjs",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.3.1",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
+  }
+}

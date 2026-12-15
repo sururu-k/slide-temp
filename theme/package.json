@@ -1,0 +1,35 @@
+{
+  "name": "slidev-theme-hiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "白地・紺の見出し・枠のカード。村上 大岳のスライドの見た目",
+  "license": "MIT",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "engines": {
+    "slidev": ">=52.0.0"
+  },
+  "slidev": {
+    "colorSchema": "light",
+    "defaults": {
+      "canvasWidth": 1280,
+      "aspectRatio": "16/9",
+      "routerMode": "hash",
+      "colorSchema": "light",
+      "transition": "none",
+      "lineNumbers": false,
+      "drawings": {
+        "enabled": false
+      },
+      "fonts": {
+        "sans": "Noto Sans JP",
+        "mono": "JetBrains Mono",
+        "weights": "400,500,700,800",
+        "fallbacks": true
+      },
+      "preloadImages": false
+    }
+  }
+}
