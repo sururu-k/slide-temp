@@ -55,8 +55,9 @@ slide-temp/
 ├── slides/<発表名>/          本物の発表はここに置く（push すると全部公開される）
 ├── theme/                    見た目（Slidev のテーマ）
 │   ├── styles/index.css      色・文字・カード・要点の帯など
-│   ├── components/           Card・Compare・Row・FlowArrow・BigNumber
+│   ├── components/           Card・Compare・Row・FlowArrow・BigNumber・Icon・IconCard・TechStack・StepFlow
 │   ├── layouts/ippon.vue     文字だけの 1 枚
+│   ├── icons/                同梱のアイコン（Material Symbols・技術のロゴ。LICENSES.md に出どころ）
 │   ├── global-bottom.vue     ページ番号と進み具合のバー
 │   └── package.json          キャンバス 1280×720、Noto Sans JP、hash のルーター
 ├── scripts/
@@ -80,7 +81,11 @@ slide-temp/
 | カード | `<Card title="見出し" caption="説明" highlight>中身</Card>` |
 | 比べる | `<Compare left="これまで" right="これから">` に `<template #left>`・`<template #right>` |
 | 並べる | `<Row>` の中に `<Card>` と `<FlowArrow />` |
-| 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />` |
+| 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />`。`count` で 0 から数え上がる |
+| アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` |
+| アイコンのカード | `<IconCard icon="key" title="…" caption="…" />` |
+| 技術スタック | `<TechStack :items="['python', 'rust']" :at="1" />`（ロゴと名前のチップ。1 つずつ出せる） |
+| 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{ icon, title, caption, note }]" />`（今の段だけ強調。`autoplay` で自動） |
 | 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
 | 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ |
 | 段階表示 | `v-click` を付けると、下からふわっと浮き上がる |
@@ -90,6 +95,8 @@ slide-temp/
 いつ使うかの目安：
 
 - **文字だけの 1 枚**：章の切り替わりと、問いと答えの間に。一言は短く（大で 13 字、特大で 9 字まで）、1 本の発表で 4〜5 枚まで
+- **アイコン・技術スタック**：アイコンは言葉の目印。必ず名前を横か下に書く。技術スタックは名前つきのチップで 5〜8 個まで
+- **手順を 1 段ずつ（StepFlow）**：3〜6 段の流れを、話しながら進めるとき
 - **組み上がる図**：仕組み・流れ・対比を、話す順に 1 段ずつ見せたいとき。1 枚に 3〜7 段。最後の段階で図が完成するようにする（PDF には最後の段階が出る）
 
 細かい作法と壊れやすい所は [`.claude/skills/slide-creater/SKILL.md`](.claude/skills/slide-creater/SKILL.md) にまとめた。

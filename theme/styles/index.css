@@ -183,6 +183,8 @@ blockquote + .source { margin-top: 8px !important; }
 .slidev-layout th { text-align: left; color: var(--hiro-navy); font-weight: 700; background: #f2f5f8; border-bottom: 2px solid var(--hiro-navy); padding: 10px 14px; }
 .slidev-layout td { border-bottom: 1px solid var(--hiro-line); padding: 10px 14px; vertical-align: top; line-height: 1.5; }
 .slidev-layout tr.hl td, .slidev-layout td.hl { background: var(--hiro-hl-bg); }
+/* アイコンつきの見出しの列は折り返さない */
+.slidev-layout td:first-child:has(svg) { white-space: nowrap; }
 .slidev-layout table.compact { font-size: 19px; }
 .slidev-layout table.compact th, .slidev-layout table.compact td { padding: 6px 12px; }
 
@@ -258,4 +260,73 @@ svg .slidev-vclick-target { transform-box: fill-box; }
   .slidev-vclick-target, .draw, .hiro-arrow line, .hiro-arrow polyline { transition: none !important; }
   .slidev-vclick-hidden { translate: none !important; }
   [class*="-enter-active"], [class*="-leave-active"] { transition: none !important; }
+}
+
+/* ---------- アイコン（Icon・IconCard） ---------- */
+.hiro-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.22em; line-height: 1; flex: none; }
+.hiro-icon .hiro-icon-svg { display: contents; }
+.hiro-icon svg, .hiro-icon img { width: 100%; height: 100%; display: block; }
+.hiro-icon-missing {
+  width: 100%; height: 100%; border-radius: 999px; background: var(--hiro-blue-bg); color: var(--hiro-navy);
+  border: 1px solid var(--hiro-blue-line); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .55em;
+}
+.hiro-iconcard-icon { margin: 0 auto 6px; }
+.hiro-iconcard-text { font-size: 20px; text-align: center; line-height: 1.5; }
+
+/* ---------- 技術スタック（TechStack） ---------- */
+.hiro-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 8px 0; }
+.hiro-card-body .hiro-stack { justify-content: center; margin: 0; }
+.hiro-stack-title { font-size: 18px; font-weight: 700; color: var(--hiro-muted); letter-spacing: .06em; min-width: 7em; }
+.hiro-chip {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 12px;
+  background: #fff; border: 1px solid var(--hiro-card-line); border-radius: 999px;
+  font-size: 22px; font-weight: 700; color: var(--hiro-navy); line-height: 1.2;
+  box-shadow: 0 1px 2px rgba(24, 51, 76, .06);
+}
+.hiro-stack.size-l .hiro-chip { font-size: 28px; padding: 12px 24px 12px 16px; }
+
+/* ---------- 手順を 1 段ずつ（StepFlow） ---------- */
+.hiro-steps { display: flex; flex-direction: column; gap: 26px; margin: 4px 0; }
+.hiro-steps-note { min-height: 58px; background: var(--hiro-hl-bg); border: 1px solid var(--hiro-hl-line); border-radius: 12px; padding: 12px 20px; }
+.hiro-steps-note p { margin: 0 !important; font-size: 22px; font-weight: 700; color: var(--hiro-navy); line-height: 1.5; }
+.hiro-steps-note b { color: var(--hiro-blue); margin-right: 4px; }
+.hiro-steps-row { display: flex; align-items: stretch; }
+.hiro-step {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 250px; padding: 22px 10px 18px; background: #fff; border: 1.5px solid #d3dbe3; border-radius: 14px; text-align: center;
+  transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.hiro-step .t { margin: 4px 0 0 !important; font-size: 21px; font-weight: 700; color: var(--hiro-navy); line-height: 1.35; }
+.hiro-step .c { margin: 0 !important; font-size: 16px; color: var(--hiro-muted); line-height: 1.4; }
+.hiro-step.current { border: 2.5px solid var(--hiro-blue); box-shadow: 0 0 0 6px rgba(31, 95, 158, .12), 0 6px 18px rgba(31, 95, 158, .18); }
+.hiro-step.todo { opacity: .32; }
+.hiro-steps-link { flex: 0 0 52px; position: relative; display: flex; align-items: center; color: #b7c3ce; transition: color .35s ease; }
+.hiro-steps-link svg { width: 100%; height: 16px; }
+.hiro-steps-link.done { color: var(--hiro-blue); }
+.hiro-steps-link.active + .hiro-step.todo { opacity: .32; }
+.hiro-steps-dot {
+  position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin-top: -5px; border-radius: 999px;
+  background: var(--hiro-blue); box-shadow: 0 0 0 4px rgba(31, 95, 158, .18);
+  animation: hiro-travel 1.4s ease-in-out infinite;
+}
+@keyframes hiro-travel { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 10px); opacity: 0; } }
+.hiro-steps-marker { position: absolute; width: 0; height: 0; overflow: hidden; }
+.hiro-note-enter-active, .hiro-note-leave-active { transition: opacity .25s ease, translate .25s ease; }
+.hiro-note-enter-from { opacity: 0; translate: 0 8px; }
+.hiro-note-leave-to { opacity: 0; translate: 0 -8px; }
+
+/* ---------- 流れる線・動く点（SVG の中で使う） ----------
+   <path class="flow-line" d="…" />：破線が流れ続ける（データが流れている様子）
+   <circle class="hiro-dot" r="6"><animateMotion dur="1.6s" repeatCount="indefinite" path="…" /></circle>：点が線の上を動く */
+.flow-line { stroke-dasharray: 8 8; animation: hiro-march 1s linear infinite; }
+@keyframes hiro-march { to { stroke-dashoffset: -16; } }
+.hiro-dot { fill: var(--hiro-blue); }
+
+/* ---------- 目次で今の章だけ濃く（agenda focus） ---------- */
+.agenda.focus li:not(.now) { opacity: .35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .hiro-steps-dot { animation: none !important; }
+  .hiro-steps-dot { display: none; }
 }

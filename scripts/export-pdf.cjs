@@ -79,6 +79,7 @@ const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;'
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+    await page.addInitScript(() => { window.__hiroStill = true; }); // 数え上がる数字などを最後の状態にする
     await page.goto(`${base}#/1`, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForSelector('.slidev-page-1 .slidev-layout', { timeout: 30000 });
     // 操作ボタンを隠し、動き（切り替え・浮き上がり・線を描く）を止める。止まった状態を撮る
@@ -95,6 +96,7 @@ const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;'
       await page.waitForSelector(`.slidev-page-${n} .slidev-layout`, { timeout: 15000 });
       await page.waitForFunction((n) => [...document.querySelectorAll(`.slidev-page-${n} img`)].every(i => i.complete), n, { timeout: 8000 }).catch(() => {});
       await page.evaluate(() => document.fonts && document.fonts.ready);
+      await page.evaluate(() => document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations()));
       await page.waitForTimeout(250);
       await page.mouse.move(0, 0);
       shots.push((await page.screenshot({ type: 'png' })).toString('base64'));

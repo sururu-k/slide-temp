@@ -20,6 +20,8 @@
     "@slidev/theme-default": "^0.25.0"
   },
   "devDependencies": {
+    "@iconify-json/logos": "^1.2.0",
+    "@iconify-json/material-symbols": "^1.2.0",
     "playwright-chromium": "^1.66.0"
   }
 }

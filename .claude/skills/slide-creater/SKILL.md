@@ -11,6 +11,7 @@ description: このリポジトリで、スライド・発表資料・デッキ�
 
 1. `references/style.md`：作法（1 枚 1 メッセージ、出典は元の論文、過大な主張をしない、文は短く、色）。**必ず読む。**
 2. `references/components.md`：部品の書き方と、見た目の決まり（カード・矢印・黄色の使い方）
+   - `references/reference-decks.md`：参考にした Slidev のスライドから分かった、アイコン・動き・レイアウトの使い方
 3. `template/slides.md`：部品の見本。ここから写して直す
 4. 日本語の文を書くなら、使える環境では natural-japanese スキルも使う
 
@@ -44,7 +45,7 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 | 部品 | 書き方 | 使う所 |
 |---|---|---|
 | 表紙 | 1 枚目の頭に `layout: cover`。`eyebrow`・`# 題`・`subtitle`・`author`・`meta` | 1 枚目 |
-| 目次 | `<ol class="agenda">` に `<li><b>章</b><span>一言</span></li>`。今の章は `li class="now"` | 2 枚目 |
+| 目次 | `<ol class="agenda">` に `<li><b>章</b><span>一言</span></li>`。今の章は `li class="now"`、ほかを薄くするなら `agenda focus` | 2 枚目・章の切り替わり |
 | 章の扉 | `layout: section` に `<p class="no">01</p>`・`# 章名`・一言 | 長い発表の章の切れ目だけ |
 | 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ。強調は `**…**` | 章の切り替わり、問いと答えの間 |
 | 見出し | `## …`（紺の線つき）。長いときは `<h2 class="long">` | 全部 |
@@ -54,7 +55,11 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 | 比べる | `<Compare left right left-caption right-caption label highlight height>` ＋ `<template #left>`・`<template #right>` | 二つの対比 |
 | 並べる | `<Row height>` の中に `<Card>` と `<FlowArrow />` | 流れ・三つ並べる |
 | 矢印 | `<FlowArrow dir="right/left/down" label>` | カードの間 |
-| 大きな数字 | `<BigNumber value unit label>` | 結果の数字 |
+| 大きな数字 | `<BigNumber value unit label>`。`count` で 0 から数え上がる | 結果の数字 |
+| アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` | 文中・カード・図 |
+| アイコンのカード | `<IconCard icon title caption highlight>` | 要素・役割を並べる |
+| 技術スタック | `<TechStack :items="['python','rust']" :at="1" size="l" title>` | 使った道具・言語 |
+| 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{icon,title,caption,note}]">`。`autoplay` で自動 | ログインの流れ・処理の段 |
 | 図 | `<div class="figure">`（400px）/`figure short`/`figure tall` ＋ `<p class="caption">` | 図・写真 |
 | 表 | Markdown の表。細かいときは `<table class="compact">`。強調の行は `<tr class="hl">` | 比較 |
 | コード | ```` ```python {all|4-5|6-9} ```` と、上に `<p class="filename">` | 実物のコード |
@@ -68,6 +73,11 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 色は紺・青（限界・注意だけ紫）と、答えの側のカードの薄い黄色だけ。**オレンジ・テラコッタ系は使わない。**
 
 ## 文字だけの 1 枚と、組み上がる図の使いどころ
+
+- **アイコン**：言葉の代わりではなく、言葉の目印。アイコンの下か横に、必ず名前を書く。1 枚の中では同じアイコン集・同じ太さにそろえる。色は紺（強調は青）。
+- **技術スタック**：「何で作ったか・何で動くか」を見せる 1 枚に。ロゴは名前つきのチップで、5〜8 個まで。ロゴの色・形は変えない。
+- **手順を 1 段ずつ（StepFlow）**：3〜6 段の流れを、話しながら 1 段ずつ進めるとき。自動で回す `autoplay` は、話しながら眺めてもらう図だけ。
+- **数え上がる数字**：結論の数字 1 つか 2 つだけ。何でも数え上げない。
 
 - **文字だけの 1 枚（ippon）**：章の切り替わりと、問いと答えの間に置く。一言は短く強く（大で 13 字、特大で 9 字くらいまで）。説明はしない（説明は次のスライドと発表者メモ）。1 本の発表で 4〜5 枚まで。続けて 2 枚置かない。紺地（`tone: navy`）は「答え」や「転換」に取っておく。
 - **組み上がる図**：仕組み・流れ・対比を、話す順に 1 段ずつ見せたいとき。1 枚に 3〜7 段まで。最後の段階で図が完成し、それだけで読めるようにする（PDF と check は最後の段階を撮る）。段ごとに発表者メモに「クリック。〜」と書く。
@@ -90,6 +100,9 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 - **スライドに直接書く SVG では `font-size="20"` と書かない**。Slidev の UnoCSS（attributify）が `font-size-20`（80px）と読んで、文字が 4 倍になる。`style="font-size:20px"` と書く。`img/` の SVG ファイルは関係ない。
 - **線を描く（`.draw`）には `pathLength="1"` が要る**。ない線は、描かれずにふっと出るだけになる。
 - **ippon の一言が 2 行に折れたら短くする**（文字を小さくしない）。
+- **アイコンは、同梱の物か carbon・ph だけを使う**。`<material-symbols-… />`・`<logos-… />` は `npm install` の後でないとビルドが止まる。同梱にない名前の `<Icon>` は頭文字の丸になる。足し方は `theme/icons/LICENSES.md`。
+- **StepFlow はクリックを `段の数 − 1` 回使う**。同じスライドのほかの v-click とは、番号（`at`）をずらす。
+- **自動で動く部品（StepFlow の autoplay、BigNumber の count、`.flow-line`、animateMotion）は、check と PDF では止まる**。最後の状態で読めるように作る。
 - **`global-bottom.vue` の `data-page`・`data-total` を消さない**。check.cjs と export-pdf.cjs が枚数を知るのに使う。
 
 ## 確かめ方

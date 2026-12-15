@@ -132,6 +132,54 @@ v-click で出る要素は、下から 14px ふわっと浮き上がる（0.35 �
 - 1 枚に 3〜7 段まで。最後の段階で図が完成するようにする
 - 確かめるときは `npm run check -- … --steps <番号>` で段階ごとに撮る
 
+## アイコン（Icon・IconCard）
+
+```md
+<Icon name="lock" />                               Material Symbols（同梱。色は文字の色）
+<Icon name="lock" size="48px" color="var(--hiro-blue)" />
+<Icon name="logo:rust" size="40px" />              技術のロゴ（同梱。ロゴの色のまま）
+<carbon-information />  <ph-key />                 Slidev が持っているアイコン集（carbon・ph）
+<IconCard icon="key" title="知っている物" caption="パスワード" />
+```
+
+- 同梱の Material Symbols（`theme/icons/material/`）：key, password, smartphone, lock, lock_open, verified_user, shield, person, group, dns, calculate, schedule, timer, fingerprint, phishing, warning, check_circle, cancel, cloud, database, code, terminal, mail, encrypted, sync, bolt, search, link, devices, login, block, visibility_off, help, lightbulb, settings, description, school, arrow_forward
+- 同梱のロゴ（`theme/icons/logos/`）：rust, typescript, javascript, python, go, nodejs, react, vue, docker, github, ethereum, solidity, webassembly, cloudflare, postgresql（Lean はない。頭文字の丸で出る）
+- carbon の名前は <https://icones.js.org/collection/carbon>、ph は <https://icones.js.org/collection/ph> で探す
+- 意味のあるアイコンには `label`（読み上げ用）を付ける。名前の文字が横にあるなら要らない
+
+## 技術スタック（TechStack）
+
+```md
+<TechStack :items="['python', 'typescript', 'go', 'rust']" :at="1" size="l" />
+<TechStack title="動かす所" :items="['docker', { name: 'lean', label: 'Lean 4' }]" />
+```
+
+- `at`：その番号のクリックから 1 つずつ出す。省くと最初から全部
+- `Card` の中に入れると、見出しと説明が付けられる（見本の 12 枚目）
+
+## 手順を 1 段ずつ（StepFlow）
+
+```md
+<StepFlow :at="1" :steps="[
+  { icon: 'password', title: 'パスワード', caption: '知っている物', note: 'パスワードを打つ' },
+  { icon: 'smartphone', title: '6 桁', caption: '持っている物', note: '端末の 6 桁を打つ' },
+  { icon: 'lock_open', title: '入れる', note: '二つとも合えば入れる' },
+]" />
+```
+
+- 今の段は青い枠と淡い光、先の段は薄い、前の段はふつう。上の黄色の帯に「①…」と今の段の `note` が出る。今の段へ向かう矢印の上を点が流れる
+- クリックで進む（`段の数 − 1` 回）。`autoplay="3500"` で自動で回る（発表中だけ）
+- PDF と check では最後の段で止まる
+
+## 流れる線・動く点・数え上がる数字
+
+```md
+<path class="flow-line" d="M0 0 H200" stroke="#1f5f9e" />          破線が流れ続ける
+<circle class="hiro-dot" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M300 336 H648" /></circle>
+<BigNumber value="1,000,000" unit="通り" label="…" count />         0 から数え上がる
+<ol class="agenda focus"> … <li class="now"> …                       今の章だけ濃い目次
+```
+
 ## CSS のクラス
 
 | クラス | 使う所 |

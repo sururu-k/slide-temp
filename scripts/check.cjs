@@ -123,6 +123,8 @@ async function notesFromMarkdown(file) {
   page.on('pageerror', e => { if (!harmless.test(String(e))) consoleErrors.push(`#${currentN} ${e}`); });
   page.on('response', r => { if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`); });
 
+  // 数え上がる数字・自動で進む手順を止めて、最後の状態にする（theme/utils/motion.js）
+  await page.addInitScript(() => { window.__hiroStill = true; });
   const finish = async (code) => { await browser.close(); if (server) server.close(); process.exit(code); };
 
   try {
@@ -161,6 +163,8 @@ async function notesFromMarkdown(file) {
       return s && [...s.querySelectorAll('img')].every(im => im.complete);
     }, n, { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => document.fonts && document.fonts.ready);
+    // SVG の中の動き（animateMotion）を止める
+    await page.evaluate(() => document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations()));
     await page.waitForTimeout(250);
 
     const r = await page.evaluate(([n, W, H]) => {

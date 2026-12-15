@@ -60,17 +60,11 @@ caption: 漏れるのは、こちらの落ち度とは限らない
 ## パスワードだけでは、なぜ足りないのか？
 
 <Row height="300px">
-  <Card v-click="1" class="dim" title="使い回す" caption="同じパスワードを、あちこちで使う" center>
-    <div class="big">1 つ</div>
-  </Card>
+  <IconCard v-click="1" class="dim" icon="password" title="使い回す" caption="同じパスワードを、あちこちで使う" />
   <FlowArrow v-click="2" />
-  <Card v-click="2" class="dim" title="どこか一か所で漏れる" caption="こちらの落ち度とは限らない" center>
-    <div class="big">漏洩</div>
-  </Card>
+  <IconCard v-click="2" class="dim" icon="warning" title="どこか一か所で漏れる" caption="こちらの落ち度とは限らない" />
   <FlowArrow v-click="3" />
-  <Card v-click="3" title="ほかでも入られる" caption="漏れた組を、別のサービスで試される" center>
-    <div class="big">全部</div>
-  </Card>
+  <IconCard v-click="3" icon="lock_open" title="ほかでも入られる" caption="漏れた組を、別のサービスで試される" highlight />
 </Row>
 
 <p class="takeaway">パスワードは「知っていること」一つだけ。それが漏れたら、本人と区別がつかない。</p>
@@ -151,13 +145,33 @@ size: xl
 
 ---
 
+## ログインは、どう進むのか？
+
+<StepFlow :at="1" :steps="[
+  { icon: 'password', title: 'パスワード', caption: '知っている物', note: 'いつもどおり、パスワードを打つ' },
+  { icon: 'dns', title: 'サービス', caption: '1 つ目を確かめる', note: 'サービスがパスワードを確かめる' },
+  { icon: 'smartphone', title: '6 桁を求める', caption: '持っている物', note: '合っていたら、手元の端末の 6 桁を求める' },
+  { icon: 'calculate', title: 'アプリが計算', caption: '秘密と時刻から', note: '認証アプリが、秘密と時刻から 6 桁を計算する' },
+  { icon: 'lock_open', title: '入れる', caption: '二つとも合ったとき', note: '二つとも合ったときだけ、入れる' },
+]" />
+
+<p class="takeaway">1 つ目が漏れていても、2 つ目の段で止まる。</p>
+
+<!--
+ログインがどう進むのかを、1 段ずつ見ます。今の段だけが青い枠になり、上の黄色い帯に説明が出ます。
+クリック。サービスがパスワードを確かめます。クリック。合っていたら、手元の端末の 6 桁を求めます。
+クリック。認証アプリが、秘密と時刻から 6 桁を計算します。クリック。二つとも合ったときだけ入れます。
+-->
+
+---
+
 ## 「要素」には、どんな種類があるのか？
 
 | 種類 | 例 | 弱いところ |
 |---|---|---|
-| 知っている物 | パスワード、暗証番号 | 漏れる・推測される・使い回される |
-| 持っている物 | スマートフォンのアプリ、セキュリティキー | なくす・壊れる |
-| 本人の体 | 指紋、顔 | 変えられない。ふつうは端末の鍵を開けるのに使う |
+| <ph-key /> 知っている物 | パスワード、暗証番号 | 漏れる・推測される・使い回される |
+| <ph-device-mobile /> 持っている物 | スマートフォン、セキュリティキー | なくす・壊れる |
+| <ph-fingerprint /> 本人の体 | 指紋、顔 | 変えられない。ふつうは端末の鍵開けに使う |
 
 <p class="note-line">二段階認証＝この中の<strong>ちがう種類</strong>を二つ組み合わせること。パスワードを二つ聞いても二段階にはならない。</p>
 
@@ -221,6 +235,7 @@ caption: 時刻と秘密から、毎回ちがう数を作る
   </g>
   <g v-click="7">
     <path class="draw" pathLength="1" d="M300 336 H660 M650 328 L660 336 L650 344" fill="none" stroke="#1f5f9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle class="hiro-dot" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M300 336 H648" /></circle>
     <text x="480" y="318" style="font-size:20px" font-weight="700" fill="#1f5f9e" text-anchor="middle">打ち込んだ 6 桁を送る</text>
     <text x="480" y="370" style="font-size:18px" fill="#5f6f7c" text-anchor="middle">サービスは自分で計算した 6 桁と比べる</text>
     <text x="480" y="150" style="font-size:20px" fill="#5f6f7c" text-anchor="middle">秘密そのものは</text>
@@ -267,6 +282,31 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 同じ計算をコードにすると、これだけです。
 クリックすると、まず時刻を番号にする所、次に秘密と混ぜて 6 桁に切り詰める所が光ります。
 見せるための短いコードなので、本番では検証済みのライブラリを使ってください。
+-->
+
+---
+
+## 6 桁の計算に、特別な道具は要るのか？
+
+<Row height="300px">
+  <Card title="書ける言語" caption="HMAC があれば、どれでも書ける">
+    <TechStack :items="['python', 'typescript', 'go', 'rust']" :at="1" size="l" />
+  </Card>
+  <Card v-click="5" title="サービスの側（例）" caption="秘密を保存し、計算して比べる所">
+    <TechStack :items="['nodejs', 'postgresql', 'docker', 'cloudflare']" size="l" />
+  </Card>
+</Row>
+
+<p class="note-line"><carbon-information /> 要るのは HMAC（鍵つきのハッシュ）と時刻だけ。多くの言語は HMAC を標準のライブラリに持っている。</p>
+
+<p class="takeaway">特別な道具は要らない。難しいのは、秘密をどこにどう保存するか。</p>
+<p class="source">「サービスの側」は構成の一例（架空）。ロゴは各社・各プロジェクトの商標。</p>
+
+<!--
+6 桁の計算に、特別な道具は要りません。クリックするたびに、書ける言語が一つずつ出ます。
+Python、TypeScript、Go、Rust。どれでも、HMAC と時刻があれば書けます。
+クリック。サービスの側の構成の一例です。これは架空の例です。
+難しいのは計算ではなく、秘密をどこにどう保存するかです。
 -->
 
 ---
@@ -331,10 +371,10 @@ tone: navy
 
 <Row height="330px">
   <Card title="コードが変わる間隔" caption="RFC 6238 が勧める時間の刻み" plain center>
-    <BigNumber value="30" unit="秒" label="この間だけ、同じ 6 桁が使える" />
+    <BigNumber value="30" unit="秒" label="この間だけ、同じ 6 桁が使える" count />
   </Card>
-  <Card title="コードの桁数" caption="RFC 4226 は 6 桁以上を求める" plain center>
-    <BigNumber value="6" unit="桁" label="当てずっぽうで当たるのは 100 万分の 1" />
+  <Card title="6 桁の組み合わせ" caption="RFC 4226 は 6 桁以上を求める" plain center>
+    <BigNumber value="1,000,000" unit="通り" label="当てずっぽうで 1 回で当たるのは、この分の 1" count />
   </Card>
 </Row>
 
