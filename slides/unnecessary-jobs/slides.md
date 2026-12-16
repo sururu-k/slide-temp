@@ -218,19 +218,19 @@ tone: navy
 
 ## 「手段の非効率」から「存在しないはずの仕事」へ
 
-<Compare left="表層の見方（手段と生活費）" right="構造の見方（グレーバーの類型）" highlight height="350px" class="hiro-large">
+<Compare left="表層の見方（手段と生活費）" right="構造の見方（グレーバーの類型）" highlight height="370px" class="hiro-large">
 <template #left>
 
-- 途上国＝インフォーマル就業（生活のための雇用対策）
-- 生徒会＝手続きや連絡が非効率なだけ
+- 途上国＝インフォーマル就業（雇用対策）
+- 生徒会＝手続きが非効率なだけ
 - 対策＝やり方を少し直せば済む
 
 </template>
 <template #right>
 
-- **お飾り役（Flunkies）**：不要な場所に立つホテルの案内係・ドア係
-- **形式埋め（Box tickers）**：「生徒主体」を掲げつつ行動なき書類・手続き
-- 本質＝**仕事がある体裁そのものが目的化している**
+- **お飾り役（Flunkies）**：ホテルの案内係・ドア係
+- **形式埋め（Box tickers）**：行動なき「生徒主体」と書類
+- 本質＝**仕事がある体裁自体が目的化**
 
 </template>
 </Compare>
