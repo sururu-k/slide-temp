@@ -239,11 +239,11 @@ layout: ippon
   <path d="M150 76 V420 M380 76 V420 M810 76 V420" stroke="#d5dbe0" stroke-width="2" stroke-dasharray="4 6" />
   <g v-click="1">
     <path d="M150 112 H800 M790 104 L800 112 L790 120" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="480" y="100" style="font-size:18px" fill="#263746" text-anchor="middle">① ID とパスワード</text>
+    <text x="480" y="100" style="font-size:18px" fill="#263746" text-anchor="middle">ID とパスワード</text>
   </g>
   <g v-click="2">
     <path d="M810 160 H160 M170 152 L160 160 L170 168" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="480" y="148" style="font-size:18px" fill="#263746" text-anchor="middle">② パスワードは合った。次は 6 桁を</text>
+    <text x="480" y="148" style="font-size:18px" fill="#263746" text-anchor="middle">確認 1 OK（知っている）。次は、端末で作った 6 桁を</text>
   </g>
   <g v-click="3">
     <rect x="290" y="188" width="180" height="58" rx="8" fill="#f4f6f8" />
@@ -254,31 +254,31 @@ layout: ippon
   </g>
   <g v-click="4">
     <path d="M150 324 H800 M790 315 L800 324 L790 333" stroke="#1f5f9e" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="560" y="312" style="font-size:21px" font-weight="800" fill="#1f5f9e" text-anchor="middle">③ 492 039（6 桁だけ）</text>
+    <text x="560" y="312" style="font-size:21px" font-weight="800" fill="#1f5f9e" text-anchor="middle">492 039（6 桁だけ）</text>
   </g>
   <g v-click="5">
     <rect x="690" y="340" width="240" height="40" rx="8" fill="#f4f6f8" />
-    <text x="810" y="366" style="font-size:16px" fill="#263746" text-anchor="middle">同じタネ＋時刻で計算して比べる</text>
+    <text x="810" y="366" style="font-size:18px" font-weight="800" fill="#18334c" text-anchor="middle">確認 2：端末で作れたか</text>
   </g>
   <g v-click="6">
     <path d="M810 408 H160 M170 400 L160 408 L170 416" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="480" y="398" style="font-size:18px" fill="#263746" text-anchor="middle">④ 二つとも合った。入れる</text>
+    <text x="480" y="398" style="font-size:18px" fill="#263746" text-anchor="middle">二つとも OK。入れる</text>
   </g>
 </svg>
 </div>
 
-<p class="takeaway" v-click="7">サーバーに届くのはパスワードと 6 桁。<strong>タネはどこにも流れない</strong>。</p>
+<p class="takeaway" v-click="7">確認 2 は「<strong>登録した端末で作れるか</strong>」。届くのは 6 桁だけ。</p>
 
 <!--
 本題との関係：主張 4
 ログインのやり取りを、クライアントとサーバーに分けて見ます。左の二本がクライアント、つまりあなたの手元のブラウザと、スマホの認証アプリです。右がサーバー、ログインする先のサービスです。
 クリック。まずブラウザから、ID とパスワードを送ります。
-クリック。サーバーはパスワードを確かめて、合っていたら次は 6 桁を求めます。
+クリック。サーバーはまずパスワードを確かめます。これが確認 1、「知っているか」です。合っていたら、次は端末で作った 6 桁を求めます。
 クリック。スマホの認証アプリが、登録のときに受け取ったタネと今の時刻から 6 桁を作ります。アプリはサーバーと通信しません。人が画面の数字を読んで、ブラウザに打ちます。
 クリック。ブラウザからサーバーへ送るのは、この 6 桁だけです。
-クリック。サーバーは、自分が持っている同じタネと同じ時刻で計算して、届いた 6 桁と比べます。
+クリック。サーバーは、自分が持っている同じタネと同じ時刻で計算して、届いた 6 桁と比べます。これが確認 2、「登録した端末で作れるか」です。合えば、その 6 桁は登録した端末でしか作れない数なので、端末を持っていると分かります。
 クリック。二つとも合ったときだけ、入れます。
-クリック。サーバーに届いたのはパスワードと 6 桁だけで、タネはどこにも流れていません。次の枚で、6 桁を作る中身を見ます。
+クリック。二回確かめるのは、知っている物と持っている物を別々に確かめるためです。そして、サーバーに届いたのはパスワードと 6 桁だけで、タネはどこにも流れていません。次の枚で、6 桁を作る中身を見ます。
 -->
 
 ---
@@ -423,7 +423,7 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 <div class="hiro-verdict">
   <div class="yes">
     <p class="k">防ぐ</p>
-    <p class="v">漏れたパスワードを試されても、<strong>タネがなければ入れない</strong></p>
+    <p class="v">パスワードが漏れても、<strong>端末がなければ 6 桁を作れない</strong></p>
   </div>
   <div class="no" v-click>
     <p class="k">防がない</p>
