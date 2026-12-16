@@ -225,25 +225,60 @@ layout: ippon
 
 ---
 
-## ログインは、どう進むのか？
+## ログインで、クライアントとサーバーは何をやり取りする？
 
-<div class="hiro-large hiro-middle">
-<StepFlow :at="1" :steps="[
-  { icon: 'password', title: 'パスワード', note: 'いつもどおり、パスワードを打つ' },
-  { icon: 'dns', title: 'サービス', note: 'サービスがパスワードを確かめる' },
-  { icon: 'smartphone', title: '6 桁を求める', note: '合っていたら、手元の端末の 6 桁を求める' },
-  { icon: 'calculate', title: 'アプリが計算', note: '認証アプリが、タネと時刻から 6 桁を計算する。タネは送らない' },
-  { icon: 'lock_open', title: '入れる', note: '二つとも合ったときだけ、入れる' },
-]" />
+<div class="figure">
+<svg viewBox="0 0 960 430" style="height:372px; display:block; margin:0 auto" font-family="M PLUS 2, Meiryo, Hiragino Sans, sans-serif" role="img" aria-label="クライアント（ブラウザと認証アプリ）とサーバーのやり取りの図。サーバーに届くのはパスワードと 6 桁だけで、タネはどこにも流れない">
+  <text x="265" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">クライアント（あなたの手元）</text>
+  <path d="M60 34 H470" stroke="#c4ccd3" stroke-width="2" />
+  <text x="810" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">サーバー（サービス）</text>
+  <path d="M690 34 H930" stroke="#c4ccd3" stroke-width="2" />
+  <text x="150" y="64" style="font-size:19px" font-weight="700" fill="#263746" text-anchor="middle">ブラウザ</text>
+  <text x="380" y="64" style="font-size:19px" font-weight="700" fill="#263746" text-anchor="middle">認証アプリ（スマホ）</text>
+  <text x="810" y="64" style="font-size:19px" font-weight="700" fill="#263746" text-anchor="middle">サービス</text>
+  <path d="M150 76 V420 M380 76 V420 M810 76 V420" stroke="#d5dbe0" stroke-width="2" stroke-dasharray="4 6" />
+  <g v-click="1">
+    <path d="M150 112 H800 M790 104 L800 112 L790 120" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="480" y="100" style="font-size:18px" fill="#263746" text-anchor="middle">① ID とパスワード</text>
+  </g>
+  <g v-click="2">
+    <path d="M810 160 H160 M170 152 L160 160 L170 168" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="480" y="148" style="font-size:18px" fill="#263746" text-anchor="middle">② パスワードは合った。次は 6 桁を</text>
+  </g>
+  <g v-click="3">
+    <rect x="290" y="188" width="180" height="58" rx="8" fill="#f4f6f8" />
+    <text x="380" y="212" style="font-size:16px" fill="#263746" text-anchor="middle">タネ ＋ 今の時刻</text>
+    <text x="380" y="236" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">→ 492 039</text>
+    <path d="M290 268 H160 M170 260 L160 268 L170 276" stroke="#5f6f7c" stroke-width="2" fill="none" stroke-dasharray="6 5" />
+    <text x="225" y="296" style="font-size:16px" fill="#5f6f7c" text-anchor="middle">人が読んで打つ</text>
+  </g>
+  <g v-click="4">
+    <path d="M150 324 H800 M790 315 L800 324 L790 333" stroke="#1f5f9e" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="560" y="312" style="font-size:21px" font-weight="800" fill="#1f5f9e" text-anchor="middle">③ 492 039（6 桁だけ）</text>
+  </g>
+  <g v-click="5">
+    <rect x="690" y="340" width="240" height="40" rx="8" fill="#f4f6f8" />
+    <text x="810" y="366" style="font-size:16px" fill="#263746" text-anchor="middle">同じタネ＋時刻で計算して比べる</text>
+  </g>
+  <g v-click="6">
+    <path d="M810 408 H160 M170 400 L160 408 L170 416" stroke="#18334c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="480" y="398" style="font-size:18px" fill="#263746" text-anchor="middle">④ 二つとも合った。入れる</text>
+  </g>
+</svg>
 </div>
 
-<p class="takeaway">サービスに届くのは 6 桁だけ。<strong>タネは端末から出ない</strong>。</p>
+<p class="takeaway" v-click="7">サーバーに届くのはパスワードと 6 桁。<strong>タネはどこにも流れない</strong>。</p>
 
 <!--
 本題との関係：主張 4
-ログインがどう進むのかを、1 段ずつ見ます。今の段だけが細い線で囲まれ、上に説明が出ます。
-クリック。サービスがパスワードを確かめます。クリック。合っていたら、手元の端末の 6 桁を求めます。
-クリック。認証アプリが、タネと時刻から 6 桁を計算します。タネそのものは送りません。クリック。二つとも合ったときだけ入れます。
+ログインのやり取りを、クライアントとサーバーに分けて見ます。左の二本がクライアント、つまりあなたの手元のブラウザと、スマホの認証アプリです。右がサーバー、ログインする先のサービスです。
+クリック。まずブラウザから、ID とパスワードを送ります。
+クリック。サーバーはパスワードを確かめて、合っていたら次は 6 桁を求めます。
+クリック。スマホの認証アプリが、登録のときに受け取ったタネと今の時刻から 6 桁を作ります。アプリはサーバーと通信しません。人が画面の数字を読んで、ブラウザに打ちます。
+クリック。ブラウザからサーバーへ送るのは、この 6 桁だけです。
+クリック。サーバーは、自分が持っている同じタネと同じ時刻で計算して、届いた 6 桁と比べます。
+クリック。二つとも合ったときだけ、入れます。
+クリック。サーバーに届いたのはパスワードと 6 桁だけで、タネはどこにも流れていません。次の枚で、6 桁を作る中身を見ます。
 -->
 
 ---
