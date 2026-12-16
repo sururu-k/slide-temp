@@ -1,10 +1,10 @@
 /* =====================================================================
    slidev-theme-hiro：村上 大岳のスライドの見た目
-   - 白地。見出しは紺、見出しの下に紺の線
-   - 図が主役：角の丸い薄い灰色のカード（中に白い内側の枠）、上に太字の見出し、下に小さな灰色の説明
-   - 「答え」の側のカードだけ薄い黄色の地。カードの間は紺・青の矢印
-   - 章タグ・要点の帯・出典の行・ページ番号と進み具合のバー
-   差し色はオレンジ・テラコッタ系を使わない。強調は紺・青（限界・注意だけ紫）。
+   - 白地に紺（文字）と灰色（補足）の 2 色。見出しは紺の太字で、線は引かない
+   - カードは枠なし・塗りなし（余白で区切る）。枠と白い内側の面があるのは対比のカード（Compare・Card compare）だけ
+   - 「答え」の側だけ薄い黄色の地。差し色の青は 1 枚に 1 か所まで（限界・注意だけ紫）
+   - 要点は塗り・枠なしの太字 1 文。出典の行・ページ番号と進み具合のバー
+   オレンジ・テラコッタ系、水色の塗りは使わない。
    キャンバスは 1280×720（theme/package.json の canvasWidth）。px はその大きさでの値。
    ===================================================================== */
 
@@ -20,8 +20,8 @@
   --hiro-font-first: "M PLUS 2";
   --hiro-font: var(--hiro-font-first), Meiryo, "メイリオ", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   --hiro-blue: #1f5f9e;
-  --hiro-blue-bg: #eef5fb;
-  --hiro-blue-line: #a9c8e3;
+  --hiro-blue-bg: #f4f6f8;   /* 水色の塗りはやめ、灰色にした */
+  --hiro-blue-line: #d5dbe1;
   --hiro-purple: #6541a5;
   --hiro-purple-bg: #f5f1fc;
   --hiro-text: #263746;
@@ -70,18 +70,18 @@
 
 .slidev-layout h1 { font-size: 52px; font-weight: 800; color: var(--hiro-navy); line-height: 1.3; margin: 0 0 16px; }
 .slidev-layout h2 {
-  font-size: 38px; font-weight: 700; color: var(--hiro-navy); line-height: 1.35;
-  margin: 0 0 22px; padding-bottom: 12px; border-bottom: 3px solid var(--hiro-navy);
+  font-size: 38px; font-weight: 800; color: var(--hiro-navy); line-height: 1.35;
+  margin: 0 0 30px; padding-bottom: 0; border-bottom: 0; /* 線は引かない。余白と大きさ・太さで区切る */
 }
 .slidev-layout h2.long { font-size: 32px; }
-.slidev-layout h3 { font-size: 26px; font-weight: 700; color: var(--hiro-blue); line-height: 1.5; margin: 0 0 10px; }
+.slidev-layout h3 { font-size: 26px; font-weight: 700; color: var(--hiro-navy); line-height: 1.5; margin: 0 0 10px; }
 .slidev-layout p { margin: 10px 0; line-height: 1.6; }
 .slidev-layout strong { color: var(--hiro-navy); font-weight: 700; }
 .slidev-layout a { color: var(--hiro-blue); text-decoration: underline; text-underline-offset: 3px; border: 0; }
 .slidev-layout ul, .slidev-layout ol { margin: 6px 0 6px 1.1em; padding: 0; }
 .slidev-layout ul { list-style: disc; }
 .slidev-layout li { line-height: 1.6; margin: 6px 0; }
-.slidev-layout li::marker { color: var(--hiro-blue); }
+.slidev-layout li::marker { color: var(--hiro-muted); }
 .slidev-layout mark { background: var(--hiro-hl-bg); color: inherit; padding: 0 4px; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--hiro-hl-line); }
 
 /* ---------- 章タグ・要点・出典 ---------- */
@@ -94,12 +94,15 @@
 }
 .takeaway {
   margin: auto 0 0 !important;
-  padding: 14px 22px; background: var(--hiro-blue-bg); border-left: 5px solid var(--hiro-blue);
-  font-size: 26px; line-height: 1.5; font-weight: 500; color: var(--hiro-navy);
+  /* 要点：塗りも枠も帯もなし。本文より一段大きい太字の 1 文を、下に余白を取って置く。主役の語は <strong> で紺 */
+  padding: 0 0 6px; background: none; border: 0;
+  font-size: 30px; line-height: 1.5; font-weight: 700; color: var(--hiro-text);
 }
-.takeaway.purple { background: var(--hiro-purple-bg); border-left-color: var(--hiro-purple); }
+.takeaway strong { color: var(--hiro-navy); font-weight: 800; }
+.takeaway.purple { color: var(--hiro-text); }
+.takeaway.purple strong { color: var(--hiro-purple); }
 .source { margin: auto 0 0 !important; font-size: 16px; line-height: 1.5; color: var(--hiro-muted); }
-.takeaway + .source { margin-top: 8px !important; }
+.takeaway + .source { margin-top: 10px !important; }
 blockquote + .source { margin-top: 8px !important; }
 /* 中身と要点の間のすき間：直前の部品の下に余白を足す */
 .slidev-layout > :not(.takeaway):not(.source):has(+ .takeaway) { margin-bottom: 18px; }
@@ -131,8 +134,8 @@ blockquote + .source { margin-top: 8px !important; }
   display: flex; flex-direction: column; min-width: 0;
   padding: var(--hiro-pad-top) var(--hiro-pad-x) var(--hiro-pad-bottom) 48px;
 }
-.slidev-layout.cover .eyebrow { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--hiro-blue); margin: 0 0 auto !important; }
-.slidev-layout.cover h1 { font-size: 46px; line-height: 1.3; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 4px solid var(--hiro-navy); }
+.slidev-layout.cover .eyebrow { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--hiro-muted); margin: 0 0 auto !important; }
+.slidev-layout.cover h1 { font-size: 46px; line-height: 1.3; margin: 0 0 22px; }
 .slidev-layout.cover .subtitle { font-size: 22px; color: var(--hiro-muted); line-height: 1.55; margin: 0 0 auto !important; }
 .slidev-layout.cover .author { font-size: 22px; margin: 0 !important; }
 .slidev-layout.cover .meta { font-size: 16px; color: var(--hiro-muted); margin: 2px 0 0 !important; }
@@ -155,27 +158,33 @@ blockquote + .source { margin-top: 8px !important; }
 .agenda { list-style: none !important; margin: 4px 0 0 !important; padding: 0; display: grid; gap: 10px; counter-reset: ag; }
 .agenda li {
   counter-increment: ag; margin: 0; display: grid; grid-template-columns: 64px 300px 1fr; align-items: baseline;
-  padding: 12px 18px; border: 1px solid var(--hiro-card-line); border-radius: 12px; background: var(--hiro-card-bg);
+  padding: 12px 18px; border: 0; border-bottom: 1px solid var(--hiro-line); border-radius: 0; background: none;
 }
-.agenda li::before { content: counter(ag, decimal-leading-zero); font-weight: 800; color: var(--hiro-blue); font-size: 24px; }
+.agenda li::before { content: counter(ag, decimal-leading-zero); font-weight: 800; color: var(--hiro-muted); font-size: 24px; }
 .agenda li b, .agenda li strong { font-size: 26px; color: var(--hiro-navy); }
 .agenda li span { font-size: 20px; color: var(--hiro-muted); }
-.agenda li.now { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
+.agenda li.now { background: var(--hiro-hl-bg); border-radius: 10px; border-bottom-color: transparent; }
+.agenda li.now::before { color: var(--hiro-navy); }
 
 /* ---------- カード（Card / Compare / Flow） ---------- */
 .hiro-card {
   display: flex; flex-direction: column; min-width: 0;
-  background: var(--hiro-card-bg); border: 1px solid var(--hiro-card-line); border-radius: 14px;
-  padding: 14px 16px 12px;
+  /* 既定のカードは枠なし・塗りなし。余白で区切る（対比のカード compare だけ、枠と内側の白い面がある） */
+  background: none; border: 0; border-radius: 12px;
+  padding: 6px 4px 4px;
 }
-.hiro-card.is-highlight { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
+.hiro-card.is-highlight { background: var(--hiro-hl-bg); padding: 14px 18px 12px; }
 .hiro-card-title { font-size: 21px; font-weight: 700; color: var(--hiro-navy); text-align: center; line-height: 1.4; margin: 2px 0 12px !important; }
 .hiro-card-body {
   flex: 1; display: flex; flex-direction: column; justify-content: center;
-  background: #fff; border: 1px solid var(--hiro-card-inner-line); border-radius: 10px;
-  padding: 16px 18px; font-size: 22px; line-height: 1.55; min-height: 0;
+  background: none; border: 0; border-radius: 10px;
+  padding: 6px 0; font-size: 22px; line-height: 1.55; min-height: 0;
 }
-.hiro-card.is-highlight .hiro-card-body { border-color: var(--hiro-hl-inner-line); }
+/* 対比のカード（Compare と、Card の compare）：前のままの見た目。枠・内側の白い面・答えの側の薄い黄色 */
+.hiro-card.is-compare { background: var(--hiro-card-bg); border: 1px solid var(--hiro-card-line); border-radius: 14px; padding: 14px 16px 12px; }
+.hiro-card.is-compare.is-highlight { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
+.hiro-card.is-compare .hiro-card-body { background: #fff; border: 1px solid var(--hiro-card-inner-line); padding: 16px 18px; }
+.hiro-card.is-compare.is-highlight .hiro-card-body { border-color: var(--hiro-hl-inner-line); }
 .hiro-card-body > :first-child { margin-top: 0; }
 .hiro-card-body > :last-child { margin-bottom: 0; }
 .hiro-card-body p { margin: 6px 0; }
@@ -184,7 +193,7 @@ blockquote + .source { margin-top: 8px !important; }
 .hiro-card-body.center-body { align-items: center; text-align: center; }
 .hiro-card-body .big { font-size: 34px; font-weight: 800; color: var(--hiro-navy); line-height: 1.3; text-align: center; }
 .hiro-card-caption { font-size: 17px; color: var(--hiro-muted); text-align: center; line-height: 1.45; margin: 10px 0 0 !important; }
-.hiro-card.plain .hiro-card-body { background: transparent; border: 0; padding: 0; }
+.hiro-card.plain .hiro-card-body, .hiro-card.is-compare.plain .hiro-card-body { background: transparent; border: 0; padding: 0; }
 
 .hiro-row { display: flex; align-items: stretch; gap: 14px; margin: 6px 0; min-height: 0; }
 .hiro-row > .hiro-card { flex: 1 1 0; }
@@ -192,12 +201,12 @@ blockquote + .source { margin-top: 8px !important; }
 .hiro-row.cols-2 > .hiro-card, .hiro-row.cols-3 > .hiro-card { flex: 1 1 0; }
 
 /* 矢印（FlowArrow）。色は紺・青だけ */
-.hiro-arrow { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--hiro-blue); }
+.hiro-arrow { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #8a97a3; }
 .hiro-arrow svg { width: 52px; height: 22px; overflow: visible; }
 .hiro-arrow svg.v { width: 22px; height: 52px; }
 .hiro-arrow.down { flex-direction: row; gap: 8px; }
 .hiro-arrow.left svg { transform: rotate(180deg); }
-.hiro-arrow-label { font-size: 15px; font-weight: 700; color: var(--hiro-blue); line-height: 1.3; text-align: center; max-width: 110px; }
+.hiro-arrow-label { font-size: 15px; font-weight: 700; color: var(--hiro-muted); line-height: 1.3; text-align: center; max-width: 110px; }
 
 /* 大きな数字（BigNumber） */
 .hiro-big { text-align: center; }
@@ -213,7 +222,7 @@ blockquote + .source { margin-top: 8px !important; }
 .caption { font-size: 16px; line-height: 1.5; color: var(--hiro-muted); text-align: center; margin: 8px 0 0 !important; }
 
 .slidev-layout table { width: 100%; border-collapse: collapse; font-size: 22px; margin: 6px 0; }
-.slidev-layout th { text-align: left; color: var(--hiro-navy); font-weight: 700; background: #f2f5f8; border-bottom: 2px solid var(--hiro-navy); padding: 10px 14px; }
+.slidev-layout th { text-align: left; color: var(--hiro-navy); font-weight: 700; background: none; border-bottom: 1.5px solid var(--hiro-navy); padding: 10px 14px; }
 .slidev-layout td { border-bottom: 1px solid var(--hiro-line); padding: 10px 14px; vertical-align: top; line-height: 1.5; }
 .slidev-layout tr.hl td, .slidev-layout td.hl { background: var(--hiro-hl-bg); }
 /* アイコンつきの見出しの列は折り返さない */
@@ -222,7 +231,7 @@ blockquote + .source { margin-top: 8px !important; }
 .slidev-layout table.compact th, .slidev-layout table.compact td { padding: 6px 12px; }
 
 .slidev-layout blockquote {
-  margin: 8px 0 0; padding: 18px 24px; background: var(--hiro-blue-bg); border-left: 5px solid var(--hiro-blue);
+  margin: 8px 0 0; padding: 4px 0 4px 24px; background: none; border-left: 2px solid var(--hiro-line);
   border-radius: 4px; color: var(--hiro-text); font-size: 26px; line-height: 1.6; font-style: normal;
 }
 .slidev-layout blockquote p { margin: 0; }
@@ -243,8 +252,8 @@ blockquote + .source { margin-top: 8px !important; }
 
 /* ---------- ページ番号と進み具合（global-bottom.vue） ---------- */
 .hiro-bottom { position: absolute; inset: auto 0 0 0; height: 0; pointer-events: none; }
-.hiro-progress { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--hiro-blue); opacity: .85; }
-.hiro-progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #edf1f4; }
+.hiro-progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--hiro-navy); opacity: .5; }
+.hiro-progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #f1f3f5; }
 .hiro-pageno { position: absolute; right: 22px; bottom: 12px; font-size: 15px; color: var(--hiro-muted); font-variant-numeric: tabular-nums; }
 
 /* ---------- 文字だけの 1 枚（layout: ippon） ---------- */
@@ -315,28 +324,28 @@ svg .slidev-vclick-target { transform-box: fill-box; }
   display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 12px;
   background: #fff; border: 1px solid var(--hiro-card-line); border-radius: 999px;
   font-size: 22px; font-weight: 700; color: var(--hiro-navy); line-height: 1.2;
-  box-shadow: 0 1px 2px rgba(24, 51, 76, .06);
+  box-shadow: none;
 }
 .hiro-stack.size-l .hiro-chip { font-size: 28px; padding: 12px 24px 12px 16px; }
 
 /* ---------- 手順を 1 段ずつ（StepFlow） ---------- */
 .hiro-steps { display: flex; flex-direction: column; gap: 26px; margin: 4px 0; }
-.hiro-steps-note { min-height: 58px; background: var(--hiro-hl-bg); border: 1px solid var(--hiro-hl-line); border-radius: 12px; padding: 12px 20px; }
+.hiro-steps-note { min-height: 58px; background: none; border: 0; border-top: 1px solid var(--hiro-line); border-radius: 0; padding: 14px 4px 0; }
 .hiro-steps-note p { margin: 0 !important; font-size: 22px; font-weight: 700; color: var(--hiro-navy); line-height: 1.5; }
-.hiro-steps-note b { color: var(--hiro-blue); margin-right: 4px; }
+.hiro-steps-note b { color: var(--hiro-navy); margin-right: 4px; }
 .hiro-steps-row { display: flex; align-items: stretch; }
 .hiro-step {
   flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  min-height: 250px; padding: 22px 10px 18px; background: #fff; border: 1.5px solid #d3dbe3; border-radius: 14px; text-align: center;
+  min-height: 250px; padding: 22px 10px 18px; background: none; border: 1px solid transparent; border-radius: 14px; text-align: center;
   transition: opacity .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 .hiro-step .t { margin: 4px 0 0 !important; font-size: 21px; font-weight: 700; color: var(--hiro-navy); line-height: 1.35; }
 .hiro-step .c { margin: 0 !important; font-size: 16px; color: var(--hiro-muted); line-height: 1.4; }
-.hiro-step.current { border: 2.5px solid var(--hiro-blue); box-shadow: 0 0 0 6px rgba(31, 95, 158, .12), 0 6px 18px rgba(31, 95, 158, .18); }
+.hiro-step.current { border: 1px solid #c9d1d9; box-shadow: none; }
 .hiro-step.todo { opacity: .32; }
 .hiro-steps-link { flex: 0 0 52px; position: relative; display: flex; align-items: center; color: #b7c3ce; transition: color .35s ease; }
 .hiro-steps-link svg { width: 100%; height: 16px; }
-.hiro-steps-link.done { color: var(--hiro-blue); }
+.hiro-steps-link.done { color: var(--hiro-navy); }
 .hiro-steps-link.active + .hiro-step.todo { opacity: .32; }
 .hiro-steps-dot {
   position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin-top: -5px; border-radius: 999px;
@@ -411,7 +420,8 @@ svg .slidev-vclick-target { transform-box: fill-box; }
   padding: 12px 0; border-bottom: 1px solid var(--hiro-line);
 }
 .hiro-vflow li:last-child { border-bottom: 0; }
-.hiro-vflow li .hiro-icon { color: var(--hiro-blue); }
+.hiro-vflow li .hiro-icon { color: var(--hiro-muted); }
+.hiro-vflow li.is-key .hiro-icon { color: var(--hiro-navy); }
 .hiro-vflow b { display: block; font-size: 28px; color: var(--hiro-navy); line-height: 1.35; }
 .hiro-vflow span { display: block; font-size: 20px; color: var(--hiro-muted); line-height: 1.45; }
 .hiro-vflow li.is-key { background: var(--hiro-hl-bg); border-radius: 10px; padding-left: 12px; padding-right: 12px; border-bottom-color: transparent; }

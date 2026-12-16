@@ -24,11 +24,11 @@ defineProps({
 
 <template>
   <div class="hiro-row hiro-compare" :style="height ? { height } : undefined">
-    <Card :title="left" :caption="leftCaption" :highlight="highlight === 'left'">
+    <Card compare :title="left" :caption="leftCaption" :highlight="highlight === 'left'">
       <slot name="left" />
     </Card>
     <FlowArrow :label="label" />
-    <Card :title="right" :caption="rightCaption" :highlight="highlight === 'right'">
+    <Card compare :title="right" :caption="rightCaption" :highlight="highlight === 'right'">
       <slot name="right" />
     </Card>
   </div>

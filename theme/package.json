@@ -2,7 +2,7 @@
   "name": "slidev-theme-hiro",
   "version": "1.0.0",
   "private": true,
-  "description": "白地・紺の見出し・枠のカード。村上 大岳のスライドの見た目",
+  "description": "白地・紺と灰色・枠なしのカード。村上 大岳のスライドの見た目",
   "license": "MIT",
   "keywords": [
     "slidev-theme",

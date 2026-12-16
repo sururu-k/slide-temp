@@ -75,7 +75,7 @@ caption: 漏れるのは、こちらの落ち度とは限らない
   <li v-click="3" class="is-key"><Icon name="lock_open" :size="44" /><div><b>ほかのサービスでも入られる</b><span>漏れた組を、別のサービスで試される</span></div></li>
 </ol>
 
-<p class="takeaway">パスワードは「知っていること」一つだけ。それが漏れたら、本人と区別がつかない。</p>
+<p class="takeaway">パスワードは「知っていること」一つだけ。漏れたら、<strong>本人と区別がつかない</strong>。</p>
 <p class="source">見本の図。流れの説明は一般的な話で、特定の事件の数字ではない。</p>
 
 <!--
@@ -115,13 +115,13 @@ caption: 図：本人はパスワードと端末で入れる。盗んだ人は�
 ## 二つ目の要素で、何が変わるのか？
 
 <Row height="400px">
-  <Card title="パスワードだけ" caption="知っていることが一つ漏れれば、入られる">
+  <Card compare title="パスワードだけ" caption="知っていることが一つ漏れれば、入られる">
 
 <img src="./img/password-only.svg" alt="本人も、パスワードを盗んだ人も、同じパスワードでサービスに入れる図" style="height:260px" />
 
   </Card>
   <FlowArrow v-click="1" />
-  <Card v-click="2" highlight title="パスワード ＋ 手元の端末" caption="盗む物が、離れた場所に二つになる">
+  <Card compare v-click="2" highlight title="パスワード ＋ 手元の端末" caption="盗む物が、離れた場所に二つになる">
     <svg viewBox="0 0 440 250" style="height:260px; display:block; margin:0 auto" font-family="Hiragino Sans, Noto Sans JP, sans-serif" role="img" aria-label="本人はパスワードと端末で入れる。盗んだ人はパスワードだけで、端末がないので入れない図">
       <g fill="none" stroke="#18334c" stroke-width="3">
         <circle cx="52" cy="58" r="18" /><path d="M22 118c0-22 13-34 30-34s30 12 30 34" />
@@ -132,9 +132,9 @@ caption: 図：本人はパスワードと端末で入れる。盗んだ人は�
         <text x="52" y="142">本人</text><text x="52" y="248" fill="#5f6f7c">盗んだ人</text><text x="372" y="214">サービス</text>
       </g>
       <g style="font-size:16px" font-weight="700" fill="#18334c" text-anchor="middle">
-        <rect x="104" y="42" width="112" height="30" rx="6" fill="#eef5fb" stroke="#a9c8e3" /><text x="160" y="63">パスワード</text>
-        <rect x="104" y="80" width="112" height="30" rx="6" fill="#eef5fb" stroke="#a9c8e3" /><text x="160" y="101">手元の端末</text>
-        <rect x="104" y="172" width="112" height="30" rx="6" fill="#eef5fb" stroke="#a9c8e3" /><text x="160" y="193">パスワード</text>
+        <rect x="104" y="42" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="63">パスワード</text>
+        <rect x="104" y="80" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="101">手元の端末</text>
+        <rect x="104" y="172" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="193">パスワード</text>
         <rect x="104" y="210" width="112" height="30" rx="6" fill="#fff" stroke="#c4ccd3" stroke-dasharray="5 4" /><text x="160" y="231" fill="#8a97a3">端末がない</text>
       </g>
       <g v-click="3">
@@ -219,7 +219,6 @@ transition: view-transition
   </Card>
 </div>
 
-<p class="takeaway">よくある組み合わせは、パスワード（知っている物）と、スマートフォン（持っている物）。</p>
 <p class="source">要素の分け方：NIST SP 800-63B。体の特徴は、ふつう端末の鍵を開けるのに使う。</p>
 
 <!--
@@ -262,16 +261,16 @@ caption: 時刻と秘密から、毎回ちがう数を作る
     <rect x="20" y="60" width="260" height="320" rx="16" fill="#fafbfc" stroke="#e2e6ea" stroke-width="2" />
   </g>
   <g v-click="2">
-    <rect x="50" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2" />
+    <rect x="50" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
     <text x="150" y="118" style="font-size:20px" fill="#263746" text-anchor="middle">共有した秘密</text>
   </g>
   <g v-click="3">
-    <rect x="50" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2" />
+    <rect x="50" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
     <text x="150" y="188" style="font-size:20px" fill="#263746" text-anchor="middle">今の時刻 ÷ 30 秒</text>
   </g>
   <g v-click="4">
     <path class="draw" pathLength="1" d="M250 111 H268 V261 H254 M250 181 H268 M260 255 L254 261 L260 267" fill="none" stroke="#1f5f9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    <rect x="50" y="236" width="200" height="50" rx="8" fill="#eef5fb" stroke="#1f5f9e" stroke-width="2" />
+    <rect x="50" y="236" width="200" height="50" rx="8" fill="#f4f6f8" stroke="#1f5f9e" stroke-width="2" />
     <text x="150" y="268" style="font-size:20px" font-weight="700" fill="#18334c" text-anchor="middle">HMAC で混ぜる</text>
   </g>
   <g v-click="5">
@@ -281,11 +280,11 @@ caption: 時刻と秘密から、毎回ちがう数を作る
   <g v-click="6">
     <text x="810" y="40" style="font-size:22px" font-weight="700" fill="#18334c" text-anchor="middle">サービス</text>
     <rect x="680" y="60" width="260" height="320" rx="16" fill="#fffbea" stroke="#f0e2a8" stroke-width="2" />
-    <rect x="710" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2" />
+    <rect x="710" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
     <text x="810" y="118" style="font-size:20px" fill="#263746" text-anchor="middle">共有した秘密</text>
-    <rect x="710" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2" />
+    <rect x="710" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
     <text x="810" y="188" style="font-size:20px" fill="#263746" text-anchor="middle">今の時刻 ÷ 30 秒</text>
-    <rect x="710" y="236" width="200" height="50" rx="8" fill="#eef5fb" stroke="#1f5f9e" stroke-width="2" />
+    <rect x="710" y="236" width="200" height="50" rx="8" fill="#f4f6f8" stroke="#1f5f9e" stroke-width="2" />
     <text x="810" y="268" style="font-size:20px" font-weight="700" fill="#18334c" text-anchor="middle">HMAC で混ぜる</text>
     <path d="M810 290 V314 M803 306 L810 314 L817 306" fill="none" stroke="#1f5f9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     <text x="810" y="350" style="font-size:34px" font-weight="800" fill="#18334c" text-anchor="middle" letter-spacing="4">492 039</text>
@@ -332,7 +331,6 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
     return str(code % 10 ** digits).zfill(digits)
 ```
 
-<p class="takeaway">時刻を番号にして、秘密と混ぜ、6 桁に切り詰める。それだけ。</p>
 <p class="source">RFC 4226（HOTP）・RFC 6238（TOTP）の手順を、説明のために短く書いたもの。本番では検証済みのライブラリを使う。</p>
 
 <!--
@@ -380,13 +378,13 @@ tone: navy
 ## 6 桁の数字は、何を防ぎ、何を防がないか？
 
 <Row height="360px" class="hiro-middle">
-  <Card title="防ぐ：漏れたパスワードの使い回し" caption="端末がなければ、6 桁が分からない" highlight>
+  <Card compare title="防ぐ：漏れたパスワードの使い回し" caption="端末がなければ、6 桁が分からない" highlight>
 
   - 別のサービスで漏れたパスワードを試される
   - パスワードを推測される
 
   </Card>
-  <Card v-click title="防がない：偽のサイトでの中継" caption="本人が偽のサイトに打った 6 桁を、その場で使われる">
+  <Card compare v-click title="防がない：偽のサイトでの中継" caption="本人が偽のサイトに打った 6 桁を、その場で使われる">
 
   - 本物そっくりのログイン画面
   - 打った 6 桁を、裏で本物のサイトに渡す
@@ -441,7 +439,6 @@ SMS で届く 6 桁は、本人だけが見ているとは限りません。
 
 <p class="lead">時刻を使えば、OTP の値は短い時間しか使えない。安全のために、それが望ましい。</p>
 
-<p class="takeaway">時刻を使う理由は「すぐに使えなくなる」こと。盗まれても、使える時間が短い。</p>
 <p class="source">D. M'Raihi et al., "TOTP: Time-Based One-Time Password Algorithm", RFC 6238, 2011, Abstract。訳は発表者。</p>
 
 <!--
@@ -458,7 +455,7 @@ SMS で届く 6 桁は、本人だけが見ているとは限りません。
   <p class="hiro-aside"><b>100 万通り</b>6 桁の組み合わせ。当てずっぽうで 1 回で当たるのは、この分の 1（RFC 4226 は 6 桁以上を求める）</p>
 </div>
 
-<p class="takeaway">短い時間と、当てにくい桁数。この二つで、数字そのものを当てるのは割に合わない。</p>
+<p class="takeaway">短い時間と、当てにくい桁数。数字を<strong>当てるのは割に合わない</strong>。</p>
 <p class="source">RFC 6238（時間の刻みの既定値 30 秒）・RFC 4226（6 桁以上）。試せる回数の上限はサービスごとに決めている。</p>
 
 <!--
@@ -473,13 +470,13 @@ SMS で届く 6 桁は、本人だけが見ているとは限りません。
 <p class="summary">二段階認証は、盗む物を「種類のちがう二つ」に増やすから強い。</p>
 
 <Row height="280px">
-  <Card title="言えたこと" highlight>
+  <Card compare title="言えたこと" highlight>
 
   - パスワードの漏れだけでは入られない
   - 6 桁は、端末とサービスが別々に計算する
 
   </Card>
-  <Card title="まだ言えないこと">
+  <Card compare title="まだ言えないこと">
 
   - 偽のサイトでの中継は防げない
   - 端末をなくしたときの戻し方（今日は扱わない）

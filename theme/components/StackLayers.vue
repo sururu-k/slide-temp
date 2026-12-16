@@ -40,9 +40,9 @@ const clickOf = (i) => (props.at === null ? undefined : props.at + (props.layers
 .hiro-layers { display: flex; flex-direction: column; gap: 10px; }
 .hiro-layer {
   display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 18px;
-  padding: 12px 20px; border: 1px solid #e3e6ea; border-radius: 14px; background: #f8f9fb;
+  padding: 12px 20px; border: 0; border-bottom: 1px solid #e3e6ea; border-radius: 0; background: none;
 }
-.hiro-layer.accent { background: #fffbea; border-color: #f1e3a6; }
+.hiro-layer.accent { background: #fffbea; border-radius: 12px; border-bottom-color: transparent; }
 .hiro-layer-name { display: flex; flex-direction: column; line-height: 1.3; }
 .hiro-layer-name strong { color: var(--hiro-navy, #18334c); font-size: 22px; }
 .hiro-layer-name span { color: #6b7785; font-size: 15px; }

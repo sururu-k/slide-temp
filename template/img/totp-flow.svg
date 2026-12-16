@@ -12,17 +12,17 @@
     <rect x="680" y="60" width="260" height="320" rx="16"/>
   </g>
   <g font-size="20" fill="#263746" text-anchor="middle">
-    <rect x="50" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2"/>
+    <rect x="50" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
     <text x="150" y="118">共有した秘密</text>
-    <rect x="50" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2"/>
+    <rect x="50" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
     <text x="150" y="188">今の時刻 ÷ 30 秒</text>
-    <rect x="50" y="236" width="200" height="50" rx="8" fill="#eef5fb" stroke="#1f5f9e" stroke-width="2"/>
+    <rect x="50" y="236" width="200" height="50" rx="8" fill="#f4f6f8" stroke="#1f5f9e" stroke-width="2"/>
     <text x="150" y="268" font-weight="700" fill="#18334c">HMAC で混ぜる</text>
-    <rect x="710" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2"/>
+    <rect x="710" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
     <text x="810" y="118">共有した秘密</text>
-    <rect x="710" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#a9c8e3" stroke-width="2"/>
+    <rect x="710" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
     <text x="810" y="188">今の時刻 ÷ 30 秒</text>
-    <rect x="710" y="236" width="200" height="50" rx="8" fill="#eef5fb" stroke="#1f5f9e" stroke-width="2"/>
+    <rect x="710" y="236" width="200" height="50" rx="8" fill="#f4f6f8" stroke="#1f5f9e" stroke-width="2"/>
     <text x="810" y="268" font-weight="700" fill="#18334c">HMAC で混ぜる</text>
   </g>
   <g font-size="34" font-weight="800" fill="#18334c" text-anchor="middle" letter-spacing="4">

@@ -3,7 +3,7 @@
 村上 大岳のスライドのテンプレート。[Slidev](https://sli.dev) で書き、GitHub Pages に出す。
 
 - **1 発表 = 1 フォルダ**：スライド（`slides.md`）と一緒に、企画・素材・参考文献・記事・コードラボを同じフォルダに置く
-- **見た目はテーマに 1 つ**：白地、紺の見出しと下線、角の丸いカード（答えの側だけ薄い黄色）、青の矢印、要点の帯、出典の行、ページ番号と進み具合のバー
+- **見た目はテーマに 1 つ**：白地に紺と灰色の 2 色。見出しは線なしの紺の太字、カードは枠なし（対比のカードだけ枠と、答えの側の薄い黄色）、要点は太字の 1 文、出典の行、ページ番号と進み具合のバー。差し色の青は 1 枚に 1 か所まで
 - **AI に作らせる仕組み**：`.claude/skills/` に、スライド・記事・コードラボを作る手順（スキル）を置いた
 
 見本（template）の公開版：<https://sururu-k.github.io/slide-temp/template/>（push して Pages を有効にした後）
@@ -79,13 +79,13 @@ slide-temp/
 | 表紙 | `layout: cover`（左 6 割が紺の面、右に題名）。写真を敷くなら `layout: cover-image` |
 | 章の扉 | `layout: section` と `no: 2`（紺の面に特大の章番号、白地の帯に章名） |
 | 変形 | 前のスライドに `transition: view-transition`、前後に同じ id の `<Morph id="lock">…</Morph>`（PowerPoint の「変形」） |
-| 見出し | `## 問いか主張`（下に紺の線） |
-| 要点の帯 | `<p class="takeaway">結論を 1 つ</p>`（下に寄る）。限界・注意は `takeaway purple` |
+| 見出し | `## 問いか主張`（紺の太字。線は引かない） |
+| 要点 | `<p class="takeaway">結論を 1 つ</p>`（塗り・枠なしの太字 1 文。下に寄る。主役の語は `<strong>`）。限界・注意は `takeaway purple` |
 | 出典の行 | `<p class="source">著者, 題, 出した所, 年</p>` |
-| カード | `<Card title="見出し" caption="説明" highlight>中身</Card>` |
+| カード | `<Card title="見出し" caption="説明" highlight>中身</Card>`（枠なし）。対比なら `<Card compare>` か `Compare`（枠つき） |
 | 比べる | `<Compare left="これまで" right="これから">` に `<template #left>`・`<template #right>` |
 | 並べる | `<Row>` の中に `<Card>` と `<FlowArrow />` |
-| 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />`。`count` で 0 から数え上がる |
+| 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />`。`count` で 0 から数え上がる。数字が主語のときだけ |
 | アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` |
 | アイコンのカード | `<IconCard icon="key" title="…" caption="…" />` |
 | 技術スタックの図 | `<StackLayers :at="1" :layers="[{ name: '画面', items: ['react'] }, …]" />`（層ごとにロゴ。下から積み上がる） |
