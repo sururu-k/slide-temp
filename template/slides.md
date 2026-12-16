@@ -335,6 +335,34 @@ layout: ippon
 
 ---
 
+## コードでは、タネはどこで使われ、何が外に出るのか？
+
+<p class="filename">totp.py</p>
+
+```python {all|6|9}
+import hmac, hashlib, struct, time
+
+def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
+    counter = int(time.time()) // step          # 30 秒ごとに 1 増える番号
+    msg = struct.pack(">Q", counter)            # 8 バイトの数にする
+    mac = hmac.new(secret, msg, hashlib.sha1).digest()
+    offset = mac[-1] & 0x0F                     # 最後の 1 バイトで取り出す位置を決める
+    code = struct.unpack(">I", mac[offset:offset + 4])[0] & 0x7FFFFFFF
+    return str(code % 10 ** digits).zfill(digits)
+```
+
+<p class="source">RFC 4226（HOTP）・RFC 6238（TOTP）の手順を、説明のために短く書いたもの。本番では検証済みのライブラリを使う。</p>
+
+<!--
+本題との関係：主張 4
+6 桁を作る計算を、コードにするとこれだけです。
+クリックすると、まず 6 行目が光ります。タネ（secret）が使われるのは、ここで時刻と混ぜる 1 か所だけです。
+次に 9 行目が光ります。関数の外に出るのは、10 の 6 乗で割った余り、つまり 6 桁だけです。タネも、混ぜた結果の 20 バイトも、外には出ません。
+本番では検証済みのライブラリを使ってください。
+-->
+
+---
+
 ## 規格は、なぜ時刻を使ったのか？
 
 <div class="hiro-large hiro-middle">
@@ -498,32 +526,6 @@ transition: view-transition
 <!--
 本題との関係：付録（変形の見本）
 表の一列目の三つが、一枚のカードに集まりました。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
--->
-
----
-
-## 計算は、コードにすると 9 行
-
-<p class="filename">totp.py</p>
-
-```python {all|4-5|6-9}
-import hmac, hashlib, struct, time
-
-def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
-    counter = int(time.time()) // step          # 30 秒ごとに 1 増える番号
-    msg = struct.pack(">Q", counter)            # 8 バイトの数にする
-    mac = hmac.new(secret, msg, hashlib.sha1).digest()
-    offset = mac[-1] & 0x0F                     # 最後の 1 バイトで取り出す位置を決める
-    code = struct.unpack(">I", mac[offset:offset + 4])[0] & 0x7FFFFFFF
-    return str(code % 10 ** digits).zfill(digits)
-```
-
-<p class="source">RFC 4226（HOTP）・RFC 6238（TOTP）の手順を、説明のために短く書いたもの。本番では検証済みのライブラリを使う。</p>
-
-<!--
-本題との関係：付録（コードの見本）
-タネと時刻から 6 桁を作る計算を、コードにするとこれだけです。
-クリックすると、まず時刻を番号にする所、次にタネと混ぜて 6 桁に切り詰める所が光ります。本番では検証済みのライブラリを使ってください。
 -->
 
 ---
