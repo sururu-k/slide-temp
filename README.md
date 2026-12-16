@@ -3,7 +3,7 @@
 村上 大岳のスライドのテンプレート。[Slidev](https://sli.dev) で書き、GitHub Pages に出す。
 
 - **1 発表 = 1 フォルダ**：スライド（`slides.md`）と一緒に、企画・素材・参考文献・記事・コードラボを同じフォルダに置く
-- **見た目はテーマに 1 つ**：白地に紺と灰色の 2 色。見出しは線なしの紺の太字、カードは枠なし（対比のカードだけ枠と、答えの側の薄い黄色）、要点は太字の 1 文、出典の行、ページ番号と進み具合のバー。差し色の青は 1 枚に 1 か所まで
+- **見た目はテーマに 1 つ**：白地に紺と灰色の 2 色。見出しは線なしの紺の太字、カードも対比も枠なし（答えの側だけ薄い黄色の地）、要点は太字の 1 文、出典の行、ページ番号と進み具合のバー。差し色の青は 1 枚に 1 か所まで
 - **AI に作らせる仕組み**：`.claude/skills/` に、スライド・記事・コードラボを作る手順（スキル）を置いた
 
 見本（template）の公開版：<https://sururu-k.github.io/slide-temp/template/>（push して Pages を有効にした後）
@@ -64,10 +64,11 @@ slide-temp/
 │   ├── new.cjs               新しい発表フォルダを作る
 │   ├── check.cjs             全スライドを撮って確かめる
 │   ├── export-pdf.cjs        PDF にする
+│   ├── thesis-map.cjs        各スライドがどの主張を支えるかを表にし、本題から外れたスライドを見つける
 │   ├── paper-figure.py       arXiv の論文の図を取って img/ に置き、img/figures.json に出どころを書く
 │   └── build-all.cjs         全部の発表をビルドして dist/ にまとめる
 ├── .claude/
-│   ├── skills/               slide-creater・article-creater・codelab-creater・paper-figure
+│   ├── skills/               slide-creater・article-creater・codelab-creater・paper-figure・thesis-check
 │   └── agents/slide-agent.md
 └── .github/workflows/deploy.yml
 ```
@@ -82,7 +83,7 @@ slide-temp/
 | 見出し | `## 問いか主張`（紺の太字。線は引かない） |
 | 要点 | `<p class="takeaway">結論を 1 つ</p>`（塗り・枠なしの太字 1 文。下に寄る。主役の語は `<strong>`）。限界・注意は `takeaway purple` |
 | 出典の行 | `<p class="source">著者, 題, 出した所, 年</p>` |
-| カード | `<Card title="見出し" caption="説明" highlight>中身</Card>`（枠なし）。対比なら `<Card compare>` か `Compare`（枠つき） |
+| カード | `<Card title="見出し" highlight>中身</Card>`（枠なし）。対比なら `<Card compare>` か `Compare`（枠なし・答えの側だけ薄い黄色の地） |
 | 比べる | `<Compare left="これまで" right="これから">` に `<template #left>`・`<template #right>` |
 | 並べる | `<Row>` の中に `<Card>` と `<FlowArrow />` |
 | 大きな数字 | `<BigNumber value="30" unit="秒" label="何を数えたか" />`。`count` で 0 から数え上がる。数字が主語のときだけ |
@@ -95,7 +96,7 @@ slide-temp/
 | 論文の図 | `python3 -I scripts/paper-figure.py <arXiv ID> --fig N --deck slides/<名前>` で取り、キャプションは「図：<著者>（<年>）<論文名>, Fig. N より」 |
 | 画像だけの 1 枚 | `layout: ippon-image`（`image: ./img/…`、`fit: contain/cover`、`caption`）に、図・写真を 1 つだけ |
 | 縦の流れ・大きな 1 つ＋補足 | `<ol class="hiro-vflow">`・`<div class="hiro-lead-pair">`（同じ形のカードを横に並べる代わり） |
-| 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ |
+| 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`）に一言だけ。強調は `**…**` を 1 か所。下に小さな注釈は付けない |
 | 段階表示 | `v-click` を付けると、下からふわっと浮き上がる |
 | 組み上がる図 | `<FlowArrow v-click="1" />` は線が伸びる。SVG の `<path class="draw" pathLength="1" v-click="2">` は線が描かれる。`class="dim"` は次の段階で薄くなる |
 | 表・コード・引用・発表者メモ | Slidev の書き方のまま（`template/slides.md` を見る） |
@@ -105,6 +106,8 @@ slide-temp/
 - **カードの横並び**：同じ形のカードを横に 3 つ並べるのは AI っぽさの典型。順番なら縦の流れ、比べるなら表、主役が 1 つなら大きな 1 つ＋補足を先に考える（[anti-slop.md](.claude/skills/slide-creater/references/anti-slop.md)）
 - **要点を 1 枚に**：下の要点が本当に言いたいことなら、次の文字だけの 1 枚に分け、元のスライドは例を中央に寄せる
 - **画像だけの 1 枚**：図・写真そのものが話の主役のときに。出どころは caption に
+- **小さな灰色の注釈**：付けない。言うなら大きく、言わないなら消す（出典の行・図の出どころは小さいままでよい）
+- **強調**：1 枚に 1 か所、本題の語に
 - **色の面**：表紙と章の扉だけ。中身のスライドは白地のまま（枠や塗りを足さない）
 - **章の扉**：章の切り替わりだけ。短い発表なら文字だけの 1 枚で足りる
 - **変形**：同じ物が次のスライドに続いているときだけ。1 本の発表で 2〜3 か所まで
@@ -130,7 +133,7 @@ font: mplus2   # M PLUS 2（既定）・noto（Noto Sans JP）・meiryo（メイ
 
 ## AI に作らせる
 
-Claude Code などでこのリポジトリを開き、「○○の発表を作って」と頼むと `.claude/skills/slide-creater` の手順で発表フォルダを作る。記事は `article-creater`、コードラボは `codelab-creater`。論文の図を使うときは `paper-figure`（生成せず、元の論文の図をライセンスを確かめて引く）。
+Claude Code などでこのリポジトリを開き、「○○の発表を作って」と頼むと `.claude/skills/slide-creater` の手順で発表フォルダを作る。記事は `article-creater`、コードラボは `codelab-creater`。本題を外さないために、作る前と後に `thesis-check`（PRD.md に本題 1 文と主張を書き、`node scripts/thesis-map.cjs slides/<名前>` で各スライドの役割を表にし、PRD を見せないエージェントに本題を当てさせる）。論文の図を使うときは `paper-figure`（生成せず、元の論文の図をライセンスを確かめて引く）。
 
 `scripts/paper-figure.py` は Python の標準ライブラリで動く。pdf の図を png にするときだけ PyMuPDF（`import pymupdf`）が要る。ダウンロードは一時フォルダに置き、リポジトリには入れない。
 

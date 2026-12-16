@@ -17,11 +17,11 @@
     <rect x="104" y="42" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9"/>
     <text x="160" y="63">パスワード</text>
     <rect x="104" y="80" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9"/>
-    <text x="160" y="101">手元の端末</text>
+    <text x="160" y="101">タネ（端末）</text>
     <rect x="104" y="172" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9"/>
     <text x="160" y="193">パスワード</text>
     <rect x="104" y="210" width="112" height="30" rx="6" fill="#fff" stroke="#c4ccd3" stroke-dasharray="5 4"/>
-    <text x="160" y="231" fill="#8a97a3">端末がない</text>
+    <text x="160" y="231" fill="#8a97a3">タネがない</text>
   </g>
   <g stroke="#18334c" stroke-width="2.5">
     <line x1="222" y1="76" x2="322" y2="112" marker-end="url(#b)"/>

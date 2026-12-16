@@ -6,7 +6,7 @@
 ## 規格
 
 1. D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen, "HOTP: An HMAC-Based One-Time Password Algorithm", RFC 4226, 2005. <https://www.rfc-editor.org/rfc/rfc4226>
-   - 使った所：6 桁以上という決まり、動的切り詰め（dynamic truncation）の手順
+   - 使った所：6 桁以上という決まり、動的切り詰め（dynamic truncation）の手順、Appendix A（HMAC を使う安全性の議論。「6 桁からタネは現実的に戻せない」の根拠）
 2. D. M'Raihi, S. Machani, M. Pei, J. Rydell, "TOTP: Time-Based One-Time Password Algorithm", RFC 6238, 2011. <https://www.rfc-editor.org/rfc/rfc6238>
    - 使った所：Abstract の引用、時間の刻み 30 秒
 

@@ -1,7 +1,7 @@
 /* =====================================================================
    slidev-theme-hiro：村上 大岳のスライドの見た目
    - 白地に紺（文字）と灰色（補足）の 2 色。見出しは紺の太字で、線は引かない
-   - カードは枠なし・塗りなし（余白で区切る）。枠と白い内側の面があるのは対比のカード（Compare・Card compare）だけ
+   - カードは枠なし・塗りなし（余白で区切る）。対比のカード（Compare・Card compare）も枠なし
    - 「答え」の側だけ薄い黄色の地。差し色の青は 1 枚に 1 か所まで（限界・注意だけ紫）
    - 要点は塗り・枠なしの太字 1 文。出典の行・ページ番号と進み具合のバー
    オレンジ・テラコッタ系、水色の塗りは使わない。
@@ -111,7 +111,7 @@ blockquote + .source { margin-top: 8px !important; }
 .small { font-size: 20px; }
 .lead { font-size: 30px; line-height: 1.55; }
 .center-text { text-align: center; }
-.note-line { font-size: 21px; color: var(--hiro-muted); margin: 12px 0 0 !important; }
+.note-line { font-size: 22px; color: var(--hiro-text); margin: 12px 0 0 !important; }
 
 /* ---------- フォントの切り替え ---------- */
 :root[data-hiro-font="noto"] { --hiro-font-first: "Noto Sans JP"; }
@@ -169,7 +169,7 @@ blockquote + .source { margin-top: 8px !important; }
 /* ---------- カード（Card / Compare / Flow） ---------- */
 .hiro-card {
   display: flex; flex-direction: column; min-width: 0;
-  /* 既定のカードは枠なし・塗りなし。余白で区切る（対比のカード compare だけ、枠と内側の白い面がある） */
+  /* 既定のカードは枠なし・塗りなし。余白で区切る（対比のカード compare も、下の「枠をなくす」で枠なし） */
   background: none; border: 0; border-radius: 12px;
   padding: 6px 4px 4px;
 }
@@ -180,7 +180,7 @@ blockquote + .source { margin-top: 8px !important; }
   background: none; border: 0; border-radius: 10px;
   padding: 6px 0; font-size: 22px; line-height: 1.55; min-height: 0;
 }
-/* 対比のカード（Compare と、Card の compare）：前のままの見た目。枠・内側の白い面・答えの側の薄い黄色 */
+/* 対比のカード（Compare と、Card の compare）：下の「枠をなくす」で上書きする */
 .hiro-card.is-compare { background: var(--hiro-card-bg); border: 1px solid var(--hiro-card-line); border-radius: 14px; padding: 14px 16px 12px; }
 .hiro-card.is-compare.is-highlight { background: var(--hiro-hl-bg); border-color: var(--hiro-hl-line); }
 .hiro-card.is-compare .hiro-card-body { background: #fff; border: 1px solid var(--hiro-card-inner-line); padding: 16px 18px; }
@@ -212,7 +212,7 @@ blockquote + .source { margin-top: 8px !important; }
 .hiro-big { text-align: center; }
 .hiro-big .value { font-size: 88px; font-weight: 800; color: var(--hiro-navy); line-height: 1.05; letter-spacing: -.01em; }
 .hiro-big .unit { font-size: 36px; font-weight: 700; color: var(--hiro-navy); margin-left: 6px; }
-.hiro-big .label { font-size: 20px; color: var(--hiro-muted); line-height: 1.45; margin: 8px 0 0; }
+.hiro-big .label { font-size: 22px; color: var(--hiro-text); line-height: 1.45; margin: 8px 0 0; }
 
 /* ---------- 図・表・引用・コード ---------- */
 .figure { margin: 0; text-align: center; min-height: 0; }
@@ -261,17 +261,19 @@ blockquote + .source { margin-top: 8px !important; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 60px 110px; text-align: center;
 }
-.slidev-layout.ippon .ippon-main { color: var(--hiro-navy); font-weight: 800; letter-spacing: .01em; text-wrap: balance; }
+.slidev-layout.ippon .ippon-main { color: var(--hiro-navy); font-weight: 700; letter-spacing: .01em; text-wrap: balance; }
 .slidev-layout.ippon .ippon-main p { margin: 0; line-height: 1.35; }
 .slidev-layout.ippon .ippon-main p + p { margin-top: 18px; }
 .slidev-layout.ippon.size-l .ippon-main { font-size: 76px; }
 .slidev-layout.ippon.size-xl .ippon-main { font-size: 112px; }
-.slidev-layout.ippon .ippon-main strong { color: var(--hiro-blue); font-weight: 800; }
-.slidev-layout.ippon .ippon-caption { margin: 36px 0 0; font-size: 24px; font-weight: 500; color: var(--hiro-muted); line-height: 1.5; }
+/* 強調：色だけでなく、一段太く・少し大きく（強調語以外は 700） */
+.slidev-layout.ippon .ippon-main strong { color: var(--hiro-blue); font-weight: 900; font-size: 1.12em; }
+/* 2 行目（sub）：小さな灰色の注釈ではなく、本文の 6〜7 割の大きさ・同じ色で */
+.slidev-layout.ippon .ippon-caption { margin: 24px 0 0; font-size: .64em; font-weight: 700; color: inherit; line-height: 1.4; }
 .slidev-layout.ippon.tone-navy { background: var(--hiro-navy); }
 .slidev-layout.ippon.tone-navy .ippon-main { color: #fff; }
 .slidev-layout.ippon.tone-navy .ippon-main strong { color: #ffe58a; }
-.slidev-layout.ippon.tone-navy .ippon-caption { color: #b9c8d6; }
+.slidev-layout.ippon.tone-navy .ippon-caption { color: #fff; }
 
 /* ---------- 動き（組み上がる説明） ----------
    v-click で出る要素は、ふわっと下から浮き上がる（0.35 秒）。
@@ -436,3 +438,36 @@ svg .slidev-vclick-target { transform-box: fill-box; }
 .hiro-lead-pair .hiro-big .value { font-size: 160px; }
 .hiro-lead-pair .hiro-big .unit { font-size: 48px; }
 .hiro-vflow.hiro-middle b { font-size: 30px; }
+.hiro-lead-pair div.hiro-aside p { margin: 0 0 18px; }
+.hiro-lead-pair div.hiro-aside p:last-child { margin-bottom: 0; }
+.hiro-lead-pair div.hiro-aside b { font-size: 30px; }
+
+/* ---------- 枠をなくす（2026-12 の直し）：区切りは線でなく余白で ---------- */
+/* 対比のカード：枠も内側の白い面もなし。答えの側だけ薄い黄色の地 */
+.hiro-card.is-compare { background: none; border: 0; padding: 14px 18px 12px; }
+.hiro-card.is-compare.is-highlight { background: var(--hiro-hl-bg); border: 0; }
+.hiro-card.is-compare .hiro-card-body, .hiro-card.is-compare.is-highlight .hiro-card-body { background: none; border: 0; padding: 8px 0; }
+.hiro-row.hiro-compare, .hiro-row:has(> .hiro-card.is-compare) { gap: 32px; }
+.hiro-card-title { font-size: 23px; }
+.hiro-card-caption { font-size: 20px; color: var(--hiro-text); }
+/* 表：外枠・行の線なし。見出しの下の線 1 本だけ、行は余白で */
+.slidev-layout td { border-bottom: 0; padding: 9px 14px; }
+/* 目次・縦の流れ・層：行の線なし */
+.agenda li { border-bottom: 0; }
+.hiro-vflow li { border-bottom: 0; padding: 10px 0; }
+.hiro-vflow span { font-size: 21px; color: var(--hiro-text); }
+.hiro-layer { border-bottom: 0 !important; }
+/* チップ・変形のチップ：枠なし */
+.hiro-chip, .hiro-morph-chip { border: 0 !important; background: none !important; }
+/* StepFlow：今の段も線なし。今の段は見出しを紺の太字で大きく、先の段は薄い */
+.hiro-step, .hiro-step.current { border: 0 !important; box-shadow: none !important; }
+.hiro-step.current .t { font-size: 25px; font-weight: 800; }
+.hiro-steps-note { border-top: 0; padding-top: 0; }
+/* 引用・脇の補足：線なし */
+.slidev-layout blockquote { border-left: 0; padding-left: 24px; }
+.hiro-lead-pair .hiro-aside { border-left: 0; padding-left: 0; color: var(--hiro-text); }
+/* コード：枠の線なし（薄い地だけ） */
+.slidev-layout pre.slidev-code, .slidev-layout .slidev-code-wrapper pre { border: 0 !important; }
+/* 要点：強調語以外を一段軽く、強調語は太く */
+.takeaway { font-weight: 600; }
+.takeaway strong { font-weight: 800; }

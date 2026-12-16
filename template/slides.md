@@ -26,14 +26,15 @@ transition: view-transition
 
 # なぜ二段階認証は<br>安全なのか
 
-<p class="subtitle">盗まれる物を、二つに増やす</p>
+<p class="subtitle">秘密ではなく、秘密から作った数だけを見せる</p>
 
 <p class="author"><strong>村上 大岳</strong></p>
 <p class="meta">2026 年 ○月 ○日 ・ 会の名前</p>
 
 <!--
+本題との関係：全体（表紙）
 これは slide-temp の見本です。中身は架空の勉強会の発表です。
-今日は、二段階認証がなぜ安全なのか、そして何は防げないのかを話します。
+今日の本題は一つです。二段階認証が安全なのは、秘密そのものではなく、秘密から作った数だけを相手に見せるからです。
 -->
 
 ---
@@ -41,28 +42,27 @@ transition: view-transition
 ## <Morph id="lock" as="span"><Icon name="lock" :size="40" color="var(--hiro-blue)" /></Morph> 今日の話
 
 <ol class="agenda">
-  <li><b>パスワードの弱さ</b><span>一つ漏れれば、それで入られる</span></li>
-  <li><b>二つ目の要素</b><span>知っている物と、持っている物</span></li>
-  <li><b>6 桁の数字の仕組み</b><span>時刻と秘密から、毎回ちがう数を作る</span></li>
-  <li><b>防げないこと</b><span>偽のサイトでの中継</span></li>
-  <li><b>まとめ</b><span>何が言えて、何がまだ言えないか</span></li>
+  <li><b>パスワードは漏れる</b><span>漏れたら、本人と区別がつかない</span></li>
+  <li><b>数字を作るルールを共有</b><span>登録のときに「タネ」を一度だけ渡す</span></li>
+  <li><b>盗む物が二つに</b><span>パスワードと、タネ</span></li>
+  <li><b>見えるのは出力だけ</b><span>タネは送らない。6 桁は 30 秒で変わる</span></li>
+  <li><b>防げないこと</b><span>出力をその場で中継される</span></li>
 </ol>
 
 <!--
-目次です。五つの章で話します。
-章の名前は、この後のスライドの見出しの流れと同じ順にしてあります。
+本題との関係：全体（目次）
+目次です。この順で話します。パスワードは漏れる。だから、数字を作るルールを先に共有しておく。すると盗む物が二つになる。しかも相手に見えるのは出力だけ。最後に、それでも防げないことを話します。
 -->
 
 ---
 layout: ippon
-caption: 漏れるのは、こちらの落ち度とは限らない
 ---
 
 パスワードは、**漏れる**
 
 <!--
-最初の章です。パスワードは漏れます。
-自分が気をつけていても、サービスの側から漏れることがあります。
+本題との関係：主張 1
+最初の話です。パスワードは漏れます。自分が気をつけていても、サービスの側から漏れることがあります。
 -->
 
 ---
@@ -70,20 +70,52 @@ caption: 漏れるのは、こちらの落ち度とは限らない
 ## パスワードだけでは、なぜ足りないのか？
 
 <ol class="hiro-vflow hiro-middle" style="width: 820px">
-  <li v-click="1" class="dim"><Icon name="password" :size="44" /><div><b>同じパスワードを、あちこちで使う</b><span>覚えきれないので、使い回す</span></div></li>
-  <li v-click="2" class="dim"><Icon name="warning" :size="44" /><div><b>どこか一か所で漏れる</b><span>こちらの落ち度とは限らない</span></div></li>
-  <li v-click="3" class="is-key"><Icon name="lock_open" :size="44" /><div><b>ほかのサービスでも入られる</b><span>漏れた組を、別のサービスで試される</span></div></li>
+  <li v-click="1" class="dim"><Icon name="password" :size="44" /><div><b>同じパスワードを、あちこちで使う</b></div></li>
+  <li v-click="2" class="dim"><Icon name="warning" :size="44" /><div><b>どこか一か所で漏れる</b></div></li>
+  <li v-click="3" class="is-key"><Icon name="lock_open" :size="44" /><div><b>ほかのサービスでも入られる</b></div></li>
 </ol>
 
-<p class="takeaway">パスワードは「知っていること」一つだけ。漏れたら、<strong>本人と区別がつかない</strong>。</p>
+<p class="takeaway">パスワードは<strong>秘密そのものを毎回渡す</strong>。漏れたら、本人と区別がつかない。</p>
 <p class="source">見本の図。流れの説明は一般的な話で、特定の事件の数字ではない。</p>
 
 <!--
+本題との関係：主張 1
 まず、パスワードだけの何が弱いのかです。
 クリックします。同じパスワードを、あちこちで使い回していると。
 クリックします。どこか一か所で漏れたとき。
-クリックします。ほかのサービスでも入られます。前の段階は薄くして、今の話の所だけを濃くしています。
-サービス側から見ると、正しいパスワードを打った人は、本人と区別がつきません。
+クリックします。ほかのサービスでも入られます。
+パスワードは、ログインのたびに秘密そのものを相手に渡します。だから一度漏れると、正しいパスワードを打った人は本人と区別がつきません。
+-->
+
+---
+layout: ippon
+---
+
+**タネ**を、先に共有する
+
+<!--
+本題との関係：主張 2
+そこで二段階認証では、6 桁の数字を作るルールを先に共有しておきます。ルールの中身は「タネ」と呼ぶ秘密です。
+-->
+
+---
+
+## 登録のとき、何を共有するのか？
+
+<ol class="hiro-vflow hiro-middle" style="width: 960px">
+  <li v-click="1" class="dim"><Icon name="dns" :size="44" /><div><b>サービスが、利用者ごとにタネ（秘密の値）を作る</b></div></li>
+  <li v-click="2" class="dim"><Icon name="smartphone" :size="44" /><div><b>タネを、端末の認証アプリに一度だけ渡す</b><span>多くのアプリは、画面の QR コードを読み取って受け取る</span></div></li>
+  <li v-click="3" class="is-key"><Icon name="calculate" :size="44" /><div><b>あとは両側が、タネと時刻から同じ 6 桁を作る</b><span>ログインのたびに、タネをやりとりしない</span></div></li>
+</ol>
+
+<p class="source">タネ＝RFC 6238 の "shared secret"（端末とサービスが共有する秘密）。</p>
+
+<!--
+本題との関係：主張 2
+登録のとき、何を共有するのかを見ます。
+クリック。サービスが、利用者ごとにタネという秘密の値を作ります。
+クリック。それを端末の認証アプリに一度だけ渡します。多くのアプリは、画面の QR コードを読み取ります。
+クリック。あとは、端末とサービスの両方が、タネと今の時刻から同じ 6 桁を作ります。ログインのたびにタネをやりとりすることはありません。
 -->
 
 ---
@@ -92,36 +124,38 @@ tone: navy
 size: xl
 ---
 
-盗む物を、**二つ**に
+盗む物が、**二つ**になる
 
 <!--
-では、どうするか。盗む物を二つにします。パスワードと、もう一つです。
+本題との関係：主張 3
+これで、盗む側が手に入れなければならない物が二つになります。パスワードと、タネです。
 -->
 
 ---
 layout: ippon-image
 image: ./img/two-factor.svg
 fit: contain
-caption: 図：本人はパスワードと端末で入れる。盗んだ人はパスワードだけで、端末がないので入れない（自作の図）
+caption: 図：本人はパスワードと端末（タネ）で入れる。盗んだ人はパスワードだけで、タネがないので入れない（自作の図）
 ---
 
 <!--
-画像だけの 1 枚（ippon-image）の見本です。まず完成した図を見せます。
+本題との関係：主張 3
+画像だけの 1 枚（ippon-image）の見本です。まず完成した図を見せます。端末の中にはタネが入っています。
 次のスライドで、この図を 1 段ずつ組み立てながら説明します。
 -->
 
 ---
 
-## 二つ目の要素で、何が変わるのか？
+## タネを足すと、何が変わるのか？
 
 <Row height="400px">
-  <Card compare title="パスワードだけ" caption="知っていることが一つ漏れれば、入られる">
+  <Card compare title="パスワードだけ">
 
 <img src="./img/password-only.svg" alt="本人も、パスワードを盗んだ人も、同じパスワードでサービスに入れる図" style="height:260px" />
 
   </Card>
   <FlowArrow v-click="1" />
-  <Card compare v-click="2" highlight title="パスワード ＋ 手元の端末" caption="盗む物が、離れた場所に二つになる">
+  <Card compare v-click="2" highlight title="パスワード ＋ タネの入った端末">
     <svg viewBox="0 0 440 250" style="height:260px; display:block; margin:0 auto" font-family="Hiragino Sans, Noto Sans JP, sans-serif" role="img" aria-label="本人はパスワードと端末で入れる。盗んだ人はパスワードだけで、端末がないので入れない図">
       <g fill="none" stroke="#18334c" stroke-width="3">
         <circle cx="52" cy="58" r="18" /><path d="M22 118c0-22 13-34 30-34s30 12 30 34" />
@@ -133,9 +167,9 @@ caption: 図：本人はパスワードと端末で入れる。盗んだ人は�
       </g>
       <g style="font-size:16px" font-weight="700" fill="#18334c" text-anchor="middle">
         <rect x="104" y="42" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="63">パスワード</text>
-        <rect x="104" y="80" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="101">手元の端末</text>
+        <rect x="104" y="80" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="101">タネ（端末）</text>
         <rect x="104" y="172" width="112" height="30" rx="6" fill="#f4f6f8" stroke="#c9d1d9" /><text x="160" y="193">パスワード</text>
-        <rect x="104" y="210" width="112" height="30" rx="6" fill="#fff" stroke="#c4ccd3" stroke-dasharray="5 4" /><text x="160" y="231" fill="#8a97a3">端末がない</text>
+        <rect x="104" y="210" width="112" height="30" rx="6" fill="#fff" stroke="#c4ccd3" stroke-dasharray="5 4" /><text x="160" y="231" fill="#8a97a3">タネがない</text>
       </g>
       <g v-click="3">
         <path class="draw" pathLength="1" d="M222 76 L322 112 M312 102 L322 112 L308 115" fill="none" stroke="#1f5f9e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -152,15 +186,30 @@ caption: 図：本人はパスワードと端末で入れる。盗んだ人は�
   </Card>
 </Row>
 
-<p v-click="5" class="takeaway">盗む側は、遠くのパスワードと、手元の端末の両方を手に入れなければならない。</p>
+<p v-click="5" class="takeaway">盗む側は、遠くのパスワードと、<strong>端末の中のタネ</strong>の両方が要る。</p>
 
 <!--
-二つ目の要素を足すと、何が変わるかです。左はパスワードだけ。盗んだ人も同じように入れます。
-クリックで矢印が伸びて、右のカードが出ます。パスワードに加えて、本人の手元にある端末が要ります。
+本題との関係：主張 3
+タネを足すと、何が変わるかです。左はパスワードだけ。盗んだ人も同じように入れます。
+クリックで矢印が伸びて、右のカードが出ます。パスワードに加えて、タネの入った端末が要ります。
 クリック。本人は、パスワードと端末で入れます。
 クリック。盗んだ人もパスワードは持っています。
-クリック。でも端末がないので、入れません。
+クリック。でもタネがないので、正しい 6 桁を作れず、入れません。
 答えの側、右のカードだけを薄い黄色にしています。
+-->
+
+---
+layout: section
+no: 4
+---
+
+# 見えるのは、出力だけ
+
+タネは送らない。送るのは、タネから作った 6 桁
+
+<!--
+本題との関係：主張 4
+章の扉（layout: section）の見本です。ここからが今日の芯です。相手に見えるのは、タネから作った出力だけです。
 -->
 
 ---
@@ -168,101 +217,35 @@ caption: 図：本人はパスワードと端末で入れる。盗んだ人は�
 ## ログインは、どう進むのか？
 
 <StepFlow :at="1" :steps="[
-  { icon: 'password', title: 'パスワード', caption: '知っている物', note: 'いつもどおり、パスワードを打つ' },
-  { icon: 'dns', title: 'サービス', caption: '1 つ目を確かめる', note: 'サービスがパスワードを確かめる' },
-  { icon: 'smartphone', title: '6 桁を求める', caption: '持っている物', note: '合っていたら、手元の端末の 6 桁を求める' },
-  { icon: 'calculate', title: 'アプリが計算', caption: '秘密と時刻から', note: '認証アプリが、秘密と時刻から 6 桁を計算する' },
-  { icon: 'lock_open', title: '入れる', caption: '二つとも合ったとき', note: '二つとも合ったときだけ、入れる' },
+  { icon: 'password', title: 'パスワード', note: 'いつもどおり、パスワードを打つ' },
+  { icon: 'dns', title: 'サービス', note: 'サービスがパスワードを確かめる' },
+  { icon: 'smartphone', title: '6 桁を求める', note: '合っていたら、手元の端末の 6 桁を求める' },
+  { icon: 'calculate', title: 'アプリが計算', note: '認証アプリが、タネと時刻から 6 桁を計算する。タネは送らない' },
+  { icon: 'lock_open', title: '入れる', note: '二つとも合ったときだけ、入れる' },
 ]" />
 
-<p class="takeaway">1 つ目が漏れていても、2 つ目の段で止まる。</p>
+<p class="takeaway">サービスに届くのは 6 桁だけ。<strong>タネは端末から出ない</strong>。</p>
 
 <!--
-ログインがどう進むのかを、1 段ずつ見ます。今の段だけが青い枠になり、上の黄色い帯に説明が出ます。
+本題との関係：主張 4
+ログインがどう進むのかを、1 段ずつ見ます。今の段だけが細い線で囲まれ、上に説明が出ます。
 クリック。サービスがパスワードを確かめます。クリック。合っていたら、手元の端末の 6 桁を求めます。
-クリック。認証アプリが、秘密と時刻から 6 桁を計算します。クリック。二つとも合ったときだけ入れます。
--->
-
----
-transition: view-transition
----
-
-## 「要素」には、どんな種類があるのか？
-
-| 種類 | 例 | 弱いところ |
-|---|---|---|
-| <Morph id="f-know" as="span"><ph-key /> 知っている物</Morph> | パスワード、暗証番号 | 漏れる・推測される・使い回される |
-| <Morph id="f-have" as="span"><ph-device-mobile /> 持っている物</Morph> | スマートフォン、セキュリティキー | なくす・壊れる |
-| <Morph id="f-body" as="span"><ph-fingerprint /> 本人の体</Morph> | 指紋、顔 | 変えられない。ふつうは端末の鍵開けに使う |
-
-<p class="note-line">二段階認証＝この中の<strong>ちがう種類</strong>を二つ組み合わせること。パスワードを二つ聞いても二段階にはならない。</p>
-
-<p class="takeaway">大事なのは「二回聞く」ことではなく、「種類のちがう物を二つ」求めること。</p>
-<p class="source">要素の分け方：NIST SP 800-63B "Digital Identity Guidelines: Authentication and Lifecycle Management"。</p>
-
-<!--
-要素には三つの種類があります。知っている物、持っている物、本人の体です。
-二段階認証は、この中の種類のちがう物を二つ組み合わせることです。パスワードを二回聞いても、種類は一つなので二段階にはなりません。
+クリック。認証アプリが、タネと時刻から 6 桁を計算します。タネそのものは送りません。クリック。二つとも合ったときだけ入れます。
 -->
 
 ---
 
-## 二段階認証は、三つのうち何を使うのか？
-
-<div class="hiro-morph-stage">
-  <Card title="ログイン 1 回に、種類のちがう二つ" caption="同じ種類を二つ聞いても、二段階にはならない" highlight>
-    <div class="hiro-morph-chips">
-      <Morph id="f-know" class="hiro-morph-chip"><Icon name="key" :size="44" /><span>知っている物</span></Morph>
-      <Morph id="f-have" class="hiro-morph-chip"><Icon name="smartphone" :size="44" /><span>持っている物</span></Morph>
-      <Morph id="f-body" class="hiro-morph-chip is-muted"><Icon name="fingerprint" :size="44" /><span>本人の体</span></Morph>
-    </div>
-  </Card>
-</div>
-
-<p class="source">要素の分け方：NIST SP 800-63B。体の特徴は、ふつう端末の鍵を開けるのに使う。</p>
-
-<!--
-表の一列目の三つが、一枚のカードに集まりました（変形の見本）。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
-よくあるのは、パスワードとスマートフォンの組み合わせです。体の特徴は、多くの場合、スマートフォンの鍵を開けるのに使われます。
--->
-
----
-layout: section
-no: 3
----
-
-# 6 桁の数字の仕組み
-
-時刻と秘密から、毎回ちがう数を作る
-
-<!--
-章の扉（layout: section）の見本です。ここから三つ目の章、6 桁の数字の仕組みに入ります。
--->
-
----
-layout: ippon
-caption: 時刻と秘密から、毎回ちがう数を作る
----
-
-6 桁は、**30 秒**で変わる
-
-<!--
-次の章です。認証アプリの 6 桁は、30 秒で変わります。どうやって作っているのかを見ます。
--->
-
----
-
-## 6 桁の数字は、どこから来るのか？
+## ログインで、線の上を流れるのは何か？
 
 <div class="figure">
-<svg viewBox="0 0 960 400" style="height:350px; display:block; margin:0 auto" font-family="Hiragino Sans, Noto Sans JP, sans-serif" role="img" aria-label="端末とサービスが、同じ秘密と同じ時刻から、HMAC で同じ 6 桁の数を別々に計算し、打ち込んだ数を比べる図">
+<svg viewBox="0 0 960 400" style="height:350px; display:block; margin:0 auto" font-family="Hiragino Sans, Noto Sans JP, sans-serif" role="img" aria-label="タネ（共有した秘密）は端末とサービスの中にあり、外の線の上を流れるのは 6 桁の数だけ、という図">
   <g v-click="1">
     <text x="150" y="40" style="font-size:22px" font-weight="700" fill="#18334c" text-anchor="middle">手元の端末</text>
     <rect x="20" y="60" width="260" height="320" rx="16" fill="#fafbfc" stroke="#e2e6ea" stroke-width="2" />
   </g>
   <g v-click="2">
     <rect x="50" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
-    <text x="150" y="118" style="font-size:20px" fill="#263746" text-anchor="middle">共有した秘密</text>
+    <text x="150" y="118" style="font-size:17px" fill="#263746" text-anchor="middle">タネ（共有した秘密）</text>
   </g>
   <g v-click="3">
     <rect x="50" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
@@ -281,7 +264,7 @@ caption: 時刻と秘密から、毎回ちがう数を作る
     <text x="810" y="40" style="font-size:22px" font-weight="700" fill="#18334c" text-anchor="middle">サービス</text>
     <rect x="680" y="60" width="260" height="320" rx="16" fill="#fffbea" stroke="#f0e2a8" stroke-width="2" />
     <rect x="710" y="86" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
-    <text x="810" y="118" style="font-size:20px" fill="#263746" text-anchor="middle">共有した秘密</text>
+    <text x="810" y="118" style="font-size:17px" fill="#263746" text-anchor="middle">タネ（共有した秘密）</text>
     <rect x="710" y="156" width="200" height="50" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2" />
     <text x="810" y="188" style="font-size:20px" fill="#263746" text-anchor="middle">今の時刻 ÷ 30 秒</text>
     <rect x="710" y="236" width="200" height="50" rx="8" fill="#f4f6f8" stroke="#1f5f9e" stroke-width="2" />
@@ -294,23 +277,210 @@ caption: 時刻と秘密から、毎回ちがう数を作る
     <circle class="hiro-dot" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M300 336 H648" /></circle>
     <text x="480" y="318" style="font-size:20px" font-weight="700" fill="#1f5f9e" text-anchor="middle">打ち込んだ 6 桁を送る</text>
     <text x="480" y="370" style="font-size:18px" fill="#5f6f7c" text-anchor="middle">サービスは自分で計算した 6 桁と比べる</text>
-    <text x="480" y="150" style="font-size:20px" fill="#5f6f7c" text-anchor="middle">秘密そのものは</text>
-    <text x="480" y="178" style="font-size:20px" fill="#5f6f7c" text-anchor="middle">ログインのたびには送らない</text>
+    <text x="480" y="150" style="font-size:22px" font-weight="700" fill="#18334c" text-anchor="middle">タネは送らない</text>
+    <text x="480" y="178" style="font-size:18px" fill="#5f6f7c" text-anchor="middle">（渡すのは登録のときの 1 回だけ）</text>
     <path class="draw" pathLength="1" d="M330 200 H630" stroke="#c4ccd3" stroke-width="2" fill="none" />
   </g>
 </svg>
 </div>
 <p class="caption">図：TOTP（時刻から作る使い捨てのパスワード）の流れ。見本のために描いた図。仕組みは RFC 6238 による</p>
 
-<p class="takeaway">端末とサービスが、同じ秘密と同じ時刻から、同じ数を別々に計算している。</p>
+<p class="takeaway">線の上を流れるのは 6 桁だけ。<strong>タネは、端末とサービスの外に出ない</strong>。</p>
 
 <!--
-認証アプリに出る 6 桁の数字は、どこから来るのでしょうか。図を順に組み立てます。
-クリック。手元の端末です。クリック。登録のとき、サービスと一つの秘密を共有しています。
+本題との関係：主張 4
+ここが今日の芯です。ログインのとき、線の上を何が流れるのかを図で組み立てます。
+クリック。手元の端末です。クリック。登録のときに受け取ったタネが入っています。
 クリック。今の時刻を 30 秒ごとに区切った番号を使います。
 クリック。この二つを HMAC という計算で混ぜます。クリック。6 桁に切り詰めると、画面の数字になります。
-クリック。サービスの側も、同じ秘密と同じ時刻から、同じ計算をしています。
-クリック。打ち込んだ 6 桁を送ると、サービスは自分で計算した数と比べます。秘密そのものは、ログインのたびには送りません。
+クリック。サービスの側も、同じタネと同じ時刻から、同じ計算をしています。
+クリック。線の上を流れるのは、打ち込んだ 6 桁だけです。サービスは自分で計算した数と比べます。タネは送りません。
+-->
+
+---
+
+## 6 桁を見られたら、何が分かるのか？
+
+<div class="hiro-lead-pair hiro-middle">
+  <BigNumber value="30" unit="秒" label="同じ 6 桁が使えるのは、この間だけ" count />
+  <div class="hiro-aside">
+    <p><b>100 万通り</b>6 桁の組み合わせ（10<sup>6</sup>）。当てずっぽうで当たるのは、この分の 1</p>
+    <p><b>タネは戻せない</b>6 桁からタネを計算で戻すのは、現実的にはできない（HMAC の安全性に頼る）</p>
+  </div>
+</div>
+
+<p class="takeaway">見えた 6 桁は、<strong>すぐに使えなくなり、タネも分からない</strong>。</p>
+<p class="source">RFC 6238（時間の刻み 30 秒）・RFC 4226（6 桁以上、Appendix A の安全性の議論）。試せる回数の上限はサービスごとに決める。</p>
+
+<!--
+本題との関係：主張 4
+では、6 桁を誰かに見られたら、何が分かるのでしょうか。
+まず、その 6 桁は 30 秒で変わります。次に、6 桁の組み合わせは 100 万通りで、当てずっぽうではまず当たりません。
+そして、6 桁から元のタネを計算で戻すことは、現実的にはできません。ここは HMAC という計算の安全性に頼っています。
+言い過ぎないようにすると、ここまでです。外に出る情報は、パスワードをそのまま渡すときより、ずっと少なくなります。
+-->
+
+---
+
+## 規格は、なぜ時刻を使ったのか？
+
+> A time-based variant of the OTP algorithm provides short-lived OTP values, which are desirable for enhanced security.
+
+<p class="lead">時刻を使えば、OTP の値は短い時間しか使えない。安全のために、それが望ましい。</p>
+
+<p class="source">D. M'Raihi et al., "TOTP: Time-Based One-Time Password Algorithm", RFC 6238, 2011, Abstract。訳は発表者。</p>
+
+<!--
+本題との関係：主張 4
+規格そのものも、時刻を使う理由を書いています。英語のまま引用して、下に訳を付けました。
+時刻を使うと、出力は短い時間しか使えません。見られても、使える時間が短いということです。
+-->
+
+---
+
+## 6 桁の数字は、何を防ぎ、何を防がないか？
+
+<Row height="360px" class="hiro-middle">
+  <Card compare title="防ぐ：漏れたパスワードの使い回し" highlight>
+
+  - 漏れたパスワードを試されても、**タネがなければ 6 桁が作れない**
+
+  </Card>
+  <Card compare v-click title="防がない：偽のサイトでの中継">
+
+  - 偽の画面に打った 6 桁を、その場で本物のサイトに渡される
+
+  </Card>
+</Row>
+
+<p class="source">NIST SP 800-63B は、使い捨てのパスワード（OTP）を、なりすましのサイトに強い方式としては扱っていない。</p>
+
+<!--
+本題との関係：主張 5
+では、この仕組みは何を防いで、何を防がないのか。
+防ぐのは、よそで漏れたパスワードを試されることです。タネがなければ 6 桁が作れないからです。
+クリックします。防がないのは、偽のサイトでの中継です。本人が偽の画面に 6 桁を打ち込めば、相手はその出力を 30 秒のうちに本物のサイトへ渡せます。
+-->
+
+---
+layout: ippon
+tone: navy
+---
+
+6 桁は、偽物を**見分けない**
+
+<!--
+本題との関係：主張 5
+出力だけを見せる仕組みでも、その出力を本人が偽物に見せてしまえば使われます。数字を打つ方式は、サイトが本物かどうかを見分けてくれません。
+そこはセキュリティキーのような方式の出番です。
+-->
+
+---
+
+## 何が言えて、何がまだ言えないか
+
+<p class="summary">秘密そのものではなく、秘密から作った<strong>出力だけ</strong>を見せる。だから漏れる情報が減り、盗む物が二つに増える。</p>
+
+<Row height="280px">
+  <Card compare title="言えたこと" highlight>
+
+  - 盗む物は、パスワードとタネの二つ
+  - 送るのは 6 桁だけ。タネは外に出ない
+
+  </Card>
+  <Card compare title="まだ言えないこと">
+
+  - 偽のサイトでの中継は防げない
+  - タネの守り方・端末をなくしたとき（今日は扱わない）
+
+  </Card>
+</Row>
+
+<!--
+本題との関係：本題（まとめ）
+まとめです。二段階認証が安全なのは、秘密そのものではなく、秘密から作った出力だけを見せるからです。だから漏れる情報が減り、盗む物が二つに増えます。
+一方で、偽のサイトでの中継は防げません。サービスの側でタネをどう守るか、端末をなくしたときの戻し方も、今日は話していません。
+-->
+
+---
+layout: cover-image
+---
+
+::image::
+
+<img src="./img/cover-pattern.svg" alt="" />
+
+::default::
+
+<p class="eyebrow">見本の発表 ・ 勉強会</p>
+
+# 質問・感想を<br>お待ちしています
+
+<p class="subtitle">このあとは付録（部品の見本）</p>
+
+<p class="author"><strong>村上 大岳</strong></p>
+<p class="meta">資料：このリポジトリの template/</p>
+
+<!--
+本題との関係：全体（締め）
+本編はここまでです。写真を左に敷く表紙（cover-image）の見本でもあります。質問や感想をお待ちしています。
+-->
+
+---
+layout: section
+no: 付録
+---
+
+# 付録
+
+本題を直接は支えないが、部品の見本として残すスライド
+
+<!--
+本題との関係：付録
+ここから付録です。本題を直接は支えませんが、質問が出たときや、部品の書き方の見本として残しています。
+-->
+
+---
+transition: view-transition
+---
+
+## 「要素」には、どんな種類があるのか？
+
+| 種類 | 例 | 弱いところ |
+|---|---|---|
+| <Morph id="f-know" as="span"><ph-key /> 知っている物</Morph> | パスワード、暗証番号 | 漏れる・推測される・使い回される |
+| <Morph id="f-have" as="span"><ph-device-mobile /> 持っている物</Morph> | スマートフォン、セキュリティキー | なくす・壊れる |
+| <Morph id="f-body" as="span"><ph-fingerprint /> 本人の体</Morph> | 指紋、顔 | 変えられない。ふつうは端末の鍵開けに使う |
+
+<p class="note-line">二段階認証＝この中の<strong>ちがう種類</strong>を二つ組み合わせること。パスワードを二つ聞いても二段階にはならない。</p>
+
+<p class="source">要素の分け方：NIST SP 800-63B "Digital Identity Guidelines: Authentication and Lifecycle Management"。</p>
+
+<!--
+本題との関係：付録（表と、変形の見本）
+要素には三つの種類があります。知っている物、持っている物、本人の体です。タネの入った端末は「持っている物」です。
+次のスライドへ進むと、表の一列目が一枚のカードに集まります（変形の見本）。
+-->
+
+---
+
+## 二段階認証は、三つのうち何を使うのか？
+
+<div class="hiro-morph-stage">
+  <Card title="ログイン 1 回に、種類のちがう二つ" highlight>
+    <div class="hiro-morph-chips">
+      <Morph id="f-know" class="hiro-morph-chip"><Icon name="key" :size="44" /><span>知っている物</span></Morph>
+      <Morph id="f-have" class="hiro-morph-chip"><Icon name="smartphone" :size="44" /><span>持っている物</span></Morph>
+      <Morph id="f-body" class="hiro-morph-chip is-muted"><Icon name="fingerprint" :size="44" /><span>本人の体</span></Morph>
+    </div>
+  </Card>
+</div>
+
+<p class="source">要素の分け方：NIST SP 800-63B。体の特徴は、ふつう端末の鍵を開けるのに使う。</p>
+
+<!--
+本題との関係：付録（変形の見本）
+表の一列目の三つが、一枚のカードに集まりました。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
 -->
 
 ---
@@ -334,9 +504,9 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 <p class="source">RFC 4226（HOTP）・RFC 6238（TOTP）の手順を、説明のために短く書いたもの。本番では検証済みのライブラリを使う。</p>
 
 <!--
-同じ計算をコードにすると、これだけです。
-クリックすると、まず時刻を番号にする所、次に秘密と混ぜて 6 桁に切り詰める所が光ります。
-見せるための短いコードなので、本番では検証済みのライブラリを使ってください。
+本題との関係：付録（コードの見本）
+タネと時刻から 6 桁を作る計算を、コードにするとこれだけです。
+クリックすると、まず時刻を番号にする所、次にタネと混ぜて 6 桁に切り詰める所が光ります。本番では検証済みのライブラリを使ってください。
 -->
 
 ---
@@ -351,66 +521,13 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
   { name: '基盤', note: '動かす場所', items: ['docker', 'cloudflare'] },
 ]" />
 
-<p class="takeaway">6 桁の計算は、認証の層の数行だけ。<strong>難しいのは、データの層で秘密をどう守るか</strong>。</p>
+<p class="takeaway">6 桁の計算は数行。<strong>難しいのは、データの層でタネをどう守るか</strong>。</p>
 <p class="source">構成は説明のための架空の一例。ロゴは各社・各プロジェクトの商標。</p>
 
 <!--
+本題との関係：付録（技術スタックの見本）
 二段階認証のサービスを、層に分けて見ます。クリックするたびに、下の層から一つずつ積み上がります。
-いちばん下が基盤で、Docker と Cloudflare の上で動かします。その上に、共有した秘密を保存するデータの層、PostgreSQL です。
-次が認証の層で、ここが 6 桁を計算する所です。HMAC と時刻があれば書けるので、ほんの数行です。黄色にしてあります。
-その上に、ログインを受け付けるサーバー、Node.js。いちばん上が、ブラウザで 6 桁を打つ画面、React と TypeScript です。
-6 桁の計算は、認証の層の数行だけです。難しいのは、データの層で秘密をどう守るかです。これは架空の構成の一例です。
--->
-
----
-layout: ippon
-tone: navy
----
-
-**防げない**ものもある
-
-<!--
-ここまでで、二段階認証の強さを見てきました。それでも、防げないものがあります。
--->
-
----
-
-## 6 桁の数字は、何を防ぎ、何を防がないか？
-
-<Row height="360px" class="hiro-middle">
-  <Card compare title="防ぐ：漏れたパスワードの使い回し" caption="端末がなければ、6 桁が分からない" highlight>
-
-  - 別のサービスで漏れたパスワードを試される
-  - パスワードを推測される
-
-  </Card>
-  <Card compare v-click title="防がない：偽のサイトでの中継" caption="本人が偽のサイトに打った 6 桁を、その場で使われる">
-
-  - 本物そっくりのログイン画面
-  - 打った 6 桁を、裏で本物のサイトに渡す
-
-  </Card>
-</Row>
-
-<p class="source">NIST SP 800-63B は、使い捨てのパスワード（OTP）を、なりすましのサイトに強い方式としては扱っていない。</p>
-
-<!--
-では、6 桁の数字は何を防いで、何を防がないのか。
-防ぐのは、よそで漏れたパスワードを試されることです。端末がなければ 6 桁が分からないからです。
-クリックします。防がないのは、偽のサイトでの中継です。本人が偽の画面に 6 桁を打ち込めば、相手はそれをそのまま本物のサイトに渡せます。
--->
-
----
-layout: ippon
-tone: navy
-caption: 偽のサイトに強いのは、セキュリティキーなどの方式
----
-
-6 桁は、偽物を**見分けない**
-
-<!--
-前のスライドの下に書いていた要点を、1 枚に分けました。数字を打つ方式は、サイトが本物かどうかを見分けてくれません。
-そこはセキュリティキーのような方式の出番です。
+6 桁の計算は、認証の層の数行だけです。難しいのは、サービスの側でタネをどう守るかです。これは架空の構成の一例です。
 -->
 
 ---
@@ -422,95 +539,12 @@ caption: 偽のサイトに強いのは、セキュリティキーなどの方�
 </div>
 <p class="caption">図：Moreno et al.（2023）"Your Code is 0000: An Analysis of the Disposable Phone Numbers Ecosystem", Fig. 2 より（arXiv:2306.14497, CC BY 4.0）</p>
 
-<p class="takeaway purple">だれでも見られる番号に、1 日 20 万通前後の SMS。約 8 割が確認コードかリンク。</p>
+<p class="takeaway purple">だれでも見られる番号に、1 日 20 万通前後の SMS。<strong>約 8 割が確認コードかリンク</strong>。</p>
 <p class="source">「約 8 割」は同じ論文の序論（Introduction）による。図は論文の Fig. 2 をそのまま使った（改変なし）。</p>
 
 <!--
-SMS で届く 6 桁は、本人だけが見ているとは限りません。
-これは、だれでも受信した SMS を見られる「使い捨ての電話番号」のサイトを、1 年間見続けた研究の図です。青い線が 1 日に公開された SMS の数で、多い日は 25 万通を超えます。
-論文によれば、その約 8 割が、確認コードやログイン用のリンクを含んでいました。SMS の番号を本人確認に使うサービスでは、こうした番号で作ったアカウントが紛れ込みます。
--->
-
----
-
-## 規格は、なぜ時刻を使ったのか？
-
-> A time-based variant of the OTP algorithm provides short-lived OTP values, which are desirable for enhanced security.
-
-<p class="lead">時刻を使えば、OTP の値は短い時間しか使えない。安全のために、それが望ましい。</p>
-
-<p class="source">D. M'Raihi et al., "TOTP: Time-Based One-Time Password Algorithm", RFC 6238, 2011, Abstract。訳は発表者。</p>
-
-<!--
-規格そのものが、なぜ時刻を使ったのかを書いています。英語のまま引用して、下に訳を付けました。
-時刻を使うと、数字は短い時間しか使えません。盗まれても、使える時間が短いということです。
--->
-
----
-
-## 数字で見ると
-
-<div class="hiro-lead-pair hiro-middle">
-  <BigNumber value="30" unit="秒" label="同じ 6 桁が使えるのは、この間だけ（RFC 6238 が勧める時間の刻み）" count />
-  <p class="hiro-aside"><b>100 万通り</b>6 桁の組み合わせ。当てずっぽうで 1 回で当たるのは、この分の 1（RFC 4226 は 6 桁以上を求める）</p>
-</div>
-
-<p class="takeaway">短い時間と、当てにくい桁数。数字を<strong>当てるのは割に合わない</strong>。</p>
-<p class="source">RFC 6238（時間の刻みの既定値 30 秒）・RFC 4226（6 桁以上）。試せる回数の上限はサービスごとに決めている。</p>
-
-<!--
-数字で見ると、こうなります。コードは 30 秒で変わり、桁数は 6 桁です。
-当てずっぽうで当たるのは 100 万分の 1 です。そのうえ、ふつうのサービスは何回も間違えると止めます。
--->
-
----
-
-## 何が言えて、何がまだ言えないか
-
-<p class="summary">二段階認証は、盗む物を「種類のちがう二つ」に増やすから強い。</p>
-
-<Row height="280px">
-  <Card compare title="言えたこと" highlight>
-
-  - パスワードの漏れだけでは入られない
-  - 6 桁は、端末とサービスが別々に計算する
-
-  </Card>
-  <Card compare title="まだ言えないこと">
-
-  - 偽のサイトでの中継は防げない
-  - 端末をなくしたときの戻し方（今日は扱わない）
-
-  </Card>
-</Row>
-
-<p class="takeaway">まず、大事なアカウントから二段階認証をオンにする。</p>
-
-<!--
-まとめです。二段階認証は、盗む物を種類のちがう二つに増やすから強い、というのが今日の話でした。
-一方で、偽のサイトでの中継は防げません。端末をなくしたときの戻し方も、今日は話していません。
-まずは大事なアカウントから、二段階認証をオンにしてみてください。ありがとうございました。
--->
-
----
-layout: cover-image
----
-
-::image::
-
-<img src="./img/cover-pattern.svg" alt="" />
-
-::default::
-
-<p class="eyebrow">見本の発表 ・ 勉強会</p>
-
-# 質問・感想を<br>お待ちしています
-
-<p class="subtitle">写真を半分に敷く表紙（layout: cover-image）の見本</p>
-
-<p class="author"><strong>村上 大岳</strong></p>
-<p class="meta">資料：このリポジトリの template/</p>
-
-<!--
-最後のスライドです。写真を左に敷く表紙（cover-image）の見本でもあります。質問や感想をお待ちしています。
+本題との関係：付録（論文の図の見本）
+SMS で 6 桁を送る方式は、タネを端末に置く方式とは別物です。出力そのものが、電話番号あてに送られます。
+これは、だれでも受信した SMS を見られる「使い捨ての電話番号」のサイトを、1 年間見続けた研究の図です。青い線が 1 日に公開された SMS の数です。
+論文によれば、その約 8 割が、確認コードやログイン用のリンクを含んでいました。
 -->
