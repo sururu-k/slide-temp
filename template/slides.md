@@ -228,7 +228,7 @@ layout: ippon
 ## ログインで、クライアントとサーバーは何をやり取りする？
 
 <div class="figure">
-<svg viewBox="0 0 960 430" style="height:372px; display:block; margin:0 auto" font-family="M PLUS 2, Meiryo, Hiragino Sans, sans-serif" role="img" aria-label="クライアント（ブラウザと認証アプリ）とサーバーのやり取りの図。サーバーに届くのはパスワードと 6 桁だけで、タネはどこにも流れない">
+<svg viewBox="0 0 960 430" style="height:410px; display:block; margin:0 auto" font-family="M PLUS 2, Meiryo, Hiragino Sans, sans-serif" role="img" aria-label="クライアント（ブラウザと認証アプリ）とサーバーのやり取りの図。サーバーに届くのはパスワードと 6 桁だけで、タネはどこにも流れない">
   <text x="265" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">クライアント（あなたの手元）</text>
   <path d="M60 34 H470" stroke="#c4ccd3" stroke-width="2" />
   <text x="810" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">サーバー（サービス）</text>
