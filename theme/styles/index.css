@@ -471,3 +471,19 @@ svg .slidev-vclick-target { transform-box: fill-box; }
 /* 要点：強調語以外を一段軽く、強調語は太く */
 .takeaway { font-weight: 600; }
 .takeaway strong { font-weight: 800; }
+
+/* ---------- 中身を大きく（hiro-large）：見出しの下が薄く、余白が大きいとき ---------- */
+.hiro-vflow.hiro-large { width: 100%; gap: 6px; }
+.hiro-vflow.hiro-large li { grid-template-columns: 72px 1fr; padding: 14px 0; }
+.hiro-vflow.hiro-large .hiro-icon { width: 60px !important; height: 60px !important; }
+.hiro-vflow.hiro-large b { font-size: 36px; }
+.hiro-vflow.hiro-large span { font-size: 24px; }
+.hiro-large .hiro-step { min-height: 300px; }
+.hiro-large .hiro-step .hiro-icon { width: 88px !important; height: 88px !important; }
+.hiro-large .hiro-step .t { font-size: 27px; }
+.hiro-large .hiro-step.current .t { font-size: 31px; }
+.hiro-large .hiro-steps-note p { font-size: 28px; }
+.hiro-large .hiro-card-title { font-size: 27px; }
+.hiro-large .hiro-card-body { font-size: 28px; line-height: 1.55; }
+.hiro-large blockquote { font-size: 32px; line-height: 1.55; }
+.hiro-large .lead { font-size: 34px; margin-top: 24px; }

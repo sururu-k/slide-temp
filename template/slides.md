@@ -69,7 +69,7 @@ layout: ippon
 
 ## パスワードだけでは、なぜ足りないのか？
 
-<ol class="hiro-vflow hiro-middle" style="width: 820px">
+<ol class="hiro-vflow hiro-large hiro-middle">
   <li v-click="1" class="dim"><Icon name="password" :size="44" /><div><b>同じパスワードを、あちこちで使う</b></div></li>
   <li v-click="2" class="dim"><Icon name="warning" :size="44" /><div><b>どこか一か所で漏れる</b></div></li>
   <li v-click="3" class="is-key"><Icon name="lock_open" :size="44" /><div><b>ほかのサービスでも入られる</b></div></li>
@@ -102,7 +102,7 @@ layout: ippon
 
 ## 登録のとき、何を共有するのか？
 
-<ol class="hiro-vflow hiro-middle" style="width: 960px">
+<ol class="hiro-vflow hiro-large hiro-middle">
   <li v-click="1" class="dim"><Icon name="dns" :size="44" /><div><b>サービスが、利用者ごとにタネ（秘密の値）を作る</b></div></li>
   <li v-click="2" class="dim"><Icon name="smartphone" :size="44" /><div><b>タネを、端末の認証アプリに一度だけ渡す</b><span>多くのアプリは、画面の QR コードを読み取って受け取る</span></div></li>
   <li v-click="3" class="is-key"><Icon name="calculate" :size="44" /><div><b>あとは両側が、タネと時刻から同じ 6 桁を作る</b><span>ログインのたびに、タネをやりとりしない</span></div></li>
@@ -213,9 +213,21 @@ no: 4
 -->
 
 ---
+layout: ippon
+---
+
+相手に、**何が**届くのか
+
+<!--
+本題との関係：主張 4
+では、ログインのとき、サービスには何が届くのでしょうか。タネでしょうか、それとも別の物でしょうか。
+-->
+
+---
 
 ## ログインは、どう進むのか？
 
+<div class="hiro-large hiro-middle">
 <StepFlow :at="1" :steps="[
   { icon: 'password', title: 'パスワード', note: 'いつもどおり、パスワードを打つ' },
   { icon: 'dns', title: 'サービス', note: 'サービスがパスワードを確かめる' },
@@ -223,6 +235,7 @@ no: 4
   { icon: 'calculate', title: 'アプリが計算', note: '認証アプリが、タネと時刻から 6 桁を計算する。タネは送らない' },
   { icon: 'lock_open', title: '入れる', note: '二つとも合ったときだけ、入れる' },
 ]" />
+</div>
 
 <p class="takeaway">サービスに届くのは 6 桁だけ。<strong>タネは端末から出ない</strong>。</p>
 
@@ -324,9 +337,13 @@ no: 4
 
 ## 規格は、なぜ時刻を使ったのか？
 
+<div class="hiro-large hiro-middle">
+
 > A time-based variant of the OTP algorithm provides short-lived OTP values, which are desirable for enhanced security.
 
-<p class="lead">時刻を使えば、OTP の値は短い時間しか使えない。安全のために、それが望ましい。</p>
+<p class="lead">時刻を使えば、OTP の値は<strong>短い時間しか使えない</strong>。安全のために、それが望ましい。</p>
+
+</div>
 
 <p class="source">D. M'Raihi et al., "TOTP: Time-Based One-Time Password Algorithm", RFC 6238, 2011, Abstract。訳は発表者。</p>
 
@@ -340,7 +357,7 @@ no: 4
 
 ## 6 桁の数字は、何を防ぎ、何を防がないか？
 
-<Row height="360px" class="hiro-middle">
+<Row height="300px" class="hiro-large hiro-middle">
   <Card compare title="防ぐ：漏れたパスワードの使い回し" highlight>
 
   - 漏れたパスワードを試されても、**タネがなければ 6 桁が作れない**
@@ -381,7 +398,7 @@ tone: navy
 
 <p class="summary">秘密そのものではなく、秘密から作った<strong>出力だけ</strong>を見せる。だから漏れる情報が減り、盗む物が二つに増える。</p>
 
-<Row height="280px">
+<Row height="300px" class="hiro-large">
   <Card compare title="言えたこと" highlight>
 
   - 盗む物は、パスワードとタネの二つ
