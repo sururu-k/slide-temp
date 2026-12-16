@@ -487,3 +487,11 @@ svg .slidev-vclick-target { transform-box: fill-box; }
 .hiro-large .hiro-card-body { font-size: 28px; line-height: 1.55; }
 .hiro-large blockquote { font-size: 32px; line-height: 1.55; }
 .hiro-large .lead { font-size: 34px; margin-top: 24px; }
+
+/* ---------- 防ぐ／防がない（hiro-verdict）：対比を、大きな言い切り 2 つで ---------- */
+.hiro-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; margin-top: 48px; }
+.hiro-verdict > div { padding: 34px 32px; border-radius: 14px; }
+.hiro-verdict .yes { background: var(--hiro-hl-bg); }
+.hiro-verdict .k { font-size: 40px; font-weight: 800; color: var(--hiro-navy, #18334c); margin: 0 0 18px; line-height: 1.2; }
+.hiro-verdict .v { font-size: 32px; line-height: 1.5; color: #263746; margin: 0; }
+.hiro-verdict .v strong { font-weight: 800; color: var(--hiro-navy, #18334c); }

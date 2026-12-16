@@ -228,7 +228,7 @@ layout: ippon
 ## ログインで、クライアントとサーバーは何をやり取りする？
 
 <div class="figure">
-<svg viewBox="0 0 960 430" style="height:410px; display:block; margin:0 auto" font-family="M PLUS 2, Meiryo, Hiragino Sans, sans-serif" role="img" aria-label="クライアント（ブラウザと認証アプリ）とサーバーのやり取りの図。サーバーに届くのはパスワードと 6 桁だけで、タネはどこにも流れない">
+<svg viewBox="0 0 960 430" style="height:448px; display:block; margin:0 auto" font-family="M PLUS 2, Meiryo, Hiragino Sans, sans-serif" role="img" aria-label="クライアント（ブラウザと認証アプリ）とサーバーのやり取りの図。サーバーに届くのはパスワードと 6 桁だけで、タネはどこにも流れない">
   <text x="265" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">クライアント（あなたの手元）</text>
   <path d="M60 34 H470" stroke="#c4ccd3" stroke-width="2" />
   <text x="810" y="22" style="font-size:20px" font-weight="800" fill="#18334c" text-anchor="middle">サーバー（サービス）</text>
@@ -420,18 +420,16 @@ def totp(secret: bytes, step: int = 30, digits: int = 6) -> str:
 
 ## 6 桁の数字は、何を防ぎ、何を防がないか？
 
-<Row height="300px" class="hiro-large hiro-middle">
-  <Card compare title="防ぐ：漏れたパスワードの使い回し" highlight>
-
-  - 漏れたパスワードを試されても、**タネがなければ 6 桁が作れない**
-
-  </Card>
-  <Card compare v-click title="防がない：偽のサイトでの中継">
-
-  - 偽の画面に打った 6 桁を、その場で本物のサイトに渡される
-
-  </Card>
-</Row>
+<div class="hiro-verdict">
+  <div class="yes">
+    <p class="k">防ぐ</p>
+    <p class="v">漏れたパスワードを試されても、<strong>タネがなければ入れない</strong></p>
+  </div>
+  <div class="no" v-click>
+    <p class="k">防がない</p>
+    <p class="v">偽の画面に打った 6 桁を、その場で本物に渡される</p>
+  </div>
+</div>
 
 <p class="source">NIST SP 800-63B は、使い捨てのパスワード（OTP）を、なりすましのサイトに強い方式としては扱っていない。</p>
 
