@@ -113,6 +113,7 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 - **スライドに直接書く SVG では `font-size="20"` と書かない**。Slidev の UnoCSS（attributify）が `font-size-20`（80px）と読んで、文字が 4 倍になる。`style="font-size:20px"` と書く。`img/` の SVG ファイルは関係ない。
 - **線を描く（`.draw`）には `pathLength="1"` が要る**。ない線は、描かれずにふっと出るだけになる。
 - **ippon の一言が 2 行に折れたら短くする**（文字を小さくしない）。
+- **ippon の一言の最後に「。」を付けない**。句点の分だけ文字の塊が右に伸び、中央からずれて見える。文の途中の「、」はよい。普通のスライドの本文では「。」を付けてよい。
 - **アイコンは、同梱の物か carbon・ph だけを使う**。`<material-symbols-… />`・`<logos-… />` は `npm install` の後でないとビルドが止まる。同梱にない名前の `<Icon>` は頭文字の丸になる。足し方は `theme/icons/LICENSES.md`。
 - **StepFlow はクリックを `段の数 − 1` 回使う**。同じスライドのほかの v-click とは、番号（`at`）をずらす。
 - **自動で動く部品（StepFlow の autoplay、BigNumber の count、`.flow-line`、animateMotion）は、check と PDF では止まる**。最後の状態で読めるように作る。
