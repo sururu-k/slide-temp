@@ -1,7 +1,11 @@
 # 参考文献・出典
 
-この発表は、発表者（俺）と Claude の対話記録をもとに構成している。スライド内の経済学・組織論の概念および数値の目安は、対話内で Claude が提示した一般的知見に基づく。
-
-- **対話記録**：発表者と Claude の対話（2026 年、テーマ：発展途上国の仕事の数と生徒会の不要な仕事）
-- **パーキンソンの法則**：C. Northcote Parkinson, *Parkinson's Law*, 1955（仕事の量は、与えられた時間や人数を満たすまで膨らむという経験則）
-- **インフォーマル就業・偽装失業（不完全就業）**：労働経済学・ILO（国際労働機関）で用いられる概念。対話内で言及した「低所得国で就業者の約 9 割がインフォーマル就業」「ルワンダ・タンザニア等で労働参加率 80% 前後」は対話中の概算であり、特定の年次の統計表を直接引用したものではない
+- **Robert K. Merton**, "Bureaucratic Structure and Personality", *Social Forces*, Vol. 18, No. 4, pp. 560–568, 1940.
+  - 規則の遵守が手段から目的へ転化する「目標の置換（displacement of goals）」を論じた組織社会学の古典（引用は p. 563）。
+- **John W. Meyer & Brian Rowan**, "Institutionalized Organizations: Formal Structure as Myth and Ceremony", *American Journal of Sociology*, Vol. 83, No. 2, pp. 340–363, 1977.
+  - 組織の形式構造が実際の業務活動から切り離される「脱連結（decoupling）」と、正統性を保つための儀式化を論じた論文（引用は p. 340）。
+- **David Graeber**, *Bullshit Jobs: A Theory*, Simon & Schuster, 2018.
+  - 実質的な価値を生まない仕事を 5 類型に分類。本発表では「お飾り役（flunkies：ドアマン・案内係など）」と「形式埋め（box tickers：実態のない報告・手続き）」を参照。
+- **C. Northcote Parkinson**, "Parkinson's Law", *The Economist*, November 19, 1955.
+  - 仕事の量は、与えられた時間と人数を満たすまで膨らむという経験則。
+- **労働経済学・ILO の一般的知見**：低所得国における労働参加率（ルワンダ等で 80% 前後）およびインフォーマル就業比率（約 9 割）は一般的概算であり、特定年次の統計表を直接引用したものではない。
