@@ -376,8 +376,6 @@ svg .slidev-vclick-target { transform-box: fill-box; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 /* 変形の見本で使う：Row の中で Morph をカードの大きさに広げる、集まった先のチップ */
-.hiro-morph-fill { flex: 1 1 0; min-width: 0; display: flex; }
-.hiro-morph-fill > .hiro-card { flex: 1; }
 .hiro-morph-stage { display: flex; justify-content: center; margin-top: 8px; }
 .hiro-morph-stage > .hiro-card { width: 860px; }
 .hiro-morph-chips { display: flex; gap: 16px; justify-content: center; padding: 8px 0; }
@@ -390,3 +388,41 @@ svg .slidev-vclick-target { transform-box: fill-box; }
 /* 数字と単位は折り返さない（字幅の広いフォントでも「通/り」と割れないように） */
 .hiro-big > div:first-child { white-space: nowrap; }
 .slidev-layout.cover h1, .slidev-layout.cover .subtitle, .hiro-section-band h1 { text-wrap: balance; }
+
+/* ---------- 画像だけの 1 枚（layout: ippon-image） ---------- */
+.slidev-layout.ippon-image { display: flex; flex-direction: column; background: #fff; padding: var(--hiro-pad-top) var(--hiro-pad-x) 28px; }
+.ippon-image-frame { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.ippon-image-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.ippon-image-missing { color: var(--hiro-muted); font-size: 20px; }
+.ippon-image-text { font-size: 22px; color: var(--hiro-text); text-align: center; margin-top: 10px; }
+.ippon-image-caption { margin: 14px 0 0 !important; font-size: 16px; line-height: 1.5; color: var(--hiro-muted); text-align: center; }
+/* cover：画面いっぱいに敷く（端は切れる）。注釈は下の白い帯に */
+.slidev-layout.ippon-image.fit-cover { padding: 0; position: relative; }
+.slidev-layout.ippon-image.fit-cover .ippon-image-frame { position: absolute; inset: 0; }
+.slidev-layout.ippon-image.fit-cover .ippon-image-frame img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+.slidev-layout.ippon-image.fit-cover .ippon-image-foot { position: relative; margin-top: auto; background: rgba(255, 255, 255, .92); padding: 10px var(--hiro-pad-x) 14px; }
+.slidev-layout.ippon-image.fit-cover .ippon-image-text, .slidev-layout.ippon-image.fit-cover .ippon-image-caption { text-align: left; }
+.slidev-layout.ippon-image.fit-cover .ippon-image-caption { margin-top: 4px !important; }
+
+/* 縦の流れ（横に同じカードを並べる代わり）：段ごとに 1 行、上から下へ */
+.hiro-vflow { list-style: none !important; margin: 0 !important; padding: 0; display: grid; gap: 0; }
+.hiro-vflow li {
+  display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: center; margin: 0;
+  padding: 12px 0; border-bottom: 1px solid var(--hiro-line);
+}
+.hiro-vflow li:last-child { border-bottom: 0; }
+.hiro-vflow li .hiro-icon { color: var(--hiro-blue); }
+.hiro-vflow b { display: block; font-size: 28px; color: var(--hiro-navy); line-height: 1.35; }
+.hiro-vflow span { display: block; font-size: 20px; color: var(--hiro-muted); line-height: 1.45; }
+.hiro-vflow li.is-key { background: var(--hiro-hl-bg); border-radius: 10px; padding-left: 12px; padding-right: 12px; border-bottom-color: transparent; }
+
+/* 大きな 1 つ＋小さな補足（同じ大きさのカードを並べる代わり） */
+.hiro-lead-pair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: center; }
+.hiro-lead-pair .hiro-aside { border-left: 1px solid var(--hiro-line); padding-left: 32px; font-size: 21px; color: var(--hiro-muted); line-height: 1.55; }
+.hiro-lead-pair .hiro-aside b { display: block; font-size: 40px; color: var(--hiro-navy); line-height: 1.2; margin-bottom: 6px; font-weight: 800; }
+
+/* 要点を次の 1 枚に分けたあと：例を上下の中央に寄せる */
+.slidev-layout .hiro-middle { margin: auto 0 !important; }
+.hiro-lead-pair .hiro-big .value { font-size: 160px; }
+.hiro-lead-pair .hiro-big .unit { font-size: 48px; }
+.hiro-vflow.hiro-middle b { font-size: 30px; }

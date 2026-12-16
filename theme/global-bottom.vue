@@ -13,7 +13,7 @@ if (typeof document !== 'undefined')
   document.documentElement.dataset.hiroFont = FONTS.includes(configs.font) ? configs.font : 'mplus2'
 
 const { currentPage, total, currentLayout } = useNav()
-const visible = computed(() => !['cover', 'cover-image', 'section', 'end', 'ippon'].includes(currentLayout.value))
+const visible = computed(() => !['cover', 'cover-image', 'section', 'end', 'ippon', 'ippon-image'].includes(currentLayout.value))
 const width = computed(() => `${total.value ? (currentPage.value / total.value) * 100 : 0}%`)
 </script>
 

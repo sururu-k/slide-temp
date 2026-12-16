@@ -69,13 +69,11 @@ caption: 漏れるのは、こちらの落ち度とは限らない
 
 ## パスワードだけでは、なぜ足りないのか？
 
-<Row height="300px">
-  <IconCard v-click="1" class="dim" icon="password" title="使い回す" caption="同じパスワードを、あちこちで使う" />
-  <FlowArrow v-click="2" />
-  <IconCard v-click="2" class="dim" icon="warning" title="どこか一か所で漏れる" caption="こちらの落ち度とは限らない" />
-  <FlowArrow v-click="3" />
-  <IconCard v-click="3" icon="lock_open" title="ほかでも入られる" caption="漏れた組を、別のサービスで試される" highlight />
-</Row>
+<ol class="hiro-vflow hiro-middle" style="width: 820px">
+  <li v-click="1" class="dim"><Icon name="password" :size="44" /><div><b>同じパスワードを、あちこちで使う</b><span>覚えきれないので、使い回す</span></div></li>
+  <li v-click="2" class="dim"><Icon name="warning" :size="44" /><div><b>どこか一か所で漏れる</b><span>こちらの落ち度とは限らない</span></div></li>
+  <li v-click="3" class="is-key"><Icon name="lock_open" :size="44" /><div><b>ほかのサービスでも入られる</b><span>漏れた組を、別のサービスで試される</span></div></li>
+</ol>
 
 <p class="takeaway">パスワードは「知っていること」一つだけ。それが漏れたら、本人と区別がつかない。</p>
 <p class="source">見本の図。流れの説明は一般的な話で、特定の事件の数字ではない。</p>
@@ -98,6 +96,18 @@ size: xl
 
 <!--
 では、どうするか。盗む物を二つにします。パスワードと、もう一つです。
+-->
+
+---
+layout: ippon-image
+image: ./img/two-factor.svg
+fit: contain
+caption: 図：本人はパスワードと端末で入れる。盗んだ人はパスワードだけで、端末がないので入れない（自作の図）
+---
+
+<!--
+画像だけの 1 枚（ippon-image）の見本です。まず完成した図を見せます。
+次のスライドで、この図を 1 段ずつ組み立てながら説明します。
 -->
 
 ---
@@ -174,14 +184,16 @@ size: xl
 -->
 
 ---
+transition: view-transition
+---
 
 ## 「要素」には、どんな種類があるのか？
 
 | 種類 | 例 | 弱いところ |
 |---|---|---|
-| <ph-key /> 知っている物 | パスワード、暗証番号 | 漏れる・推測される・使い回される |
-| <ph-device-mobile /> 持っている物 | スマートフォン、セキュリティキー | なくす・壊れる |
-| <ph-fingerprint /> 本人の体 | 指紋、顔 | 変えられない。ふつうは端末の鍵開けに使う |
+| <Morph id="f-know" as="span"><ph-key /> 知っている物</Morph> | パスワード、暗証番号 | 漏れる・推測される・使い回される |
+| <Morph id="f-have" as="span"><ph-device-mobile /> 持っている物</Morph> | スマートフォン、セキュリティキー | なくす・壊れる |
+| <Morph id="f-body" as="span"><ph-fingerprint /> 本人の体</Morph> | 指紋、顔 | 変えられない。ふつうは端末の鍵開けに使う |
 
 <p class="note-line">二段階認証＝この中の<strong>ちがう種類</strong>を二つ組み合わせること。パスワードを二つ聞いても二段階にはならない。</p>
 
@@ -191,25 +203,6 @@ size: xl
 <!--
 要素には三つの種類があります。知っている物、持っている物、本人の体です。
 二段階認証は、この中の種類のちがう物を二つ組み合わせることです。パスワードを二回聞いても、種類は一つなので二段階にはなりません。
--->
-
----
-transition: view-transition
----
-
-## 三つの要素は、どこに集まるのか？
-
-<Row height="340px">
-  <Morph id="f-know" class="hiro-morph-fill"><IconCard icon="key" title="知っている物" caption="パスワード・暗証番号" /></Morph>
-  <Morph id="f-have" class="hiro-morph-fill"><IconCard icon="smartphone" title="持っている物" caption="スマートフォン・セキュリティキー" /></Morph>
-  <Morph id="f-body" class="hiro-morph-fill"><IconCard icon="fingerprint" title="本人の体" caption="指紋・顔" /></Morph>
-</Row>
-
-<p class="takeaway">次のスライドで、三枚が一枚のカードに集まる（変形の見本）。</p>
-
-<!--
-変形（Morph）の見本です。三つの要素を、まずカード三枚で並べます。
-次のスライドに進むと、三枚が一枚のカードの中に集まります。
 -->
 
 ---
@@ -230,7 +223,7 @@ transition: view-transition
 <p class="source">要素の分け方：NIST SP 800-63B。体の特徴は、ふつう端末の鍵を開けるのに使う。</p>
 
 <!--
-三枚のカードが、一枚に集まりました。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
+表の一列目の三つが、一枚のカードに集まりました（変形の見本）。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
 よくあるのは、パスワードとスマートフォンの組み合わせです。体の特徴は、多くの場合、スマートフォンの鍵を開けるのに使われます。
 -->
 
@@ -386,7 +379,7 @@ tone: navy
 
 ## 6 桁の数字は、何を防ぎ、何を防がないか？
 
-<Row height="360px">
+<Row height="360px" class="hiro-middle">
   <Card title="防ぐ：漏れたパスワードの使い回し" caption="端末がなければ、6 桁が分からない" highlight>
 
   - 別のサービスで漏れたパスワードを試される
@@ -401,14 +394,25 @@ tone: navy
   </Card>
 </Row>
 
-<p v-click class="takeaway purple">数字を打ち込む方式は、偽のサイトを見分けてくれない。そこはセキュリティキーなどの出番。</p>
 <p class="source">NIST SP 800-63B は、使い捨てのパスワード（OTP）を、なりすましのサイトに強い方式としては扱っていない。</p>
 
 <!--
 では、6 桁の数字は何を防いで、何を防がないのか。
 防ぐのは、よそで漏れたパスワードを試されることです。端末がなければ 6 桁が分からないからです。
 クリックします。防がないのは、偽のサイトでの中継です。本人が偽の画面に 6 桁を打ち込めば、相手はそれをそのまま本物のサイトに渡せます。
-もう一度クリックします。数字を打つ方式は、サイトが本物かどうかを見分けてくれません。そこはセキュリティキーのような方式の出番です。
+-->
+
+---
+layout: ippon
+tone: navy
+caption: 偽のサイトに強いのは、セキュリティキーなどの方式
+---
+
+6 桁は、偽物を**見分けない**
+
+<!--
+前のスライドの下に書いていた要点を、1 枚に分けました。数字を打つ方式は、サイトが本物かどうかを見分けてくれません。
+そこはセキュリティキーのような方式の出番です。
 -->
 
 ---
@@ -449,14 +453,10 @@ SMS で届く 6 桁は、本人だけが見ているとは限りません。
 
 ## 数字で見ると
 
-<Row height="330px">
-  <Card title="コードが変わる間隔" caption="RFC 6238 が勧める時間の刻み" plain center>
-    <BigNumber value="30" unit="秒" label="この間だけ、同じ 6 桁が使える" count />
-  </Card>
-  <Card title="6 桁の組み合わせ" caption="RFC 4226 は 6 桁以上を求める" plain center>
-    <BigNumber value="1,000,000" unit="通り" label="当てずっぽうで 1 回で当たるのは、この分の 1" count />
-  </Card>
-</Row>
+<div class="hiro-lead-pair hiro-middle">
+  <BigNumber value="30" unit="秒" label="同じ 6 桁が使えるのは、この間だけ（RFC 6238 が勧める時間の刻み）" count />
+  <p class="hiro-aside"><b>100 万通り</b>6 桁の組み合わせ。当てずっぽうで 1 回で当たるのは、この分の 1（RFC 4226 は 6 桁以上を求める）</p>
+</div>
 
 <p class="takeaway">短い時間と、当てにくい桁数。この二つで、数字そのものを当てるのは割に合わない。</p>
 <p class="source">RFC 6238（時間の刻みの既定値 30 秒）・RFC 4226（6 桁以上）。試せる回数の上限はサービスごとに決めている。</p>

@@ -93,6 +93,8 @@ slide-temp/
 | 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{ icon, title, caption, note }]" />`（今の段だけ強調。`autoplay` で自動） |
 | 図 | `<div class="figure"><img src="./img/x.svg"></div>` と `<p class="caption">` |
 | 論文の図 | `python3 -I scripts/paper-figure.py <arXiv ID> --fig N --deck slides/<名前>` で取り、キャプションは「図：<著者>（<年>）<論文名>, Fig. N より」 |
+| 画像だけの 1 枚 | `layout: ippon-image`（`image: ./img/…`、`fit: contain/cover`、`caption`）に、図・写真を 1 つだけ |
+| 縦の流れ・大きな 1 つ＋補足 | `<ol class="hiro-vflow">`・`<div class="hiro-lead-pair">`（同じ形のカードを横に並べる代わり） |
 | 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ |
 | 段階表示 | `v-click` を付けると、下からふわっと浮き上がる |
 | 組み上がる図 | `<FlowArrow v-click="1" />` は線が伸びる。SVG の `<path class="draw" pathLength="1" v-click="2">` は線が描かれる。`class="dim"` は次の段階で薄くなる |
@@ -100,6 +102,9 @@ slide-temp/
 
 いつ使うかの目安：
 
+- **カードの横並び**：同じ形のカードを横に 3 つ並べるのは AI っぽさの典型。順番なら縦の流れ、比べるなら表、主役が 1 つなら大きな 1 つ＋補足を先に考える（[anti-slop.md](.claude/skills/slide-creater/references/anti-slop.md)）
+- **要点を 1 枚に**：下の要点が本当に言いたいことなら、次の文字だけの 1 枚に分け、元のスライドは例を中央に寄せる
+- **画像だけの 1 枚**：図・写真そのものが話の主役のときに。出どころは caption に
 - **色の面**：表紙と章の扉だけ。中身のスライドは白地のまま（枠や塗りを足さない）
 - **章の扉**：章の切り替わりだけ。短い発表なら文字だけの 1 枚で足りる
 - **変形**：同じ物が次のスライドに続いているときだけ。1 本の発表で 2〜3 か所まで

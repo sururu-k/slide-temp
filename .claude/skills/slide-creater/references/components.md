@@ -283,7 +283,7 @@ transition: view-transition    # ← 前のスライドに書く（戻るとき�
 - 中身（色・文字）は前後で違ってよい。形と位置が補間され、中身は重ねて入れ替わる
 - view-transition に対応しないブラウザでは fade になる。動きを減らす設定（prefers-reduced-motion）では動かない
 - `npm run check` と PDF は変形を止めて撮る。動きは `npm run dev` で、前後のスライドを行き来して確かめる
-- 見本：`template/slides.md` の表紙 → 目次（鍵）、「三つの要素は、どこに集まるのか？」→ 次の 1 枚（カード）
+- 見本：`template/slides.md` の表紙 → 目次（鍵）、「「要素」には、どんな種類があるのか？」の表の一列目 → 次の 1 枚のカード
 
 ## フォント
 
@@ -296,3 +296,26 @@ headmatter の `font:` で選ぶ。
 | `meiryo` | メイリオ | Windows にしかない。ほかでは Hiragino Sans などに落ちる。ファイルは同梱しない |
 
 落ちる順：選んだもの → メイリオ → Hiragino Sans → sans-serif。コードは JetBrains Mono のまま。
+
+## 画像だけの 1 枚（ippon-image）
+
+```md
+---
+layout: ippon-image
+image: ./img/two-factor.svg   # 発表フォルダの img/ の画像（http の URL も可）
+fit: contain                  # contain：中央に大きく（既定）。cover：画面いっぱい（端は切れる、注釈は下の白い帯）
+caption: 図：…（自作の図）     # 出どころを 1 行。論文の図なら「図：<著者>（<年>）<論文名>, Fig. N より」
+---
+```
+
+- 本文は書かなくてよい（書けば注釈の上に小さく出る）。見出し・要点の帯・ページ番号は出さない
+- `image:` の `./img/…` は、レイアウトが img/ の中から探してビルド後の URL に直す。img/ にない名前は、そのまま URL として使う
+- 見本：`template/slides.md` の 6 枚目
+
+## 横に並べる代わりの形
+
+| 形 | 書き方 | 使う所 |
+|---|---|---|
+| 縦の流れ | `<ol class="hiro-vflow">` に `<li><Icon name="…" :size="44" /><div><b>段</b><span>補足</span></div></li>`。主役の段は `li class="is-key"`。`v-click`・`dim` も付く | 順番のある 3〜5 段 |
+| 大きな 1 つ＋小さな補足 | `<div class="hiro-lead-pair">` に `<BigNumber …/>` と `<p class="hiro-aside"><b>見出し</b>補足</p>` | 主役の数字が 1 つ、脇に 1 つ |
+| 上下の中央に寄せる | 中身に `class="hiro-middle"` | 要点を次の 1 枚に分けたあと |
