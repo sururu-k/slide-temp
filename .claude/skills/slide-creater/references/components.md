@@ -214,7 +214,7 @@ v-click で出る要素は、下から 14px ふわっと浮き上がる（0.35 �
 | `muted` / `small` / `center-text` | 灰色の文字／小さめ／中央寄せ |
 | `table.compact` / `tr.hl` | 細かい表／黄色で強調する行 |
 | 表紙：`eyebrow` `subtitle` `author` `meta` | `layout: cover` の中 |
-| 章の扉：`no` | `layout: section` の中 |
+| 章の扉：frontmatter の `no` | `layout: section`（章番号は 2 桁で出る） |
 
 UnoCSS も使える（`grid grid-cols-2 gap-6` など）。ただし色はテーマの色（紺・青・黄色・紫）に合わせ、オレンジ系の色のクラスを使わない。
 
@@ -231,4 +231,65 @@ UnoCSS も使える（`grid grid-cols-2 gap-6` など）。ただし色はテー
 - 段階表示：`v-click`（要素に付ける）、`<v-clicks>`（中の箇条書きを 1 つずつ）
 - コードの行の強調：```` ```ts {2,3} ````、クリックで変える ```` ```ts {all|2|3-4} ````
 - 発表者メモ：スライドの最後の `<!-- … -->`
-- 使えるレイアウト：`cover`・`default`・`section`・`center`・`two-cols`・`image-right`・`iframe-right` など（Slidev 本体のもの。色と文字はこのテーマが当てる）
+- 使えるレイアウト：このテーマの `cover`・`cover-image`・`section`・`ippon`、Slidev 本体の `default`・`center`・`two-cols`・`image-right`・`iframe-right` など（Slidev 本体のもの。色と文字はこのテーマが当てる）
+
+## 表紙と章の扉（色の面）
+
+```md
+---
+layout: cover
+transition: view-transition   # 次のスライドへ変形でつなぐときだけ
+---
+
+::panel::
+
+<Morph id="lock"><Icon name="lock" :size="260" /></Morph>
+
+::default::
+
+<p class="eyebrow">会の名前</p>
+
+# 題名
+
+<p class="subtitle">副題</p>
+<p class="author"><strong>名前</strong></p>
+<p class="meta">日付・会場</p>
+```
+
+- `cover`：左 6 割（`--hiro-split`）が紺の面。`::panel::` は任意（アイコン・ロゴ）。題名は右の 4 割に入るので、1 行 8 字くらいで `<br>` を入れる
+- `cover-image`：`::image::` に `<img src="./img/…" alt="">`。左 6 割に敷き詰める。写真の出どころとライセンスは `img/README.md` に書く。画像がなければ紺の面
+- `section`：frontmatter に `no: 3`。本文の `# 章名` と一言が白地の帯に出る
+- 表紙・扉ではページ番号と進み具合のバーを出さない
+
+## 変形（Morph）
+
+PowerPoint の「変形」と同じ。前後のスライドに同じ `id` の要素があると、位置・大きさを変えながら滑らかにつながる。
+
+```md
+---
+transition: view-transition    # ← 前のスライドに書く（戻るときは、次のスライドの設定が使われる）
+---
+<Morph id="card-a"><IconCard icon="key" title="知っている物" /></Morph>
+
+---
+<Morph id="card-a" class="hiro-morph-chip"><Icon name="key" :size="44" /><span>知っている物</span></Morph>
+```
+
+- 1 枚の中で同じ `id` は 1 つだけ。文中に置くときは `as="span"`
+- Morph の付いていない所は、ふつうに fade で入れ替わる
+- 中身（色・文字）は前後で違ってよい。形と位置が補間され、中身は重ねて入れ替わる
+- view-transition に対応しないブラウザでは fade になる。動きを減らす設定（prefers-reduced-motion）では動かない
+- `npm run check` と PDF は変形を止めて撮る。動きは `npm run dev` で、前後のスライドを行き来して確かめる
+- 見本：`template/slides.md` の表紙 → 目次（鍵）、「三つの要素は、どこに集まるのか？」→ 次の 1 枚（カード）
+
+## フォント
+
+headmatter の `font:` で選ぶ。
+
+| 値 | フォント | 備考 |
+|---|---|---|
+| `mplus2`（既定） | M PLUS 2（Google Fonts、SIL OFL 1.1） | 字幅が広い。はみ出しに注意 |
+| `noto` | Noto Sans JP（Google Fonts、SIL OFL 1.1） | 前の既定 |
+| `meiryo` | メイリオ | Windows にしかない。ほかでは Hiragino Sans などに落ちる。ファイルは同梱しない |
+
+落ちる順：選んだもの → メイリオ → Hiragino Sans → sans-serif。コードは JetBrains Mono のまま。

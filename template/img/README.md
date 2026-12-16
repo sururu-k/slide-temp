@@ -7,3 +7,4 @@
 - SVG で描ける図は SVG にする（拡大しても崩れない）
 - 1 枚 1MB を超える写真は縮めてから置く
 - `figures.json`：論文から取った図の出どころ（`scripts/paper-figure.py` が書く。`.claude/skills/paper-figure` を見る）
+- `cover-pattern.svg`：表紙（`layout: cover-image`）の見本の背景。このリポジトリで作った図（MIT）。写真に差し替えるときは、出どころとライセンスをここに書く

@@ -1,13 +1,19 @@
 <!--
-  全スライドの下：進み具合のバーとページ番号。表紙（cover）・章の扉（section）・文字だけの 1 枚（ippon）では出さない。
+  全スライドの下：進み具合のバーとページ番号。表紙（cover・cover-image）・章の扉（section）・文字だけの 1 枚（ippon）では出さない。
+  フォントの切り替え（headmatter の font:）もここで <html data-hiro-font> に入れる。
   data-page / data-total は scripts/check.cjs が枚数を知るのに使う。消さない。
 -->
 <script setup>
 import { computed } from 'vue'
-import { useNav } from '@slidev/client'
+import { configs, useNav } from '@slidev/client'
+
+// フォント：headmatter の font: mplus2 | noto | meiryo（既定 mplus2）。CSS の [data-hiro-font] で切り替える
+const FONTS = ['mplus2', 'noto', 'meiryo']
+if (typeof document !== 'undefined')
+  document.documentElement.dataset.hiroFont = FONTS.includes(configs.font) ? configs.font : 'mplus2'
 
 const { currentPage, total, currentLayout } = useNav()
-const visible = computed(() => !['cover', 'section', 'end', 'ippon'].includes(currentLayout.value))
+const visible = computed(() => !['cover', 'cover-image', 'section', 'end', 'ippon'].includes(currentLayout.value))
 const width = computed(() => `${total.value ? (currentPage.value / total.value) * 100 : 0}%`)
 </script>
 

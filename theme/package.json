@@ -24,12 +24,13 @@
         "enabled": false
       },
       "fonts": {
-        "sans": "Noto Sans JP",
+        "sans": "M PLUS 2,Noto Sans JP",
         "mono": "JetBrains Mono",
         "weights": "400,500,700,800",
         "fallbacks": true
       },
-      "preloadImages": false
+      "preloadImages": false,
+      "font": "mplus2"
     }
   }
 }

@@ -10,6 +10,15 @@
 
 :root {
   --hiro-navy: #18334c;
+  /* 格子：全レイアウトで同じ余白。見出し・本文・図の左端と、上下の端をそろえる */
+  --hiro-pad-top: 34px;
+  --hiro-pad-x: 56px;
+  --hiro-pad-bottom: 46px;
+  --hiro-split: 60%;          /* 表紙の色の面の幅 */
+  /* フォント：headmatter の font: で切り替える（global-bottom.vue が <html data-hiro-font> を付ける）。
+     選んだもの → メイリオ → Hiragino Sans → sans-serif の順に落ちる */
+  --hiro-font-first: "M PLUS 2";
+  --hiro-font: var(--hiro-font-first), Meiryo, "メイリオ", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   --hiro-blue: #1f5f9e;
   --hiro-blue-bg: #eef5fb;
   --hiro-blue-line: #a9c8e3;
@@ -37,12 +46,12 @@
 
 /* ---------- 土台 ---------- */
 .slidev-layout {
-  font-family: var(--slidev-font-sans, "Noto Sans JP"), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-family: var(--hiro-font);
   color: var(--hiro-text);
   /* 背景は塗らない（塗ると、スライドの下に描かれる global-bottom.vue のページ番号が隠れる） */
   font-size: 26px;
   line-height: 1.6;
-  padding: 34px 56px 46px;
+  padding: var(--hiro-pad-top) var(--hiro-pad-x) var(--hiro-pad-bottom);
   height: 100%;
   box-sizing: border-box;
 }
@@ -101,22 +110,46 @@ blockquote + .source { margin-top: 8px !important; }
 .center-text { text-align: center; }
 .note-line { font-size: 21px; color: var(--hiro-muted); margin: 12px 0 0 !important; }
 
-/* ---------- 表紙（layout: cover） ---------- */
-.slidev-layout.cover {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 60px 96px;
-}
-.slidev-layout.cover .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--hiro-blue); margin: 0 0 14px; }
-.slidev-layout.cover h1 { font-size: 60px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 4px solid var(--hiro-navy); }
-.slidev-layout.cover .subtitle { font-size: 28px; color: var(--hiro-muted); line-height: 1.5; margin: 0; }
-.slidev-layout.cover .author { font-size: 24px; margin-top: 44px; }
-.slidev-layout.cover .meta { font-size: 18px; color: var(--hiro-muted); margin-top: 4px; }
+/* ---------- フォントの切り替え ---------- */
+:root[data-hiro-font="noto"] { --hiro-font-first: "Noto Sans JP"; }
+:root[data-hiro-font="meiryo"] { --hiro-font-first: Meiryo; }
+.hiro-bottom, .slidev-page { font-family: var(--hiro-font); }
 
-/* ---------- 章の扉（layout: section） ---------- */
-.slidev-layout.section { display: flex; flex-direction: column; justify-content: center; padding: 60px 96px; }
-.slidev-layout.section .no { font-size: 22px; font-weight: 700; color: var(--hiro-blue); letter-spacing: .1em; margin: 0; }
-.slidev-layout.section h1 { margin: 6px 0 12px; }
-.slidev-layout.section p { color: var(--hiro-muted); font-size: 26px; }
+/* ---------- 表紙（layout: cover・cover-image）：左 6 割を色の面、右に題名 ---------- */
+.slidev-layout.hiro-split { display: grid; grid-template-columns: var(--hiro-split) 1fr; padding: 0; background: #fff; }
+.hiro-split-panel {
+  position: relative; overflow: hidden; background: var(--hiro-navy); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--hiro-pad-top) var(--hiro-pad-x) var(--hiro-pad-bottom);
+  background-size: cover; background-position: center;
+}
+.hiro-split-panel .hiro-icon { color: #fff; }
+.hiro-split-panel.is-image { padding: 0; }
+.hiro-split-panel.is-image > img, .hiro-split-panel.is-image > p > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.hiro-split-panel.is-image > p { margin: 0; }
+.hiro-split-main {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: var(--hiro-pad-top) var(--hiro-pad-x) var(--hiro-pad-bottom) 48px;
+}
+.slidev-layout.cover .eyebrow { font-size: 18px; font-weight: 700; letter-spacing: .08em; color: var(--hiro-blue); margin: 0 0 auto !important; }
+.slidev-layout.cover h1 { font-size: 46px; line-height: 1.3; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 4px solid var(--hiro-navy); }
+.slidev-layout.cover .subtitle { font-size: 22px; color: var(--hiro-muted); line-height: 1.55; margin: 0 0 auto !important; }
+.slidev-layout.cover .author { font-size: 22px; margin: 0 !important; }
+.slidev-layout.cover .meta { font-size: 16px; color: var(--hiro-muted); margin: 2px 0 0 !important; }
+
+/* ---------- 章の扉（layout: section）：紺の面に特大の章番号、白地の帯に章名 ---------- */
+.slidev-layout.hiro-section {
+  background: var(--hiro-navy); color: #fff; display: flex; flex-direction: column;
+  padding: var(--hiro-pad-top) 0 var(--hiro-pad-bottom);
+}
+.hiro-section-no {
+  margin: 0 0 auto !important; padding: 0 var(--hiro-pad-x);
+  font-size: 230px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.hiro-section-band { background: #fff; color: var(--hiro-navy); padding: 28px var(--hiro-pad-x) 30px; }
+.hiro-section-band h1 { font-size: 52px; margin: 0; line-height: 1.3; }
+.hiro-section-band p { margin: 8px 0 0 !important; color: var(--hiro-muted); font-size: 24px; }
 
 /* ---------- 目次 ---------- */
 .agenda { list-style: none !important; margin: 4px 0 0 !important; padding: 0; display: grid; gap: 10px; counter-reset: ag; }
@@ -168,7 +201,7 @@ blockquote + .source { margin-top: 8px !important; }
 
 /* 大きな数字（BigNumber） */
 .hiro-big { text-align: center; }
-.hiro-big .value { font-size: 96px; font-weight: 800; color: var(--hiro-navy); line-height: 1.05; letter-spacing: -.01em; }
+.hiro-big .value { font-size: 88px; font-weight: 800; color: var(--hiro-navy); line-height: 1.05; letter-spacing: -.01em; }
 .hiro-big .unit { font-size: 36px; font-weight: 700; color: var(--hiro-navy); margin-left: 6px; }
 .hiro-big .label { font-size: 20px; color: var(--hiro-muted); line-height: 1.45; margin: 8px 0 0; }
 
@@ -330,3 +363,30 @@ svg .slidev-vclick-target { transform-box: fill-box; }
   .flow-line, .hiro-steps-dot { animation: none !important; }
   .hiro-steps-dot { display: none; }
 }
+
+/* ---------- 変形（Morph・transition: view-transition） ---------- */
+.hiro-morph { display: block; }
+.hiro-morph.is-inline { display: inline-flex; vertical-align: -0.15em; }
+::view-transition-group(*) { animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .75, .25, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+/* view-transition に対応しないブラウザでは、Slidev が普通の切り替えに落とす。そのときは fade にする */
+.view-transition-enter-active, .view-transition-leave-active { transition: opacity .4s ease; }
+.view-transition-enter-from, .view-transition-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* 変形の見本で使う：Row の中で Morph をカードの大きさに広げる、集まった先のチップ */
+.hiro-morph-fill { flex: 1 1 0; min-width: 0; display: flex; }
+.hiro-morph-fill > .hiro-card { flex: 1; }
+.hiro-morph-stage { display: flex; justify-content: center; margin-top: 8px; }
+.hiro-morph-stage > .hiro-card { width: 860px; }
+.hiro-morph-chips { display: flex; gap: 16px; justify-content: center; padding: 8px 0; }
+.hiro-morph-chip {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: 210px; padding: 16px 10px;
+  border: 1px solid var(--hiro-card-line); border-radius: 12px; background: #fff; color: var(--hiro-navy);
+  font-size: 21px; font-weight: 700;
+}
+.hiro-morph-chip.is-muted { opacity: .45; }
+/* 数字と単位は折り返さない（字幅の広いフォントでも「通/り」と割れないように） */
+.hiro-big > div:first-child { white-space: nowrap; }
+.slidev-layout.cover h1, .slidev-layout.cover .subtitle, .hiro-section-band h1 { text-wrap: balance; }

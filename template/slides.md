@@ -9,14 +9,24 @@ info: |
 author: 村上 大岳
 htmlAttrs:
   lang: ja
+# フォント：mplus2（M PLUS 2、既定）・noto（Noto Sans JP）・meiryo（メイリオ。Windows 以外では Hiragino などになる）
+font: mplus2
 layout: cover
+# 次のスライドへ「変形」でつなぐ（同じ id の <Morph> が滑らかに動く）
+transition: view-transition
 ---
+
+::panel::
+
+<Morph id="lock"><Icon name="lock" :size="260" /></Morph>
+
+::default::
 
 <p class="eyebrow">見本の発表 ・ 勉強会</p>
 
 # なぜ二段階認証は<br>安全なのか
 
-<p class="subtitle">盗まれる物を二つに増やす、という考え方</p>
+<p class="subtitle">盗まれる物を、二つに増やす</p>
 
 <p class="author"><strong>村上 大岳</strong></p>
 <p class="meta">2026 年 ○月 ○日 ・ 会の名前</p>
@@ -28,7 +38,7 @@ layout: cover
 
 ---
 
-## 今日の話
+## <Morph id="lock" as="span"><Icon name="lock" :size="40" color="var(--hiro-blue)" /></Morph> 今日の話
 
 <ol class="agenda">
   <li><b>パスワードの弱さ</b><span>一つ漏れれば、それで入られる</span></li>
@@ -181,6 +191,60 @@ size: xl
 <!--
 要素には三つの種類があります。知っている物、持っている物、本人の体です。
 二段階認証は、この中の種類のちがう物を二つ組み合わせることです。パスワードを二回聞いても、種類は一つなので二段階にはなりません。
+-->
+
+---
+transition: view-transition
+---
+
+## 三つの要素は、どこに集まるのか？
+
+<Row height="340px">
+  <Morph id="f-know" class="hiro-morph-fill"><IconCard icon="key" title="知っている物" caption="パスワード・暗証番号" /></Morph>
+  <Morph id="f-have" class="hiro-morph-fill"><IconCard icon="smartphone" title="持っている物" caption="スマートフォン・セキュリティキー" /></Morph>
+  <Morph id="f-body" class="hiro-morph-fill"><IconCard icon="fingerprint" title="本人の体" caption="指紋・顔" /></Morph>
+</Row>
+
+<p class="takeaway">次のスライドで、三枚が一枚のカードに集まる（変形の見本）。</p>
+
+<!--
+変形（Morph）の見本です。三つの要素を、まずカード三枚で並べます。
+次のスライドに進むと、三枚が一枚のカードの中に集まります。
+-->
+
+---
+
+## 二段階認証は、三つのうち何を使うのか？
+
+<div class="hiro-morph-stage">
+  <Card title="ログイン 1 回に、種類のちがう二つ" caption="同じ種類を二つ聞いても、二段階にはならない" highlight>
+    <div class="hiro-morph-chips">
+      <Morph id="f-know" class="hiro-morph-chip"><Icon name="key" :size="44" /><span>知っている物</span></Morph>
+      <Morph id="f-have" class="hiro-morph-chip"><Icon name="smartphone" :size="44" /><span>持っている物</span></Morph>
+      <Morph id="f-body" class="hiro-morph-chip is-muted"><Icon name="fingerprint" :size="44" /><span>本人の体</span></Morph>
+    </div>
+  </Card>
+</div>
+
+<p class="takeaway">よくある組み合わせは、パスワード（知っている物）と、スマートフォン（持っている物）。</p>
+<p class="source">要素の分け方：NIST SP 800-63B。体の特徴は、ふつう端末の鍵を開けるのに使う。</p>
+
+<!--
+三枚のカードが、一枚に集まりました。二段階認証は、この中から種類のちがう二つを、1 回のログインで求めます。
+よくあるのは、パスワードとスマートフォンの組み合わせです。体の特徴は、多くの場合、スマートフォンの鍵を開けるのに使われます。
+-->
+
+---
+layout: section
+no: 3
+---
+
+# 6 桁の数字の仕組み
+
+時刻と秘密から、毎回ちがう数を作る
+
+<!--
+章の扉（layout: section）の見本です。ここから三つ目の章、6 桁の数字の仕組みに入ります。
 -->
 
 ---
@@ -429,4 +493,27 @@ SMS で届く 6 桁は、本人だけが見ているとは限りません。
 まとめです。二段階認証は、盗む物を種類のちがう二つに増やすから強い、というのが今日の話でした。
 一方で、偽のサイトでの中継は防げません。端末をなくしたときの戻し方も、今日は話していません。
 まずは大事なアカウントから、二段階認証をオンにしてみてください。ありがとうございました。
+-->
+
+---
+layout: cover-image
+---
+
+::image::
+
+<img src="./img/cover-pattern.svg" alt="" />
+
+::default::
+
+<p class="eyebrow">見本の発表 ・ 勉強会</p>
+
+# 質問・感想を<br>お待ちしています
+
+<p class="subtitle">写真を半分に敷く表紙（layout: cover-image）の見本</p>
+
+<p class="author"><strong>村上 大岳</strong></p>
+<p class="meta">資料：このリポジトリの template/</p>
+
+<!--
+最後のスライドです。写真を左に敷く表紙（cover-image）の見本でもあります。質問や感想をお待ちしています。
 -->

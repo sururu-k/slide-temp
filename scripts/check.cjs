@@ -124,7 +124,7 @@ async function notesFromMarkdown(file) {
   page.on('response', r => { if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`); });
 
   // 数え上がる数字・自動で進む手順を止めて、最後の状態にする（theme/utils/motion.js）
-  await page.addInitScript(() => { window.__hiroStill = true; });
+  await page.addInitScript(() => { window.__hiroStill = true; delete Document.prototype.startViewTransition; }); // 変形（view-transition）は止めて、普通の切り替えにする
   const finish = async (code) => { await browser.close(); if (server) server.close(); process.exit(code); };
 
   try {
@@ -136,7 +136,7 @@ async function notesFromMarkdown(file) {
   }
   // 操作ボタンなど、スライドでないものを隠す
   // 操作ボタンを隠し、動き（切り替え・浮き上がり・線を描く）を止めて、止まった状態を撮る
-  const freeze = '.slidev-nav-controls, #slidev-goto-dialog, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; }';
+  const freeze = '.slidev-nav-controls, #slidev-goto-dialog, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*), ::view-transition-image-pair(*) { animation: none !important; }';
   await page.addStyleTag({ content: freeze });
 
   let total = await page.evaluate(() => {

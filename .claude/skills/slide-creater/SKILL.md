@@ -41,13 +41,22 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 5. ビルドして確かめる（下の「確かめ方」）。はみ出し・重なり・画像の失敗をゼロにし、代表的なスライド（表紙・比べるカード・表・コード・まとめ）を画像で目で見る。
 6. 要れば PDF にする（`npm run pdf`）。
 
+## 色の面を使うのは、表紙と章の扉だけ
+
+表紙（`cover`・`cover-image`）と章の扉（`section`）だけは、Office のスライドのテンプレートのように画面の半分以上を紺（か写真）で塗る。中身のスライドは白地のまま。枠や水色の塗りを足さない。余白（上 34px・左右 56px・下 46px）は全部のレイアウトで同じ。
+
+- **章の扉**は、章の切り替わりにだけ。短い発表なら `ippon` で足りる
+- **変形（Morph）**は、「同じ物が続いている」ときだけ（表紙の鍵が見出しの横に移る、三枚のカードが一枚に集まる）。1 本の発表で 2〜3 か所まで。ただの切り替えに使わない
+- **フォント**は既定の M PLUS 2 で、字幅が広い。長い見出し・数字と単位がはみ出さないか、`npm run check` で確かめる
+
 ## 部品の早見表（詳しくは references/components.md）
 
 | 部品 | 書き方 | 使う所 |
 |---|---|---|
-| 表紙 | 1 枚目の頭に `layout: cover`。`eyebrow`・`# 題`・`subtitle`・`author`・`meta` | 1 枚目 |
+| 表紙 | 1 枚目の頭に `layout: cover`（左 6 割が紺の面、右に題名）。`::panel::` に面に置く物、`::default::` に `eyebrow`・`# 題`・`subtitle`・`author`・`meta` | 1 枚目 |
+| 写真の表紙 | `layout: cover-image`。`::image::` に `<img src="./img/…">`（なければ紺の面） | 1 枚目・最後の 1 枚 |
 | 目次 | `<ol class="agenda">` に `<li><b>章</b><span>一言</span></li>`。今の章は `li class="now"`、ほかを薄くするなら `agenda focus` | 2 枚目・章の切り替わり |
-| 章の扉 | `layout: section` に `<p class="no">01</p>`・`# 章名`・一言 | 長い発表の章の切れ目だけ |
+| 章の扉 | `layout: section` と `no: 2`（特大の章番号）。本文に `# 章名`・一言（白地の帯に出る） | 長い発表の章の切れ目だけ |
 | 文字だけの 1 枚 | `layout: ippon`（`size: l/xl`、`tone: light/navy`、`caption`）に一言だけ。強調は `**…**` | 章の切り替わり、問いと答えの間 |
 | 見出し | `## …`（紺の線つき）。長いときは `<h2 class="long">` | 全部 |
 | 要点の帯 | `<p class="takeaway">…</p>`。限界・注意は `takeaway purple` | 下に 1 つ |
@@ -59,6 +68,8 @@ slides/<名前>/          ← npm run new -- <名前> "題" で template/ から
 | 大きな数字 | `<BigNumber value unit label>`。`count` で 0 から数え上がる | 結果の数字 |
 | アイコン | `<Icon name="lock" />`（Material Symbols）、`<Icon name="logo:rust" />`（ロゴ）、`<carbon-xxx />`・`<ph-xxx />` | 文中・カード・図 |
 | アイコンのカード | `<IconCard icon title caption highlight>` | 要素・役割を並べる |
+| 変形 | 前のスライドに `transition: view-transition`。前後に同じ `id` の `<Morph id="lock">…</Morph>` | 同じ物が次のスライドに続くときだけ |
+| フォント | headmatter に `font: mplus2`（既定）・`noto`・`meiryo` | 発表全体 |
 | 技術スタック（層の図） | `<StackLayers :at="1" accent="層の名前" :layers="[{ name, note, items }]">` | 作ったものが、どの層を何で作っているか。下の層から積み上がる |
 | ロゴのチップ | `<TechStack :items="['python','rust']" :at="1">` | 層の図の中身、または道具の一覧 |
 | 手順を 1 段ずつ | `<StepFlow :at="1" :steps="[{icon,title,caption,note}]">`。`autoplay` で自動 | ログインの流れ・処理の段 |

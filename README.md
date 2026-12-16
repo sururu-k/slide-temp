@@ -59,7 +59,7 @@ slide-temp/
 │   ├── layouts/ippon.vue     文字だけの 1 枚
 │   ├── icons/                同梱のアイコン（Material Symbols・技術のロゴ。LICENSES.md に出どころ）
 │   ├── global-bottom.vue     ページ番号と進み具合のバー
-│   └── package.json          キャンバス 1280×720、Noto Sans JP、hash のルーター
+│   └── package.json          キャンバス 1280×720、M PLUS 2・Noto Sans JP、hash のルーター
 ├── scripts/
 │   ├── new.cjs               新しい発表フォルダを作る
 │   ├── check.cjs             全スライドを撮って確かめる
@@ -76,6 +76,9 @@ slide-temp/
 
 | 部品 | 書き方 |
 |---|---|
+| 表紙 | `layout: cover`（左 6 割が紺の面、右に題名）。写真を敷くなら `layout: cover-image` |
+| 章の扉 | `layout: section` と `no: 2`（紺の面に特大の章番号、白地の帯に章名） |
+| 変形 | 前のスライドに `transition: view-transition`、前後に同じ id の `<Morph id="lock">…</Morph>`（PowerPoint の「変形」） |
 | 見出し | `## 問いか主張`（下に紺の線） |
 | 要点の帯 | `<p class="takeaway">結論を 1 つ</p>`（下に寄る）。限界・注意は `takeaway purple` |
 | 出典の行 | `<p class="source">著者, 題, 出した所, 年</p>` |
@@ -97,12 +100,28 @@ slide-temp/
 
 いつ使うかの目安：
 
+- **色の面**：表紙と章の扉だけ。中身のスライドは白地のまま（枠や塗りを足さない）
+- **章の扉**：章の切り替わりだけ。短い発表なら文字だけの 1 枚で足りる
+- **変形**：同じ物が次のスライドに続いているときだけ。1 本の発表で 2〜3 か所まで
+
 - **文字だけの 1 枚**：章の切り替わりと、問いと答えの間に。一言は短く（大で 13 字、特大で 9 字まで）、1 本の発表で 4〜5 枚まで
 - **アイコン・技術スタック**：アイコンは言葉の目印。必ず名前を横か下に書く。技術スタックは名前つきのチップで 5〜8 個まで
 - **手順を 1 段ずつ（StepFlow）**：3〜6 段の流れを、話しながら進めるとき
 - **組み上がる図**：仕組み・流れ・対比を、話す順に 1 段ずつ見せたいとき。1 枚に 3〜7 段。最後の段階で図が完成するようにする（PDF には最後の段階が出る）
 
 細かい作法と壊れやすい所は [`.claude/skills/slide-creater/SKILL.md`](.claude/skills/slide-creater/SKILL.md) にまとめた。
+
+## フォント
+
+headmatter（1 枚目の頭）の `font:` で選ぶ。
+
+```yaml
+font: mplus2   # M PLUS 2（既定）・noto（Noto Sans JP）・meiryo（メイリオ）
+```
+
+- M PLUS 2 と Noto Sans JP は Google Fonts から読む（どちらも SIL Open Font License 1.1）。M PLUS 2 は字幅が広いので、長い見出しは `npm run check` で確かめる
+- `meiryo` は Windows に入っているメイリオを使う。**Windows 以外（Mac など）では Hiragino Sans などに落ちる**。メイリオのファイルはライセンス上、同梱しない
+- 落ちる順は、選んだもの → メイリオ → Hiragino Sans → sans-serif。コードは等幅（JetBrains Mono）のまま
 
 ## AI に作らせる
 

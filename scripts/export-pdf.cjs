@@ -79,11 +79,11 @@ const esc = (s) => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;'
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-    await page.addInitScript(() => { window.__hiroStill = true; }); // 数え上がる数字などを最後の状態にする
+    await page.addInitScript(() => { window.__hiroStill = true; delete Document.prototype.startViewTransition; }); // 数え上がる数字などを最後の状態にし、変形（view-transition）は止めて普通の切り替えにする
     await page.goto(`${base}#/1`, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForSelector('.slidev-page-1 .slidev-layout', { timeout: 30000 });
     // 操作ボタンを隠し、動き（切り替え・浮き上がり・線を描く）を止める。止まった状態を撮る
-    await page.addStyleTag({ content: '.slidev-nav-controls, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; }' });
+    await page.addStyleTag({ content: '.slidev-nav-controls, .slidev-icon-btn { display: none !important; } *:not(#__freeze), *:not(#__freeze)::before, *:not(#__freeze)::after { transition: none !important; animation: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*), ::view-transition-image-pair(*) { animation: none !important; }' });
     const total = await page.evaluate(() => {
       const el = document.querySelector('[data-total]');
       return el ? parseInt(el.getAttribute('data-total'), 10) : 0;
